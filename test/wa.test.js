@@ -180,7 +180,7 @@ module.exports = async function () {
   const W = '919812345678';
   const wref = await leadRef(env, '9812345678');
   await inbound(W, { body: 'Hi Netloom, my enquiry reference is ' + wref + '.' }, 'Anil');
-  s.check(/I have your enquiry/.test(bodyOf(sent[0])) && mails.length === mailsBefore + 1,
+  s.check(/We have your enquiry.*Netloom team will reply/s.test(bodyOf(sent[0])) && mails.length === mailsBefore + 1,
     'a valid website reference skips the questions and goes straight to the owner');
   const X = '919812345679';
   await inbound(X, { body: 'my reference is ' + wref }, 'Faker');

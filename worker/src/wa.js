@@ -67,8 +67,8 @@ const pre = (step, rows) => rows.map(([id, ...rest]) => [step + ':' + id, ...res
 
 const ASK = {
   intent: first => buttons(
-    `Hi${first ? ' ' + first : ''} 👋 Welcome to *Netloom*. Mayank builds websites and online stores ` +
-    `for Indian businesses, with fixed prices from ₹14,999.\n\nA few quick taps so he can reply with a ` +
+    `Hi${first ? ' ' + first : ''} 👋 Welcome to *Netloom*. We build websites and online stores ` +
+    `for Indian businesses, with fixed prices from ₹14,999.\n\nA few quick taps so our team can reply with a ` +
     `real answer. What brings you here?`,
     [['intent:owner', 'My business website'], ['intent:client', 'Existing client'], ['intent:other', 'Vendor / job / other']]),
   type: () => list('Great! What kind of business is it?', 'Business type', pre('type', TYPES)),
@@ -81,15 +81,15 @@ const NEXT = { intent: 'type', type: 'need', need: 'timeline', timeline: 'name' 
 const COPY = {
   vendor: 'Thanks for reaching out! This number is only for clients who want a website. ' +
     'For partnerships or jobs, please email hello@netloom.in 🙏\n\nTapped that by mistake? Type *menu*.',
-  client: 'Got it 👍 Mayank will reply here shortly.',
+  client: 'Got it 👍 The Netloom team will reply here shortly.',
   retry: 'Please tap one of the options 👇',
   parked: 'No problem. Whenever you are ready, type *menu* to start again.',
   done: (first, ref, tier) => `Thank you${first ? ', ' + first : ''}! 🙏 Your reference is *${ref}*.\n\n` +
-    'Mayank will reply here personally within a few hours (Mon–Sat, 10am–7pm).\n\n' +
+    'The Netloom team will reply here within a few hours (Mon–Sat, 10am–7pm).\n\n' +
     'Meanwhile:\n• Live demos: netloom.in/work\n• Prices: netloom.in/pricing' +
     (tier === 'C' ? '\n\nNo rush at all. Reply here whenever you are ready.' : ''),
-  webref: (first, ref) => `Thanks${first ? ', ' + first : ''}! 🙏 I have your enquiry *${ref}*. ` +
-    'Mayank will reply here personally within a few hours (Mon–Sat, 10am–7pm).',
+  webref: (first, ref) => `Thanks${first ? ', ' + first : ''}! 🙏 We have your enquiry *${ref}*. ` +
+    'The Netloom team will reply here within a few hours (Mon–Sat, 10am–7pm).',
   help: 'Netloom bot · owner commands\n• Swipe-reply to a lead\'s message to answer them\n' +
     '• Swipe-reply */done* to close that chat\n• */leads* lists open chats\n' +
     '• */test* to try the bot as a customer, */owner* to come back'

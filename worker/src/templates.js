@@ -289,9 +289,9 @@ function step(n, title, body) {
 function ackHtml(env, d) {
   const who = firstName(d.name);
   const wa = 'https://wa.me/' + env.WA_NUMBER + '?text=' +
-             encodeURIComponent('Hi Mayank, I just sent an enquiry through netloom.in.');
+             encodeURIComponent('Hi Netloom, I just sent an enquiry through netloom.in.');
   return '<!doctype html><html><body style="margin:0;padding:0;background-color:' + BRAND.wash + '">' +
-    preheader('Your enquiry has reached me — I will reply personally today.') +
+    preheader('Your enquiry has reached the Netloom team. We will reply today.') +
     shell(env,
       header(env, null) +
       '<tr><td style="padding:32px 32px 0">' +
@@ -299,8 +299,8 @@ function ackHtml(env, d) {
                    'font-weight:700;letter-spacing:-.3px;color:' + BRAND.ink + '">' +
           'Thanks for getting in touch, ' + h(who) + '.</h1>' +
         '<p style="margin:0 0 14px;font-family:' + FONT + ';font-size:16px;line-height:26px;color:' + BRAND.ink + '">' +
-          'Your enquiry has reached me directly &mdash; not a queue, not a ticketing system. ' +
-          'I read every one myself and I will reply personally, usually within a few hours ' +
+          'Your enquiry has reached the Netloom team directly &mdash; not a queue, not a ticketing system. ' +
+          'We read every one ourselves and will reply, usually within a few hours ' +
           'and always the same day.' +
         '</p>' +
       '</td></tr>' +
@@ -308,12 +308,12 @@ function ackHtml(env, d) {
         '<div style="font-family:' + FONT + ';font-size:11px;font-weight:700;letter-spacing:.8px;' +
                     'text-transform:uppercase;color:' + BRAND.inkSoft + ';margin-bottom:14px">What happens next</div>' +
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-          step(1, 'I read your enquiry properly',
+          step(1, 'We read your enquiry properly',
                   'Today. Along with a look at your business and what is already online for it.') +
           step(2, 'You get a real reply',
-                  'My initial thinking, an honest view on the package you picked, and a question or two.') +
+                  'Our initial thinking, an honest view on the package you picked, and a question or two.') +
           step(3, 'You see your homepage before you pay',
-                  'If it is a fit, I build the homepage first. No payment until it is in front of you.') +
+                  'If it is a fit, we build the homepage first. No payment until it is in front of you.') +
         '</table>' +
       '</td></tr>' +
       '<tr><td style="padding:8px 32px 0">' +
@@ -332,15 +332,14 @@ function ackHtml(env, d) {
         '</table>' +
       '</td></tr>' +
       '<tr><td style="padding:26px 32px 4px">' +
-        button(wa, 'Message me on WhatsApp', false) +
+        button(wa, 'Message us on WhatsApp', false) +
       '</td></tr>' +
       '<tr><td style="padding:14px 32px 30px">' +
         '<p style="margin:0;font-family:' + FONT + ';font-size:14px;line-height:23px;color:' + BRAND.inkSoft + '">' +
-          'Or simply reply to this email &mdash; it comes straight to me.' +
+          'Or simply reply to this email &mdash; it comes straight to the team.' +
         '</p>' +
         '<p style="margin:18px 0 0;font-family:' + FONT + ';font-size:15px;line-height:24px;color:' + BRAND.ink + '">' +
-          'Mayank Khandelwal<br>' +
-          '<span style="color:' + BRAND.inkSoft + ';font-size:14px">Founder, Netloom</span>' +
+          'The Netloom team' +
         '</p>' +
       '</td></tr>' +
       footer(env, 'You are receiving this because you submitted the enquiry form on netloom.in.')
@@ -353,21 +352,22 @@ function ackText(env, d) {
   return [
     'Hi ' + who + ',',
     '',
-    'Thanks for getting in touch. Your enquiry has reached me directly - not a',
-    'queue, not a ticketing system. I read every one myself and I will reply',
-    'personally, usually within a few hours and always the same day.',
+    'Thanks for getting in touch. Your enquiry has reached the Netloom team',
+    'directly - not a queue, not a ticketing system. We read every one',
+    'ourselves and will reply, usually within a few hours and always the',
+    'same day.',
     '',
     'WHAT HAPPENS NEXT',
     '',
-    '  1. I read your enquiry properly',
+    '  1. We read your enquiry properly',
     '     Today. Along with a look at your business and what is already online.',
     '',
     '  2. You get a real reply',
-    '     My initial thinking, an honest view on the package you picked, and a',
+    '     Our initial thinking, an honest view on the package you picked, and a',
     '     question or two.',
     '',
     '  3. You see your homepage before you pay',
-    '     If it is a fit, I build the homepage first. No payment until it is in',
+    '     If it is a fit, we build the homepage first. No payment until it is in',
     '     front of you.',
     '',
     'YOUR ENQUIRY',
@@ -376,11 +376,10 @@ function ackText(env, d) {
     '  Business   ' + d.type,
     '  Package    ' + packageLabel(d.package),
     '',
-    'Message me on WhatsApp: https://wa.me/' + env.WA_NUMBER,
-    'Or simply reply to this email - it comes straight to me.',
+    'Message us on WhatsApp: https://wa.me/' + env.WA_NUMBER,
+    'Or simply reply to this email - it comes straight to the team.',
     '',
-    'Mayank Khandelwal',
-    'Founder, Netloom',
+    'The Netloom team',
     '',
     '--',
     'Netloom - Websites for Indian local businesses',
