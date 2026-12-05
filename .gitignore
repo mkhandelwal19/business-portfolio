@@ -46,3 +46,10 @@ outreach/audio-library/
 outreach/meta-ads/
 outreach/whatsapp-meta-setup.md
 outreach/nextgen-product-plan.md
+
+# Meta ad production playbook: ad scripts and campaign setup, same category as
+# meta-campaign-v2.md above. Kept on disk for Claude, not published.
+.claude/skills/netloom-meta-ad/
+
+# impeccable's per-session hook cache (config.json is tracked).
+.impeccable/hook.cache.json

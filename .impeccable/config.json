@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "outreach/brand-film/netloom-brand-film.html"
+        ],
+        "createdAt": "2026-09-25T15:25:05.570Z",
+        "reason": "Claude: 1920x1080 motion-film stage, not an interface; the glowing orb is the brief's hero motif and the small/clipped text lives inside miniature device mockups"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "outreach/brand-film/netloom-brand-film.html"
+        ],
+        "createdAt": "2026-09-25T15:25:14.009Z",
+        "reason": "Claude: 1920x1080 motion-film stage, not an interface; the glowing orb is the brief's hero motif and the small/clipped text lives inside miniature device mockups"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "outreach/brand-film/netloom-brand-film.html"
+        ],
+        "createdAt": "2026-09-25T15:25:18.448Z",
+        "reason": "Claude: 1920x1080 motion-film stage, not an interface; the glowing orb is the brief's hero motif and the small/clipped text lives inside miniature device mockups"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "outreach/brand-film/netloom-brand-film.html"
+        ],
+        "createdAt": "2026-09-25T15:26:20.850Z",
+        "reason": "Claude: 1920x1080 motion-film stage, not an interface; tracked uppercase are short mono kicker labels and the sub-11px text is inside miniature device mockups seen at film scale"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "outreach/brand-film/netloom-brand-film.html"
+        ],
+        "createdAt": "2026-09-25T15:26:23.667Z",
+        "reason": "Claude: 1920x1080 motion-film stage, not an interface; tracked uppercase are short mono kicker labels and the sub-11px text is inside miniature device mockups seen at film scale"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "outreach/brand-film/netloom-brand-film.html"
+        ],
+        "createdAt": "2026-09-25T15:26:27.948Z",
+        "reason": "Claude: 1920x1080 motion-film stage, not an interface; tracked uppercase are short mono kicker labels and the sub-11px text is inside miniature device mockups seen at film scale"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "outreach/meta-ads/adB-commerce/adB-commerce.html"
+        ],
+        "createdAt": "2026-09-29T03:09:54.305Z",
+        "reason": "Mayank asked for Ad B in the brand film's aesthetic (29 Sep 2026); the gold orb/thread glow is that film's visual language, copied from outreach/brand-film/netloom-brand-film.html"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "outreach/meta-ads/adB-commerce/adB-commerce.html"
+        ],
+        "createdAt": "2026-09-29T06:56:39.948Z",
+        "reason": "Brand-film orb: Mayank asked for Ad B in the film's aesthetic (29 Sep 2026); gradient copied from outreach/brand-film/netloom-brand-film.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "outreach/meta-ads/adB-commerce/adB-commerce.html"
+        ],
+        "createdAt": "2026-09-29T06:56:40.609Z",
+        "reason": "Video render source, not UI: phone and tile screens show real captures edge-to-edge inside device bezels, as real screens do"
+      }
+    ]
+  }
+}
