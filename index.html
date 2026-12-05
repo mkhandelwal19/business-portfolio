@@ -121,9 +121,9 @@ fbq('track', 'PageView');
     { "@type": "City", "name": "Kochi" },
     { "@type": "City", "name": "Indore" }
   ],
-  "telephone": "+91-82499-92869",
+  "telephone": "+91-99990-11395",
   "email": "hello@netloom.in",
-  "priceRange": "₹14999-₹44999",
+  "priceRange": "₹14999-₹249999",
   "currenciesAccepted": "INR",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -149,6 +149,12 @@ fbq('track', 'PageView');
         "price": "44999",
         "priceCurrency": "INR",
         "itemOffered": { "@type": "Service", "name": "Premium website", "serviceType": "E-commerce website design and development" }
+      },
+      {
+        "@type": "Offer",
+        "name": "Custom build",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "99999", "priceCurrency": "INR" },
+        "itemOffered": { "@type": "Service", "name": "Custom e-commerce and web application build", "serviceType": "Custom web development" }
       }
     ]
   }
@@ -1131,6 +1137,39 @@ html.js .reveal[data-delay="6"]{ transition-delay: .48s }
   padding: 120px 48px;
   border-top: 1px solid var(--line-soft);
 }
+.custom-band{
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr 1fr;
+  gap: 36px;
+  align-items: start;
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  padding: 40px 36px;
+}
+.custom-band .cb-list{ margin: 0 }
+.custom-band .cb-cta{ display: flex; flex-direction: column; gap: 12px }
+.custom-band .price-best{ margin: 0; border-top: 0; padding-top: 0 }
+@media (max-width: 960px){ .custom-band{ grid-template-columns: 1fr; gap: 20px } }
+.choice{ border: 0; margin: 0 0 18px; padding: 0; min-width: 0 }
+.choice legend{
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 8px; padding: 0;
+}
+.choice-row{ display: flex; flex-wrap: wrap; gap: 8px }
+.choice-row label{ position: relative; cursor: pointer }
+.choice-row input{ position: absolute; opacity: 0; width: 1px; height: 1px }
+.choice-row span{
+  display: inline-block; padding: 9px 14px; border-radius: 999px;
+  border: 1px solid var(--line-soft); font-size: 13px; color: var(--ivory-dim);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.choice-row input:checked + span{ border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08) }
+.choice-row input:focus-visible + span{ outline: 2px solid var(--gold); outline-offset: 2px }
+.form-gate{ display: none; margin-top: 14px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line-soft); font-size: 14px; color: var(--ivory-dim) }
+.form-gate.show{ display: block }
+.form-gate a{ color: var(--gold) }
 .pricing-grid{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2171,7 +2210,7 @@ body.bizmodal-open{ overflow:hidden }
   display:grid; place-items:center;
   font-size: 24px;
   box-shadow: 0 12px 32px -8px rgba(37,211,102,0.5), 0 0 0 0 rgba(37,211,102,0.6);
-  transition: transform .3s;
+  transition: transform .3s, opacity .3s;
   animation: waPulse 2.4s ease-in-out infinite;
 }
 .wa-float:hover{ transform: scale(1.1) }
@@ -2313,6 +2352,7 @@ body.bizmodal-open{ overflow:hidden }
 }
 .sticky-wa-close:hover{ color: var(--ivory) }
 @media(min-width: 769px){ .sticky-wa-bar{ display: none !important } }
+@media(max-width: 768px){ body.form-in-view .wa-float{ opacity: 0; pointer-events: none } }
 @media(max-width: 768px){ .sticky-wa-bar{ display: flex } }
 
 /* ==================== HERO BUSINESS NAME PREVIEW ==================== */
@@ -2862,21 +2902,22 @@ body.bizmodal-open{ overflow:hidden }
    ============================================================ */
 window.SITE_CONFIG = {
   // Your WhatsApp number, country code first, digits only.
-  waNumber : '918249992869',          // +91 82499 92869
+  waNumber : '919999011395',          // +91 99990 11395
 
   /* WhatsApp opening messages ------------------------------------------------
      Every WhatsApp link on the site opens with the chat box already filled in,
      so the visitor only has to press send. waMessage is the default; any link
      can ask for a more specific opener with data-wa-msg="<key>".
      Keep these in the VISITOR's voice - these are the words that reach you. */
-  waMessage: 'Hi Mayank, I found netloom.in and I would like a website for my business. Can you tell me more?',
+  waMessage: 'Hi Netloom, I found netloom.in and I would like a website for my business.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
   waMessages: {
-    quick     : 'Hi Mayank, I want a website for my business. When can we talk?',
+    quick     : 'Hi Netloom, I want a website for my business.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
     templates : 'Hi Mayank, I was looking at your template demos on netloom.in and I would like one for my business.',
     flagship  : 'Hi Mayank, I saw the 3D flagship demo on netloom.in. I would like to know more about that package.',
-    starter   : 'Hi Mayank, I am interested in the Starter package (Rs 14,999). What is included?',
-    business  : 'Hi Mayank, I am interested in the Business package (Rs 24,999). What is included, and how does the Rs 1,999/month care plan work?',
-    premium   : 'Hi Mayank, I am interested in the Premium package (Rs 44,999) with the Rs 3,499/month care plan. What is included?',
+    starter   : 'Hi Netloom, I am interested in the Starter package (Rs 14,999).\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
+    business  : 'Hi Netloom, I am interested in the Business package (Rs 24,999) and the care plan.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
+    premium   : 'Hi Netloom, I am interested in the Premium package (Rs 44,999).\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:\nRoughly how many products:',
+    custom    : 'Hi Netloom, I would like a quote for a custom build.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:\nWhat it must connect to (shipping, accounts, CRM):',
     pricing   : 'Hi Mayank, I looked at your pricing on netloom.in and I have a few questions.'
   },
 
@@ -3203,14 +3244,14 @@ window.SITE_CONFIG = {
         <div class="hp-for">Be chosen &mdash; gallery, reviews, FAQ. Live in 10&ndash;14 days.</div>
       </div>
       <div class="hp-cell">
-        <div class="hp-tier">Premium &middot; store or 3D</div>
+        <div class="hp-tier">Premium &middot; starter store or 3D</div>
         <div class="hp-amt">&#8377;44,999</div>
         <div class="hp-for">Take money on the site, or win the meeting with 3D. Three to four weeks.</div>
       </div>
     </div>
     <div class="hp-foot reveal" data-delay="2">
       <a href="/pricing" data-route="pricing" class="btn btn-primary">What is in each pack <span class="arrow">&rarr;</span></a>
-      <span>Care plans from &#8377;1,999/month, and required on a store &mdash; the pricing page says why.</span>
+      <span>Bigger store or custom software? Quoted from &#8377;99,999 after a scoping call. Care plans from &#8377;1,999/month.</span>
     </div>
   </div>
 </section>
@@ -3924,8 +3965,8 @@ window.SITE_CONFIG = {
           <li>1 month support</li>
         </ul>
         <div class="price-best">Best for: Salon, Coaching, Gym, Sweet Shop</div>
-        <a href="/contact" data-route="contact" class="btn btn-ghost price-cta">Get Started <span class="arrow">→</span></a>
-        <a class="price-wa" href="https://wa.me/918249992869" target="_blank" rel="noopener" data-wa-msg="starter"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
+        <a href="/contact" data-route="contact" data-pkg="starter" class="btn btn-ghost price-cta">Get Started <span class="arrow">→</span></a>
+        <a class="price-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="starter"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
       </div>
 
       <!-- Business (most popular) -->
@@ -3950,8 +3991,8 @@ window.SITE_CONFIG = {
           <li>3 months support</li>
         </ul>
         <div class="price-best">Best for: Restaurant, Boutique, Clinic, Yoga</div>
-        <a href="/contact" data-route="contact" class="btn btn-primary price-cta">Get Started <span class="arrow">→</span></a>
-        <a class="price-wa" href="https://wa.me/918249992869" target="_blank" rel="noopener" data-wa-msg="business"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
+        <a href="/contact" data-route="contact" data-pkg="business" class="btn btn-primary price-cta">Get Started <span class="arrow">→</span></a>
+        <a class="price-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="business"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
       </div>
 
       <!-- Premium -->
@@ -3966,7 +4007,7 @@ window.SITE_CONFIG = {
           <span class="pr-note">Included &amp; required</span>
         </div>
         <ul class="price-list">
-          <li>10 pages, a full store, or a 3D flagship</li>
+          <li>10 pages, a 3D flagship, or a store of up to 50 products</li>
           <li>E-commerce / Online ordering</li>
           <li>Razorpay / UPI / COD</li>
           <li>Owner admin — orders, stock, prices</li>
@@ -3975,10 +4016,33 @@ window.SITE_CONFIG = {
           <li>6 months support</li>
         </ul>
         <div class="price-best">Best for: Jewellery, Real Estate, D2C Brand</div>
-        <a href="/contact" data-route="contact" class="btn btn-ghost price-cta">Get Started <span class="arrow">→</span></a>
-        <a class="price-wa" href="https://wa.me/918249992869" target="_blank" rel="noopener" data-wa-msg="premium"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
+        <a href="/contact" data-route="contact" data-pkg="premium" class="btn btn-ghost price-cta">Get Started <span class="arrow">→</span></a>
+        <a class="price-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="premium"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
       </div>
 
+    </div>
+
+    <!-- Custom build: everything past the Premium store's 50-product line -->
+    <div class="custom-band reveal" data-delay="1" id="custom">
+      <div class="cb-head">
+        <div class="price-tag">S/04</div>
+        <h4>Custom Build</h4>
+        <div class="price-amount">from ₹99,999</div>
+        <div class="price-sub">fixed written quote after a 30-min scoping call · 6–10 weeks</div>
+      </div>
+      <ul class="price-list cb-list">
+        <li>Stores past 50 products — variants, sizes, bulk upload</li>
+        <li>Wholesale or trade pricing behind customer logins</li>
+        <li>Shipping, accounting or CRM integrations, scoped case by case</li>
+        <li>Moving an existing Shopify, WooCommerce or Wix store</li>
+        <li>Booking engines, member areas, owner dashboards</li>
+        <li>Same terms: you see the design before you pay</li>
+      </ul>
+      <div class="cb-cta">
+        <div class="price-best">Best for: D2C brands, distributors, multi-store retail</div>
+        <a href="/contact" data-route="contact" data-pkg="custom" class="btn btn-primary price-cta">Scope my build <span class="arrow">→</span></a>
+        <a class="price-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="custom"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</a>
+      </div>
     </div>
 
     <!-- Care plans -->
@@ -4016,7 +4080,7 @@ window.SITE_CONFIG = {
             <h4>Care &middot; Commerce</h4>
             <div class="cc-price">&#8377;3,499<em>/mo</em></div>
           </div>
-          <div class="cc-for">Required with the &#8377;44,999 store</div>
+          <div class="cc-for">Required with any store &middot; custom builds are scoped separately</div>
           <ul>
             <li>Everything in Care &middot; Business</li>
             <li>Failed payments and refunds chased with the gateway</li>
@@ -4255,11 +4319,11 @@ window.SITE_CONFIG = {
         </p>
 
         <div class="contact-channels reveal" data-delay="3">
-          <a class="channel" href="https://wa.me/918249992869" target="_blank" rel="noopener" data-wa-msg="quick">
+          <a class="channel" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick">
             <i class="fa-brands fa-whatsapp"></i>
             <div class="channel-text">
               <div class="k">WhatsApp · Fastest</div>
-              <div class="v" data-wa-display>+91 82499 92869</div>
+              <div class="v" data-wa-display>+91 99990 11395</div>
             </div>
           </a>
           <a class="channel" href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry">
@@ -4281,6 +4345,15 @@ window.SITE_CONFIG = {
 
       <form class="form reveal" data-delay="2" id="contactForm">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <input type="hidden" name="_t" value="" />
+        <fieldset class="choice">
+          <legend>I am writing because</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="intent" value="owner" required /><span>I want a website for my business</span></label>
+            <label><input type="radio" name="intent" value="behalf" /><span>I am asking for a client or employer</span></label>
+            <label><input type="radio" name="intent" value="vendor" /><span>I am offering a service or looking for work</span></label>
+          </div>
+        </fieldset>
         <div class="form-row">
           <div class="form-field">
             <label>Your name</label>
@@ -4320,8 +4393,8 @@ window.SITE_CONFIG = {
             <ul id="emailSuggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg-3);border:1px solid var(--line);border-radius:8px;margin-top:4px;padding:4px 0;z-index:100;list-style:none"></ul>
           </div>
           <div class="form-field">
-            <label>WhatsApp / Phone <span style="color:var(--muted);font-size:11px">(optional)</span></label>
-            <input type="tel" name="phone" placeholder="+91 98765 43210" />
+            <label>WhatsApp number</label>
+            <input type="tel" name="phone" required placeholder="98765 43210" inputmode="tel" autocomplete="tel" pattern="^(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}$" title="A 10-digit Indian mobile number" />
           </div>
         </div>
         <div class="form-row">
@@ -4332,6 +4405,8 @@ window.SITE_CONFIG = {
               <option value="starter">Starter — ₹14,999</option>
               <option value="business">Business — ₹24,999</option>
               <option value="premium">Premium — ₹44,999</option>
+              <option value="custom">Custom build — from ₹99,999</option>
+              <option value="unsure">Not sure yet — help me choose</option>
             </select>
           </div>
           <div class="form-field">
@@ -4353,14 +4428,42 @@ window.SITE_CONFIG = {
             </select>
           </div>
         </div>
+        <fieldset class="choice">
+          <legend>What do you need</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="need" value="new" required /><span>A first website</span></label>
+            <label><input type="radio" name="need" value="redesign" /><span>Redo my current site</span></label>
+            <label><input type="radio" name="need" value="store" /><span>An online store</span></label>
+            <label><input type="radio" name="need" value="custom" /><span>Something custom</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Budget you have set aside</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="budget" value="lt10" required /><span>Under ₹10,000</span></label>
+            <label><input type="radio" name="budget" value="10-25" /><span>₹10k – ₹25k</span></label>
+            <label><input type="radio" name="budget" value="25-50" /><span>₹25k – ₹50k</span></label>
+            <label><input type="radio" name="budget" value="50-150" /><span>₹50k – ₹1.5 lakh</span></label>
+            <label><input type="radio" name="budget" value="150+" /><span>₹1.5 lakh +</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>When do you want to start</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="timeline" value="now" required /><span>This month</span></label>
+            <label><input type="radio" name="timeline" value="soon" /><span>In 1–3 months</span></label>
+            <label><input type="radio" name="timeline" value="exploring" /><span>Just comparing options</span></label>
+          </div>
+        </fieldset>
         <div class="form-field">
-          <label>Tell us about your business</label>
-          <textarea name="message" required placeholder="A short paragraph about what you do, where you are, and what you want your website to achieve."></textarea>
+          <label>Business name, and what the site must do</label>
+          <textarea name="message" required minlength="30" maxlength="2000" placeholder="Sharma Sweets, Jaipur. We want people to see the menu and order on WhatsApp. We have an Instagram page and our own photos."></textarea>
         </div>
         <button type="submit" class="btn btn-primary" id="formBtn">
           Send Enquiry <span class="arrow">→</span>
         </button>
         <div class="form-note">No spam. No sales sequences. Just a reply from a person.</div>
+        <div class="form-gate" id="formGate" role="status"></div>
         <div class="form-success" id="formSuccess">
           Thanks — your message is on its way. I'll reply within a few hours, promise.
         </div>
@@ -4487,7 +4590,7 @@ window.SITE_CONFIG = {
         <a href="#" data-social="instagram" data-social-keep aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="#" data-social="linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="#" data-social="behance" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
-        <a href="https://wa.me/918249992869" target="_blank" rel="noopener" data-wa-msg="quick" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
     </div>
     <div class="foot-col">
@@ -4516,7 +4619,7 @@ window.SITE_CONFIG = {
     </div>
     <div class="foot-col foot-reach">
       <h5>Start a project</h5>
-      <a class="foot-cta" href="https://wa.me/918249992869" target="_blank" rel="noopener" data-wa-msg="quick">
+      <a class="foot-cta" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick">
         <i class="fa-brands fa-whatsapp"></i> WhatsApp us
       </a>
       <a class="foot-mail" href="mailto:imayank.khandelwal@gmail.com" data-email-link data-email-subject="Website enquiry">
@@ -4575,7 +4678,7 @@ window.SITE_CONFIG = {
 </div>
 
 <!-- ==================== WHATSAPP FLOAT ==================== -->
-<a href="https://wa.me/918249992869" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/919999011395" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 
@@ -4585,7 +4688,7 @@ window.SITE_CONFIG = {
     <strong>Get your website built</strong>
     Live in 5–7 days · from ₹14,999
   </div>
-  <a href="https://wa.me/918249992869?text=Hi%20Mayank%2C%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener" class="sticky-wa-btn">
+  <a href="https://wa.me/919999011395?text=Hi%20Mayank%2C%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener" class="sticky-wa-btn">
     <i class="fa-brands fa-whatsapp"></i> Chat Now
   </a>
   <button class="sticky-wa-close" id="stickyWaClose" aria-label="Dismiss">×</button>
@@ -4940,11 +5043,36 @@ const form = document.getElementById('contactForm');
 /* Only / and /contact/ carry this view — the build strips the rest so each
    route page is about one thing. An unguarded listener here would throw and
    take every IIFE below it down with it. */
+/* Package preselect: pricing CTAs carry data-pkg. Set it now if the form is in
+   this document, and remember it for when /contact/ loads as its own page. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('[data-pkg]');
+  if (!a) return;
+  try { sessionStorage.setItem('nl_pkg', a.dataset.pkg); } catch {}
+  if (form && form.elements.package) form.elements.package.value = a.dataset.pkg;
+});
+if (form) {
+  form.elements._t.value = String(Date.now());
+  try { const p = sessionStorage.getItem('nl_pkg'); if (p) form.elements.package.value = p; } catch {}
+}
+/* First layer. Vendors and sub-₹10k budgets are turned away here, kindly, and
+   the Worker repeats every check because a static page can be bypassed. */
+const gate = document.getElementById('formGate');
+function gateSay(html) { gate.innerHTML = html; gate.classList.add('show'); }
 if (form) form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('formBtn');
   const success = document.getElementById('formSuccess');
   const error = document.getElementById('formError');
+  gate.classList.remove('show');
+  if (form.elements.intent.value === 'vendor') {
+    gateSay('Thanks, but this form is only for businesses that want a website. For partnerships or work, email <a href="mailto:hello@netloom.in?subject=Partnership">hello@netloom.in</a> with that in the subject.');
+    return;
+  }
+  if (form.elements.budget.value === 'lt10') {
+    gateSay('Our smallest package is &#8377;14,999, so below &#8377;10,000 we would not be the right fit, and we would rather say so now. <a href="/website-cost-in-india/">The cost guide</a> lists what each budget honestly buys.');
+    return;
+  }
   btn.disabled = true;
   btn.innerHTML = 'Sending… <span class="arrow">↻</span>';
   success.classList.remove('show');
@@ -4957,6 +5085,14 @@ if (form) form.addEventListener('submit', async (e) => {
     });
     if (res.ok) {
       if (window.fbq) fbq('track', 'Lead');
+      const out = await res.json().catch(() => ({}));
+      if (out.ref) {
+        const f = form.elements;
+        const txt = 'Hi Netloom, my enquiry reference is ' + out.ref + '. ' + f.name.value.trim() + ', ' + f.city.value + ' (' + f.type.value + ').';
+        success.innerHTML = 'Thanks &mdash; it is with me, reference <strong>' + out.ref + '</strong>. I reply within a few hours. ' +
+          '<a class="price-wa" style="display:inline-flex;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/' + window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(txt) + '">' +
+          '<i class="fa-brands fa-whatsapp"></i> Continue on WhatsApp with this reference</a>';
+      }
       success.classList.add('show');
       btn.innerHTML = 'Sent ✓';
       setTimeout(() => { form.reset(); btn.disabled = false; btn.innerHTML = 'Send Enquiry <span class="arrow">→</span>'; }, 4000);
@@ -5353,13 +5489,25 @@ document.querySelectorAll('.btn-primary,.btn-ghost').forEach(btn => {
   if (!bar) return;
   let dismissed = false;
   const threshold = window.innerHeight * 0.85;
-  window.addEventListener('scroll', () => {
-    if (dismissed) return;
-    bar.classList.toggle('visible', window.scrollY > threshold);
-  }, { passive: true });
+  /* On a phone the bar and the floating button sat on top of the contact
+     form's fields. Both stand down while the form is on screen or being typed
+     in: someone filling the form is already the lead the bar was asking for. */
+  const form = document.getElementById('contactForm');
+  let formOnScreen = false;
+  const sync = () => {
+    const hide = dismissed || formOnScreen || (form && form.contains(document.activeElement));
+    bar.classList.toggle('visible', !hide && window.scrollY > threshold);
+    document.body.classList.toggle('form-in-view', formOnScreen);
+  };
+  if (form && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { formOnScreen = e.isIntersecting; sync(); }).observe(form);
+    form.addEventListener('focusin', sync);
+    form.addEventListener('focusout', () => setTimeout(sync, 0));
+  }
+  window.addEventListener('scroll', sync, { passive: true });
   closeBtn.addEventListener('click', () => {
     dismissed = true;
-    bar.classList.remove('visible');
+    sync();
   });
 })();
 

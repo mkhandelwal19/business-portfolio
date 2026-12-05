@@ -17,7 +17,7 @@ same meaning — trim accordingly.
 | Wordmark accent | `<em>` inside `.nav-logo` | 1 word or the final syllable | This is the italic accent-coloured part. Pick the memorable half. |
 | Meta description | `<head>` | 150–160 chars | Written for a human reading search results, not for a crawler. Include the locality. |
 | Theme class | `<body class="theme-…">` | — | One of the eight. The vertical skill names it. |
-| Phone / WhatsApp | Local bar, contact, footer, floating button | — | Country code on WhatsApp links: `918249992869`, no `+`, no spaces |
+| Phone / WhatsApp | Local bar, contact, footer, floating button | — | Country code on WhatsApp links: `919999011395`, no `+`, no spaces |
 | Hours | `.local-bar[data-hours]` | — | Drives the live open/closed dot. Every day, including closed days. |
 
 ### `data-hours` format

@@ -17,7 +17,7 @@ node --check demo.js        # syntax, if you edited it
 # No leftover template content. Every one of these should return nothing.
 grep -rn "Aangan\|Basu Family\|Lumière\|Lumiere\|Praana\|Mallika\|Saha Properties\|Riyaaz\|Kolkata Craft" --include=*.html .
 grep -rn "Lorem ipsum\|TODO\|FIXME\|XXX\|placeholder" --include=*.html .
-grep -rn "918249992869" --include=*.html .     # Netloom's number, not the client's
+grep -rn "919999011395" --include=*.html .     # Netloom's number, not the client's
 grep -rn "netloom.in" --include=*.html .       # except the "Built by" credit
 ```
 

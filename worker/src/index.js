@@ -148,6 +148,40 @@ async function sendAll(env, messages) {
   }
 }
 
+/* ── lead qualification ──────────────────────────────────────────────────────
+   The form asks four multiple-choice questions so a reply can start from facts.
+   These helpers decide what is a lead at all, and how warm it is. */
+const ONE_OF = {
+  intent:   ['owner', 'behalf'],                       // 'vendor' is refused
+  need:     ['new', 'redesign', 'store', 'custom'],
+  budget:   ['10-25', '25-50', '50-150', '150+'],      // 'lt10' is refused
+  timeline: ['now', 'soon', 'exploring']
+};
+const MOBILE = /^(?:\+?91)?[6-9]\d{9}$/;
+
+function score(d) {
+  const b = { '10-25': 1, '25-50': 2, '50-150': 3, '150+': 4 }[d.budget] || 0;
+  const t = { now: 2, soon: 1, exploring: 0 }[d.timeline] || 0;
+  const s = b + t + (d.message.length >= 120 ? 1 : 0) + (d.intent === 'owner' ? 1 : 0);
+  return s >= 6 ? 'A' : s >= 3 ? 'B' : 'C';
+}
+
+/* A reference the visitor quotes on WhatsApp. With REF_SECRET set it is an HMAC
+   of their mobile number, so a later WhatsApp bot can check that the person
+   quoting it is the person who filled the form, without storing anything. */
+async function leadRef(env, phone10) {
+  const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  let bytes;
+  if (env.REF_SECRET) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.REF_SECRET),
+      { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(phone10)));
+  } else {
+    bytes = crypto.getRandomValues(new Uint8Array(5));
+  }
+  return 'NL-' + Array.from(bytes.slice(0, 5), x => ABC[x % ABC.length]).join('');
+}
+
 /* ── request handling ────────────────────────────────────────────────────── */
 
 function cors(origin, allowed) {
@@ -229,12 +263,35 @@ export default {
       phone:   oneLine(esc(f.phone)),
       package: oneLine(esc(f.package)),
       type:    oneLine(esc(f.type)),
-      message: esc(f.message).trim()
+      message: esc(f.message).trim(),
+      intent:   oneLine(esc(f.intent)),
+      need:     oneLine(esc(f.need)),
+      budget:   oneLine(esc(f.budget)),
+      timeline: oneLine(esc(f.timeline))
     };
 
-    if (!d.name || !d.email || !d.city || !d.package || !d.type || !d.message) {
+    /* Time trap. The page stamps _t when it loads; a person needs well over
+       four seconds to answer this form. Missing or too fast means a script, and
+       like the honeypot it gets a quiet 200 so it has nothing to adapt to. */
+    const age = Date.now() - Number(f._t);
+    if (!(age >= 4000)) return json({ ok: true }, 200, head);
+
+    if (!d.name || !d.email || !d.city || !d.package || !d.type || !d.message || !d.phone) {
       return json({ error: 'missing required fields' }, 422, head);
     }
+    for (const k of Object.keys(ONE_OF)) {
+      if (!ONE_OF[k].includes(d[k])) return json({ error: 'not a fit', field: k }, 422, head);
+    }
+    const phone10 = d.phone.replace(/[\s-]/g, '');
+    if (!MOBILE.test(phone10)) return json({ error: 'invalid phone' }, 422, head);
+    /* Link-stuffed messages are the classic SEO-spam shape. Real briefs carry
+       at most an Instagram page and a current site. */
+    const links = (d.message.match(/https?:\/\/|www\./gi) || []).length;
+    if (d.message.length < 30 || d.message.length > 2000 || links > 2) {
+      return json({ error: 'message rejected' }, 422, head);
+    }
+    d.tier = score(d);
+    d.ref = await leadRef(env, phone10.slice(-10));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
       return json({ error: 'invalid email' }, 422, head);
     }
@@ -244,7 +301,7 @@ export default {
       from:     env.MAIL_FROM,
       to:       env.MAIL_TO,
       replyTo:  d.email,
-      subject:  'Netloom enquiry — ' + d.name + ', ' + d.city + ' (' + d.package + ')',
+      subject:  '[' + d.tier + '] Netloom enquiry ' + d.ref + ' — ' + d.name + ', ' + d.city + ' (' + d.package + ')',
       text:     enquiryText(d),
       html:     enquiryHtml(env, d)
     });
@@ -271,7 +328,7 @@ export default {
       if (!sent.includes('enquiry')) {
         return json({ error: 'could not send' }, 502, head);
       }
-      return json({ ok: true, ack: sent.includes('ack') }, 200, head);
+      return json({ ok: true, ack: sent.includes('ack'), ref: d.ref }, 200, head);
     } catch (err) {
       console.error('smtp session failed:', err.message);
       return json({ error: 'could not send' }, 502, head);

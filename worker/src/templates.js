@@ -76,8 +76,18 @@ function firstName(full) {
 const PACKAGES = {
   starter:  'Starter — ₹14,999',
   business: 'Business — ₹24,999',
-  premium:  'Premium — ₹44,999'
+  premium:  'Premium — ₹44,999',
+  custom:   'Custom build — from ₹99,999',
+  unsure:   'Not sure yet'
 };
+/* Qualification answers, as the form's radio values. */
+const LABELS = {
+  intent:   { owner: 'Own business', behalf: 'For a client / employer', vendor: 'Vendor / job' },
+  need:     { new: 'First website', redesign: 'Redo current site', store: 'Online store', custom: 'Something custom' },
+  budget:   { lt10: 'Under ₹10k', '10-25': '₹10k–₹25k', '25-50': '₹25k–₹50k', '50-150': '₹50k–₹1.5L', '150+': '₹1.5L+' },
+  timeline: { now: 'This month', soon: '1–3 months', exploring: 'Just comparing' }
+};
+function label(kind, v) { return (LABELS[kind] && LABELS[kind][v]) || v || '—'; }
 function packageLabel(key) {
   return PACKAGES[String(key).toLowerCase()] || key;
 }
@@ -211,6 +221,11 @@ function enquiryHtml(env, d) {
           row('City', d.city) +
           row('Business', d.type) +
           row('Package', packageLabel(d.package)) +
+          row('Needs', label('need', d.need)) +
+          row('Budget', label('budget', d.budget)) +
+          row('Starting', label('timeline', d.timeline)) +
+          row('Writing as', label('intent', d.intent)) +
+          row('Lead', 'Tier ' + d.tier + ' · ' + d.ref) +
         '</table>' +
       '</td></tr>' +
       '<tr><td style="padding:24px 32px 0">' +
@@ -241,6 +256,11 @@ function enquiryText(d) {
     'City       ' + d.city,
     'Business   ' + d.type,
     'Package    ' + packageLabel(d.package),
+    'Needs      ' + label('need', d.need),
+    'Budget     ' + label('budget', d.budget),
+    'Starting   ' + label('timeline', d.timeline),
+    'Writing as ' + label('intent', d.intent),
+    'Lead       Tier ' + d.tier + ' · ' + d.ref,
     '',
     'MESSAGE',
     '-------',

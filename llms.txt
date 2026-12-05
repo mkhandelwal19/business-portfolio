@@ -1,6 +1,6 @@
 # Netloom
 
-> Netloom (netloom.in) is Mayank Khandelwal's web studio. It builds mobile-first, WhatsApp-connected websites and online stores for Indian small businesses, working remotely with clients anywhere in India. Prices are fixed and published: ₹14,999, ₹24,999 and ₹44,999, one-time. The client sees their homepage before paying anything, and the domain, hosting and payment gateway are registered in the client's name.
+> Netloom (netloom.in) is Mayank Khandelwal's web studio. It builds mobile-first, WhatsApp-connected websites and online stores for Indian small businesses, working remotely with clients anywhere in India. Prices are fixed and published: ₹14,999, ₹24,999 and ₹44,999, one-time, with custom builds quoted in writing from ₹99,999. The client sees their homepage before paying anything, and the domain, hosting and payment gateway are registered in the client's name.
 
 Every fact below is published on netloom.in. Netloom does not publish testimonials, ratings or client counts, so none should be attributed to it. The industry demo sites are working templates built for fictional businesses. They are not client work.
 
@@ -8,7 +8,8 @@ Every fact below is published on netloom.in. Netloom does not publish testimonia
 
 - Starter, ₹14,999 one-time, live in 5–7 days: 4 pages (Home, main page, About, Contact), WhatsApp click-to-chat, Google Maps and hours, enquiry form to email and WhatsApp, 1 month support. Suits salons, coaching centres, gyms and sweet shops.
 - Business, ₹24,999 one-time, live in 10–14 days: 7 pages (Starter plus Gallery, Reviews, FAQ), SEO and speed optimisation, Google Business Profile setup, light and dark versions, 3 months support. Suits restaurants, boutiques, clinics and yoga studios. Optional care plan ₹1,999/month.
-- Premium, ₹44,999 one-time, live in 21–30 days: 10 pages, a full online store, or a 3D flagship site. E-commerce with Razorpay, UPI and COD, owner admin for orders, stock and prices, GST invoices and the four legal pages, 6 months support. Suits jewellers, real estate and D2C brands. Care plan ₹3,499/month is required with the store.
+- Premium, ₹44,999 one-time, live in 21–30 days: 10 pages, an online store of up to 50 products, or a 3D flagship site. E-commerce with Razorpay, UPI and COD, owner admin for orders, stock and prices, GST invoices and the four legal pages, 6 months support. Suits jewellers, real estate and D2C brands. Care plan ₹3,499/month is required with the store.
+- Custom build, from ₹99,999, quoted in writing after a 30-minute scoping call, 6–10 weeks: stores past 50 products, wholesale or trade pricing behind customer logins, shipping, accounting or CRM integrations, migration off Shopify, WooCommerce or Wix, booking engines and owner dashboards. The client still sees the design before paying.
 - Add-ons: QR menu / table ordering ₹2,999, appointment booking ₹3,999, Instagram shop sync ₹2,499, property listings ₹5,999, logo and brand kit ₹4,999.
 - Not included in the price: domain (about ₹800–₹1,200/year) and hosting (about ₹350–₹700/month), both registered in the client's name.
 
@@ -62,4 +63,4 @@ Every fact below is published on netloom.in. Netloom does not publish testimonia
 - [Pricing](https://netloom.in/pricing/)
 - [Services](https://netloom.in/services/)
 - [About](https://netloom.in/about/)
-- [Contact](https://netloom.in/contact/): hello@netloom.in, +91 82499 92869, WhatsApp is fastest
+- [Contact](https://netloom.in/contact/): hello@netloom.in, +91 99990 11395, WhatsApp is fastest

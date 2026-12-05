@@ -1,3 +1,5 @@
+> **5 Dec 2026:** start from `outreach/nextgen-product-plan.md` (persona review + phased plan) and `outreach/whatsapp-meta-setup.md` (new number +91 99990 11395, lead qualification, deploy order). Both are gitignored, so they exist on this machine only.
+
 # Next session — Track A, Track B, and the ₹44,999 tier
 
 Written 5 September 2026. Everything described as "done" below is **live on

@@ -18,7 +18,7 @@ const env = {
   LOGO_URL: 'https://netloom.in/assets/email-logo.png',
   SITE_URL: 'https://netloom.in',
   MAIL_TO:  'hello@netloom.in',
-  WA_NUMBER: '918249992869'
+  WA_NUMBER: '919999011395'
 };
 
 /* Deliberately awkward sample data: a shouted name to prove the greeting is

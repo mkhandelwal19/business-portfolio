@@ -31,7 +31,7 @@ const ORIGIN = 'https://netloom.in';
 const TIERS = [
   { name: 'Starter',  price: '₹14,999', note: 'A presence that works: home, menu or services, about, contact.' },
   { name: 'Business', price: '₹24,999', note: 'Adds gallery, testimonials, FAQ and the booking or enquiry flow.', mid: true },
-  { name: 'Premium',  price: '₹44,999', note: 'The full build, or a store that takes money on the site.' }
+  { name: 'Premium',  price: '₹44,999', note: 'Ten pages, a 3D flagship, or a store of up to 50 products that takes money on the site.' }
 ];
 
 const VERTICALS = [
@@ -382,7 +382,7 @@ function build (v) {
       name: 'Netloom',
       url: ORIGIN + '/',
       email: 'hello@netloom.in',
-      telephone: '+91-82499-92869'
+      telephone: '+91-99990-11395'
     },
     offers: TIERS.map(t => ({
       '@type': 'Offer',
@@ -525,6 +525,7 @@ ${TIERS.map(t => `      <div class="tier${t.mid ? ' mid' : ''}">
         <p>${esc(t.note)}</p>
       </div>`).join('\n')}
     </div>
+    <p class="sub">Bigger catalogue, trade pricing or integrations? <a href="/pricing/#custom">Custom builds</a> are quoted in writing from ₹99,999 after a scoping call.</p>
   </section>
 
   <section>
@@ -543,7 +544,7 @@ ${v.faqs.map(f => `      <details>
       <p>You see your homepage before you pay anything. WhatsApp is fastest.</p>
       <div class="btns">
         <a class="btn btn-primary" href="/contact/">Get a free demo</a>
-        <a class="btn btn-ghost" href="https://wa.me/918249992869" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn-ghost" href="https://wa.me/919999011395" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
   </section>
