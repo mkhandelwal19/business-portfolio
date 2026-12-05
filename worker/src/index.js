@@ -24,7 +24,7 @@ import { connect } from 'cloudflare:sockets';
 
 import {
   b64, encodeHeader, wrap76, esc, oneLine,
-  enquiryHtml, enquiryText, ackHtml, ackText
+  enquiryHtml, enquiryText, ackHtml, ackText, waLeadHtml, waLeadText
 } from './templates.js';
 
 import { handleOrder, handleVerify, handleWebhook } from './commerce.js';
@@ -221,12 +221,11 @@ export default {
        with the Meta app secret. GET is Meta's one-time verification. Each lead
        card is also emailed, so a lead survives a missed WhatsApp alert. */
     if (path === '/wa/webhook') {
-      return handleWa(request, { ...env, WA_KV: waStore(env) }, ctx, (subject, body) => sendAll(env, [{
+      return handleWa(request, { ...env, WA_KV: waStore(env) }, ctx, (subject, card, lead) => sendAll(env, [{
         label: 'wa-lead', to: env.MAIL_TO,
         data: buildMessage({
-          fromName: env.FROM_NAME, from: env.MAIL_FROM, to: env.MAIL_TO, subject, text: body,
-          html: '<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">' +
-                body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>'
+          fromName: env.FROM_NAME, from: env.MAIL_FROM, to: env.MAIL_TO, subject,
+          text: waLeadText(lead), html: waLeadHtml(env, lead)
         })
       }]));
     }

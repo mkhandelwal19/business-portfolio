@@ -1,6 +1,6 @@
 /* wa/: the WhatsApp front desk (worker/src/wa.js).
    Plays whole conversations through the webhook against a fake Graph API and
-   an in-memory KV: the questions arrive in order, vendors and tiny budgets stop
+   an in-memory KV: the questions arrive in order, vendors and bots stop
    short of the owner, a real lead becomes a card, and the owner's swipe-reply
    reaches the customer. Nothing here talks to Meta. */
 'use strict';
@@ -29,7 +29,8 @@ module.exports = async function () {
     return { ok: true, status: 200, json: async () => ({ messages: [{ id: 'wamid.' + (++n) }] }) };
   };
   const mails = [];
-  const notify = async (subject, body) => { mails.push({ subject, body }); };
+  const notify = async (subject, body, lead) => { mails.push({ subject, body, lead }); };
+  const { waLeadHtml, waLeadText } = await import('../worker/src/templates.js');
 
   const sign = raw => 'sha256=' + crypto.createHmac('sha256', 'sec').update(raw).digest('hex');
   let mid = 0;
@@ -74,10 +75,10 @@ module.exports = async function () {
   s.check(sent[0].interactive.type === 'list', 'business type comes as a list');
   s.check(sent[0].interactive.action.sections[0].rows.every(x => x.title.length <= 24), 'list rows fit WhatsApp\'s 24-character limit');
   await inbound(C, pick('type:food'));
-  await inbound(C, pick('need:store'));
-  s.check(sent[0].interactive.action.sections[0].rows.length === 5, 'budget list has five bands');
-  await inbound(C, pick('budget:50-150'));
-  s.check(sent[0].interactive.type === 'button', 'timeline comes as buttons');
+  s.check(sent[0].interactive.action.sections[0].rows.every(x => /₹/.test(x.description)), 'every need option shows its price');
+  await inbound(C, pick('need:custom'));
+  s.check(sent[0].interactive.type === 'button' && /When would you like to start/.test(bodyOf(sent[0])),
+    'no budget question: the package picked already says it, so the timeline comes next');
   await inbound(C, tap('timeline:now'));
   s.check(/business name and city/.test(bodyOf(sent[0])), 'then asks for business name and city');
   await inbound(C, { body: 'Sharma Sweets, Jaipur' });
@@ -86,7 +87,16 @@ module.exports = async function () {
   s.check(sent.filter(p => p.type === 'template').map(p => p.to).sort().join() === [ADMIN, PARTNER].sort().join(),
     'both owners\' 24-h windows are shut, so each gets the alert template');
   s.check(mails.length === 1 && /^\[A\] WhatsApp lead/.test(mails[0].subject) && /Sharma Sweets/.test(mails[0].body),
-    'the lead card is emailed as an A-lead');
+    'a custom build starting this month is emailed as an A-lead');
+  s.check(/Need: Something custom/.test(mails[0].body) && /Start: This month/.test(mails[0].body) && !/Budget/.test(mails[0].body),
+    'the card shows need and start, with no budget line');
+  const mailEnv = { SITE_URL: 'https://netloom.in', LOGO_URL: 'https://netloom.in/assets/email-logo.png',
+                    MAIL_TO: 'hello@netloom.in', WA_NUMBER: '919999011395' };
+  const html = waLeadHtml(mailEnv, mails[0].lead);
+  s.check(/assets\/email-whatsapp\.png/.test(html) && /From WhatsApp Business/.test(html) &&
+          html.includes('A-lead · ' + ref) && html.includes('+91 98765 43210') && html.includes('Something custom'),
+    'the lead email carries the WhatsApp mark, tier, reference, number and answers');
+  s.check(/Premium — ₹44,999/.test(waLeadText(mails[0].lead)), 'its plain-text part names the package asked about');
   s.check(/Premium|premium/.test(mails[0].body), 'the package named in the opener is on the card');
 
   /* The owner answers */
@@ -124,15 +134,8 @@ module.exports = async function () {
   await inbound(V, { body: 'Please reply sir' }, 'SEO Expert');
   s.check(sent.length === 0, 'and silence after that');
 
-  const L = '919000000002';
-  await inbound(L, { body: 'hi' }, 'Raju');
-  await inbound(L, tap('intent:owner'), 'Raju');
-  await inbound(L, pick('type:retail'), 'Raju');
-  await inbound(L, pick('need:new'), 'Raju');
-  await inbound(L, pick('budget:lt10'), 'Raju');
-  s.check(sent.length === 1 && /would not be the right fit/.test(bodyOf(sent[0])), 'under ₹10k is told kindly, and stops');
-  await inbound(L, { body: 'menu' }, 'Raju');
-  s.check(sent.length === 1 && sent[0].interactive, '"menu" starts a parked chat again');
+  await inbound(V, { body: 'menu' }, 'SEO Expert');
+  s.check(sent.length === 1 && sent[0].interactive, '"menu" starts a closed chat again');
 
   const B = '919000000003';
   await inbound(B, { body: 'x' }, 'bot');
@@ -153,8 +156,8 @@ module.exports = async function () {
   s.check(/What kind of business/.test(bodyOf(sent[0])), 'old buttons tapped again and again never park the chat');
 
   const mailsBefore = mails.length;
-  s.check(![V, L, B].some(x => mails.slice(0, mailsBefore).some(mm => mm.body.includes(x))),
-    'no vendor, tiny budget or bot produced a lead card');
+  s.check(![V, B].some(x => mails.slice(0, mailsBefore).some(mm => mm.body.includes(x))),
+    'no vendor or bot produced a lead card');
 
   /* A website enquirer who quotes their form reference */
   const W = '919812345678';

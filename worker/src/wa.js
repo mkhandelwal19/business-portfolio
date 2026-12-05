@@ -1,8 +1,9 @@
 /* wa.js: the WhatsApp front desk for +91 99990 11395.
    ----------------------------------------------------------------------------
-   Meta posts every inbound message to /wa/webhook. A visitor is asked five
-   tap-to-answer questions and one typed line. Vendors, job seekers and
-   budgets under ₹10k are answered politely and go no further. Everyone else
+   Meta posts every inbound message to /wa/webhook. A visitor is asked four
+   tap-to-answer questions (the package options show their prices) and one
+   typed line. Vendors and job seekers are answered politely and go no
+   further. Everyone else
    becomes a lead card on the owner's own WhatsApp (ADMIN_WA).
 
    From then on the bot is a relay. The owner swipe-replies to any message from
@@ -39,14 +40,13 @@ const TYPES = [
 ];
 const NEEDS = [
   ['new', 'First website', 'Starter ₹14,999 · Business ₹24,999'],
-  ['redesign', 'Redo my current site', 'Keep your domain, new design'],
+  ['redesign', 'Redo my current site', 'From ₹14,999 · keep your domain'],
   ['store', 'Online store', 'Premium ₹44,999 · up to 50 products'],
   ['custom', 'Something custom', 'From ₹99,999 · bigger stores, integrations']
 ];
-const BUDGETS = [
-  ['lt10', 'Under ₹10,000'], ['10-25', '₹10,000 – ₹25,000'], ['25-50', '₹25,000 – ₹50,000'],
-  ['50-150', '₹50,000 – ₹1.5 lakh'], ['150+', '₹1.5 lakh +']
-];
+/* The need options show the prices, so there is no budget question: the
+   package picked stands in for a budget when the lead is graded (lead.js bands). */
+const BAND = { new: '10-25', redesign: '10-25', store: '25-50', custom: '50-150' };
 const TIMES = [['now', 'This month'], ['soon', 'In 1–3 months'], ['exploring', 'Just comparing']];
 const label = (rows, id) => (rows.find(r => r[0] === id) || [, '—'])[1];
 
@@ -73,20 +73,15 @@ const ASK = {
     [['intent:owner', 'My business website'], ['intent:client', 'Existing client'], ['intent:other', 'Vendor / job / other']]),
   type: () => list('Great! What kind of business is it?', 'Business type', pre('type', TYPES)),
   need: () => list('What do you need?', 'Choose one', pre('need', NEEDS)),
-  budget: () => list('What budget have you set aside? Prices are fixed and published, so this just helps ' +
-    'Mayank suggest the right pack.', 'Budget', pre('budget', BUDGETS)),
   timeline: () => buttons('When would you like to start?', pre('timeline', TIMES)),
   name: () => text('Last one ✍️ Type your *business name and city* in one message.\n\nExample: Sharma Sweets, Jaipur')
 };
-const NEXT = { intent: 'type', type: 'need', need: 'budget', budget: 'timeline', timeline: 'name' };
+const NEXT = { intent: 'type', type: 'need', need: 'timeline', timeline: 'name' };
 
 const COPY = {
   vendor: 'Thanks for reaching out! This number is only for clients who want a website. ' +
     'For partnerships or jobs, please email hello@netloom.in 🙏\n\nTapped that by mistake? Type *menu*.',
   client: 'Got it 👍 Mayank will reply here shortly.',
-  notfit: 'Thank you for being upfront 🙏 Our smallest package is ₹14,999, so we would not be the right fit ' +
-    'at that budget, and we would rather say so now.\n\nThis guide shows what each budget honestly buys: ' +
-    'netloom.in/website-cost-in-india\n\nIf your plans change, just type *menu*.',
   retry: 'Please tap one of the options 👇',
   parked: 'No problem. Whenever you are ready, type *menu* to start again.',
   done: (first, ref, tier) => `Thank you${first ? ', ' + first : ''}! 🙏 Your reference is *${ref}*.\n\n` +
@@ -233,7 +228,7 @@ async function handOff(env, from, st, notify, headline) {
     (st.name || 'No name') + ' (+' + from + ')',
     a.biz,
     a.type && 'Type: ' + label(TYPES, a.type) + ' · Need: ' + label(NEEDS, a.need),
-    a.budget && 'Budget: ' + label(BUDGETS, a.budget) + ' · Start: ' + label(TIMES, a.timeline),
+    a.timeline && 'Start: ' + label(TIMES, a.timeline),
     a.pkg && 'Asked about: ' + a.pkg,
     'Source: ' + (st.src || 'Direct'),
     '',
@@ -243,7 +238,10 @@ async function handOff(env, from, st, notify, headline) {
   open[from] = { n: st.name, r: st.ref, b: a.biz, t: Date.now() };
   await env.WA_KV.put('open', JSON.stringify(open));
   await toAdmin(env, { c: from, body: card, who: first });
-  if (notify) await notify('[' + (st.tier || '-') + '] WhatsApp lead ' + (st.ref || '') + ' — ' + (st.name || from), card)
+  const lead = { kind: headline.replace(/^\S+\s/, ''), tier: st.tier, ref: st.ref, name: st.name, phone: from,
+    biz: a.biz, type: a.type && label(TYPES, a.type), need: a.need && label(NEEDS, a.need),
+    start: a.timeline && label(TIMES, a.timeline), pkg: a.pkg, src: st.src || 'Direct' };
+  if (notify) await notify('[' + (st.tier || '-') + '] WhatsApp lead ' + (st.ref || '') + ' — ' + (st.name || from), card, lead)
     .catch(e => console.error('wa email:', e.message));
 }
 
@@ -288,7 +286,7 @@ async function step(env, from, st, m, notify) {
   if (st.step === 'name' && !id) {
     if (t.length < 3 || t.length > 120 || !/\p{L}{2}/u.test(t)) return retry(env, from, st, reply);
     st.a.biz = t;
-    st.tier = score({ budget: st.a.budget, timeline: st.a.timeline, intent: 'owner', message: t });
+    st.tier = score({ budget: BAND[st.a.need], timeline: st.a.timeline, intent: 'owner', message: t });
     st.ref = await leadRef(env, from.slice(-10));
     st.step = 'human';
     await reply(text(COPY.done(first, st.ref, st.tier)));
@@ -306,7 +304,6 @@ async function step(env, from, st, m, notify) {
     await reply(text(COPY.client));
     return handOff(env, from, st, notify, '🔁 Existing client');
   }
-  if (st.step === 'budget' && opt === 'lt10') { st.step = 'closed'; return reply(text(COPY.notfit)); }
   st.step = NEXT[st.step];
   return reply(ASK[st.step](first));
 }
@@ -338,7 +335,7 @@ async function onMessage(env, m, profileName, notify) {
   const now = Date.now();
   if (now - (st.t0 || 0) > 60000) { st.t0 = now; st.c = 0; }
   st.c = (st.c || 0) + 1;
-  if (st.c <= 15) {        // the questions alone take 7 taps; 15+ a minute is a script
+  if (st.c <= 15) {        // the questions take 5 messages; 15+ a minute is a script
     st.name = st.name || profileName;
     if (m.referral && !st.src) st.src = 'Ad: ' + (m.referral.headline || m.referral.source_id || 'click-to-WhatsApp');
     try { await step(env, from, st, m, notify); }

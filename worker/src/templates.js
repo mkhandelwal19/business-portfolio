@@ -389,11 +389,102 @@ function ackText(env, d) {
   ].join('\n');
 }
 
+/* ── WhatsApp lead (wa.js → index.js notify) ─────────────────────────────── */
+/* d: { kind, tier, ref, name, phone, biz, type, need, start, pkg, src }.
+   The owners reply on WhatsApp, not by mail: the button opens their chat with
+   the business number, where the bot has put the same lead card. */
 
+const WA_GREEN = '#25D366';
+const TIER = { A: ['#E3F6EA', '#11703A'], B: ['#FDF3D8', '#8A6100'], C: ['#EEF0F3', '#4A5160'] };
+
+function waPhone(n) {
+  const d = String(n || '').replace(/\D/g, '');
+  return d.length === 12 && d.startsWith('91') ? '+91 ' + d.slice(2, 7) + ' ' + d.slice(7) : '+' + d;
+}
+
+function waLeadHtml(env, d) {
+  const tier = TIER[d.tier] || TIER.C;
+  const pill = (d.tier ? d.tier + '-lead' : d.kind) + (d.ref ? ' · ' + d.ref : '');
+  const phone = waPhone(d.phone);
+  const rows = [
+    ['WhatsApp', phone, 'tel:+' + String(d.phone).replace(/\D/g, '')],
+    ['Type', d.type], ['Needs', d.need], ['Starting', d.start],
+    ['Asked about', d.pkg && packageLabel(d.pkg)], ['Source', d.src]
+  ].filter(r => r[1]);
+  return '<!doctype html><html><body style="margin:0;padding:0;background-color:' + BRAND.wash + '">' +
+    preheader(pill + ' · ' + (d.name || phone) + (d.biz ? ' · ' + d.biz : '')) +
+    shell(env,
+      header(env, 'WhatsApp lead') +
+      '<tr><td style="background-color:#E9F9EF;padding:16px 32px;border-bottom:1px solid #CDEFD9">' +
+        '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+          '<td width="36" style="vertical-align:middle">' +
+            '<img src="' + env.SITE_URL + '/assets/email-whatsapp.png" width="36" height="36" alt="WhatsApp" ' +
+                 'style="display:block;border:0;width:36px;height:36px">' +
+          '</td>' +
+          '<td style="vertical-align:middle;padding-left:12px;font-family:' + FONT + ';font-size:13px;' +
+                     'line-height:19px;color:#1F5E3A">' +
+            '<strong style="font-size:14px;color:#0F3D24">From WhatsApp Business</strong><br>' +
+            'Qualified by the Netloom assistant on ' + waPhone(env.WA_NUMBER) +
+          '</td>' +
+        '</tr></table>' +
+      '</td></tr>' +
+      '<tr><td style="padding:28px 32px 4px">' +
+        '<span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:' + tier[0] + ';' +
+              'font-family:' + FONT + ';font-size:11px;font-weight:700;letter-spacing:.6px;color:' + tier[1] + '">' +
+          h(pill) + '</span>' +
+        '<h1 style="margin:12px 0 4px;font-family:' + FONT + ';font-size:23px;line-height:30px;' +
+                   'font-weight:700;letter-spacing:-.3px;color:' + BRAND.ink + '">' + h(d.name || phone) + '</h1>' +
+        (d.biz ? '<p style="margin:0;font-family:' + FONT + ';font-size:14px;color:' + BRAND.inkSoft + '">' +
+          h(d.biz) + '</p>' : '') +
+      '</td></tr>' +
+      '<tr><td style="padding:18px 32px 0">' +
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
+          rows.map(r => row(r[0], r[1], r[2])).join('') +
+        '</table>' +
+      '</td></tr>' +
+      '<tr><td style="padding:24px 32px 0">' +
+        '<div style="border-left:3px solid ' + WA_GREEN + ';background-color:' + BRAND.wash + ';' +
+                    'padding:14px 18px;border-radius:0 8px 8px 0;font-family:' + FONT + ';' +
+                    'font-size:14px;line-height:22px;color:' + BRAND.ink + '">' +
+          '<strong>To reply:</strong> open WhatsApp and swipe-reply to this lead\'s card from the Netloom bot. ' +
+          'It reaches them from the business number, so your own number stays private. ' +
+          'Swipe-reply <strong>/done</strong> when the chat is finished.' +
+        '</div>' +
+      '</td></tr>' +
+      '<tr><td style="padding:24px 32px 30px">' +
+        button('https://wa.me/' + String(env.WA_NUMBER).replace(/\D/g, ''), 'Open WhatsApp', true) +
+      '</td></tr>' +
+      footer(env, 'Sent by the Netloom WhatsApp assistant · ' + istStamp())
+    ) +
+  '</body></html>';
+}
+
+function waLeadText(d) {
+  const line = (k, v) => v ? (k + '            ').slice(0, 12) + v : null;
+  return [
+    'NEW WHATSAPP LEAD · ' + (d.tier ? d.tier + '-lead' : d.kind) + (d.ref ? ' · ' + d.ref : ''),
+    '',
+    line('Name', d.name),
+    line('WhatsApp', waPhone(d.phone)),
+    line('Business', d.biz),
+    line('Type', d.type),
+    line('Needs', d.need),
+    line('Starting', d.start),
+    line('Asked about', d.pkg && packageLabel(d.pkg)),
+    line('Source', d.src),
+    '',
+    'To reply, swipe-reply to this lead\'s card from the Netloom bot on WhatsApp.',
+    'Your own number stays private. Swipe-reply /done when the chat is finished.',
+    '',
+    '--',
+    'Sent by the Netloom WhatsApp assistant · ' + istStamp()
+  ].filter(x => x !== null).join('\n');
+}
 
 export {
   BRAND, FONT,
   b64, encodeHeader, wrap76, esc, oneLine, h,
   firstName, packageLabel, istStamp,
-  enquiryHtml, enquiryText, ackHtml, ackText
+  enquiryHtml, enquiryText, ackHtml, ackText,
+  waLeadHtml, waLeadText
 };

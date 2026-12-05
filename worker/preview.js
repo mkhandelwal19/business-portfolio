@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { enquiryHtml, enquiryText, ackHtml, ackText } from './src/templates.js';
+import { enquiryHtml, enquiryText, ackHtml, ackText, waLeadHtml, waLeadText } from './src/templates.js';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -44,4 +44,11 @@ fs.writeFileSync(path.join(out, 'ack.html'), ackHtml(env, sample), 'utf8');
 fs.writeFileSync(path.join(out, 'enquiry.txt'), enquiryText(sample), 'utf8');
 fs.writeFileSync(path.join(out, 'ack.txt'), ackText(env, sample), 'utf8');
 
-console.log('wrote preview/enquiry.html, preview/ack.html and the .txt parts');
+/* A WhatsApp lead as wa.js hands it to the mailer. */
+const lead = { kind: 'A-lead', tier: 'A', ref: 'NL-7KQ2M', name: 'Priya Sharma', phone: '919876543210',
+  biz: 'Sharma Sweets, Jaipur', type: 'Restaurant / café / food', need: 'Online store',
+  start: 'This month', pkg: 'premium', src: 'Ad: Your shop, online in 10 days' };
+fs.writeFileSync(path.join(out, 'wa-lead.html'), waLeadHtml(env, lead), 'utf8');
+fs.writeFileSync(path.join(out, 'wa-lead.txt'), waLeadText(lead), 'utf8');
+
+console.log('wrote preview/enquiry.html, preview/ack.html, preview/wa-lead.html and the .txt parts');
