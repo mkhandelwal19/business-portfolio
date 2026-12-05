@@ -125,6 +125,23 @@ module.exports = async function () {
   await inbound(ADMIN, { body: '/leads' }, 'Mayank');
   s.check(bodyOf(sent[0]).includes(ref), '/leads lists the open chat');
 
+  /* Meta refuses a send we thought was inside the window: it queues instead */
+  const okFetch = global.fetch;
+  global.fetch = async (url, init) => {
+    const b = JSON.parse(init.body);
+    if (b.to === PARTNER && b.type === 'text') {
+      sent.push(b);
+      return { ok: false, status: 400, json: async () => ({ error: { code: 131047, message: 'Re-engagement message' } }) };
+    }
+    return okFetch(url, init);
+  };
+  await inbound(C, { body: 'Also need a logo' });
+  global.fetch = okFetch;
+  s.check(sent.some(p => p.to === PARTNER && p.type === 'template') &&
+          JSON.parse(kv.get('admin:queue:' + PARTNER) || '[]').some(i => /logo/.test(i.body)),
+    'a send refused for a shut window is queued with an alert, not dropped');
+  kv.delete('admin:queue:' + PARTNER);
+
   /* The ones that never reach the owner */
   const V = '919000000001';
   await inbound(V, { body: 'Dear sir we provide SEO services' }, 'SEO Expert');

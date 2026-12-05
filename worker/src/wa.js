@@ -162,8 +162,10 @@ async function toAdmin(env, item, except) {
     if (admin === except || admin === item.c) continue;
     const last = Number(await env.WA_KV.get('admin:last:' + admin)) || 0;
     if (Date.now() - last < WINDOW_MS) {
-      await deliver(env, admin, item).catch(e => console.error('wa deliver:', e.message));
-      continue;
+      /* 131047: Meta says the window is shut after all (our clock is only a
+         guess, e.g. after a number change). Fall through and queue it. */
+      try { await deliver(env, admin, item); continue; }
+      catch (e) { if (e.code !== 131047) { console.error('wa deliver:', e.message); continue; } }
     }
     const qk = 'admin:queue:' + admin;
     const q = (await env.WA_KV.get(qk, 'json')) || [];
