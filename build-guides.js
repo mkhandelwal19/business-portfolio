@@ -26,7 +26,7 @@ const GUIDES = [
     nav: 'Website cost',
     title: 'What Does a Website Cost in India? (2026)',
     desc: 'An honest breakdown of website costs in India: real price bands, the running costs nobody quotes, and the five ways small businesses get overcharged. Updated 2026.',
-    h1: 'What does a website cost <em>in India?</em>',
+    h1: 'What does a website cost in India?',
     lede: 'Most studios will not put a number in writing until they have you on a call. Here are the numbers, including the ones that are inconvenient for us.',
 
     answer: {
@@ -117,11 +117,13 @@ function plain (s) {
   return String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
-const LOGO = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">'
-  + '<path d="M31 24 L69 76" stroke="#C9A84C" stroke-width="15"/>'
-  + '<rect x="17" y="18" width="15" height="64" fill="#F4EFE6"/>'
-  + '<rect x="68" y="18" width="15" height="64" fill="#F4EFE6"/>'
-  + '<path d="M31 24 L45 43" stroke="#C9A84C" stroke-width="15"/></svg>';
+const LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+  + '<rect width="100" height="100" rx="22" fill="#0A0F1E"/>'
+  + '<path d="M31 24 L69 76" stroke="#E0A94A" stroke-width="15"/>'
+  + '<rect x="17" y="18" width="15" height="64" fill="#F5F2EC"/>'
+  + '<rect x="68" y="18" width="15" height="64" fill="#F5F2EC"/>'
+  + '<path d="M31 24 L45 43" stroke="#E0A94A" stroke-width="15"/>'
+  + '</svg>';
 
 const FAVICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
   + "<rect width='100' height='100' rx='22' fill='%230A0F1E'/>"
@@ -218,9 +220,8 @@ function build (g) {
 <meta name="twitter:image" content="${ORIGIN}/og-cover.png">
 
 <link rel="icon" type="image/svg+xml" href="${FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/vertical.css">
 
 <script type="application/ld+json">
@@ -244,7 +245,7 @@ ${JSON.stringify(faqLd, null, 2)}
 <body>
 
 <nav class="nav">
-  <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom<em>.</em></span></a>
+  <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom</span></a>
   <ul>
     <li><a href="/work/">Work</a></li>
     <li><a href="/services/">Services</a></li>
@@ -315,7 +316,7 @@ ${g.faqs.map(f => `      <details>
       <h2>Want a number for your business?</h2>
       <p>Tell us what you do and we will quote you a fixed price, in writing, before any work starts.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="/contact/">Get a free demo</a>
+        <a class="btn btn-primary" href="/contact/">Start with my homepage</a>
         <a class="btn btn-ghost" href="https://wa.me/919999011395" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>

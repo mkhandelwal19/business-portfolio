@@ -19,6 +19,14 @@ module.exports = function run(){
   s.check(/Sharma Salon/.test(r.document.querySelector('.nav-logo').textContent), 'embed=1: wordmark swapped');
   s.check(!r.document.querySelector('.cookie-banner'), 'embed=1: cookie banner suppressed');
 
+  // Page two inside the homepage preview must stay embedded and keep the
+  // theme the visitor picked there, or the demo bar and dark mode come back.
+  const inner = l => /^(?!https?:|mailto:|tel:|#)/.test(l.getAttribute('href'));
+  r = demo('?biz=Sharma%20Salon&embed=1&theme=light');
+  const embLinks = [...r.document.querySelectorAll('a[href]')].filter(inner);
+  s.check(embLinks.length > 0 && embLinks.every(l => /embed=1/.test(l.href) && /theme=light/.test(l.href)),
+    'embed=1: internal links carry embed=1 and the theme');
+
   r = demo('');
   s.check(!!r.document.querySelector('.preview-bar'), 'no params: preview bar untouched');
   s.check(!r.document.documentElement.classList.contains('is-embedded'), 'no params: is-embedded not set');
@@ -27,6 +35,11 @@ module.exports = function run(){
   s.check(!!r.document.querySelector('.preview-bar'), 'biz only: preview bar kept');
   s.check(/Sharma Salon/.test(r.document.querySelector('.nav-logo').textContent), 'biz only: wordmark swapped');
   s.check(!!r.document.querySelector('.pb-biz'), 'biz only: "Previewing as" pill shown');
+
+  r = demo('?biz=Sharma%20Salon&theme=light');
+  const ownLinks = [...r.document.querySelectorAll('a[href]')].filter(inner);
+  s.check(ownLinks.length > 0 && ownLinks.every(l => !/theme=|embed=/.test(l.href)),
+    'standalone: links carry neither theme nor embed, so the visitor toggle wins');
 
   return Promise.resolve(s.report());
 };

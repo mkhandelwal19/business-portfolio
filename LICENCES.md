@@ -122,10 +122,14 @@ subject matter entirely.
 | Dependency | Version | Licence | How it is loaded |
 |------------|---------|---------|------------------|
 | three.js | 0.147.0 | MIT | CDN, `cdnjs.cloudflare.com`, pinned |
-| Font Awesome Free | 6.5.1 | CC BY 4.0 (icons), SIL OFL 1.1 (font), MIT (code) | CDN, `cdnjs.cloudflare.com` |
-| Playfair Display | — | SIL OFL 1.1 | Google Fonts |
-| DM Sans | — | SIL OFL 1.1 | Google Fonts |
-| JetBrains Mono | — | SIL OFL 1.1 | Google Fonts |
+| Font Awesome Free | 6.5.1 | CC BY 4.0 (icons), SIL OFL 1.1 (font), MIT (code) | CDN, `cdnjs.cloudflare.com`; demo templates only since 5 Dec 2026 |
+| Playfair Display | — | SIL OFL 1.1 | Google Fonts, demo templates only |
+| DM Sans | — | SIL OFL 1.1 | Google Fonts, demo templates only |
+| JetBrains Mono | — | SIL OFL 1.1 | Google Fonts, demo templates only |
+| Instrument Sans | 1.000 | SIL OFL 1.1, © 2022 The Instrument Sans Project Authors | self-hosted subset, `assets/fonts/instrument-sans.woff2` (studio pages) |
+| Newsreader | 1.003 | SIL OFL 1.1, © 2020 The Newsreader Project Authors | self-hosted subsets, `assets/fonts/newsreader*.woff2` (studio pages) |
+| Simple Icons (WhatsApp glyph) | — | CC0 1.0 | path inlined as `#i-wa` in `index.html`; the mark is Meta's trademark, used only to label WhatsApp links |
+| fontTools | 4.x | MIT | local tooling only (font subsetting), not shipped |
 | jsdom | ^30 | MIT | dev dependency, not shipped |
 | Pillow | 12.2 | MIT-CMU | local tooling only, not shipped |
 
@@ -186,3 +190,28 @@ published at `/restaurant/` — but it now also appears on the home page, which
 is the most-seen page on the domain. Whatever answer closes section 1 covers
 this file too; if a photograph has to be withdrawn, regenerate the capture
 after the replacement lands rather than editing the WebP.
+
+**Retired 5 Dec 2026.** The redesign's hero uses `assets/work/restaurant-m.webp`
+(section 7) and nothing referenced these files any more, so they were deleted.
+
+---
+
+## 7. Studio fonts and work screenshots — added 5 December 2026
+
+**Fonts.** Instrument Sans and Newsreader are both SIL OFL 1.1 with no
+Reserved Font Name, so subsetting them and serving them under their own names
+is allowed. The subsets were made with fontTools from the Google Fonts
+releases. Each `.woff2` keeps its copyright notice (name ID 0) and the licence
+URL (name ID 14), which is how the licence travels with a web font. The
+studio's other icons (`#i-mail`, `#i-pin`, the N mark) are drawn in-house.
+
+**Screenshots.** `assets/work/*-d.webp` (800 x 506) and `*-m.webp` (600 x 1298)
+are headless-Chrome captures of this repo's own demo pages at `?embed=1`,
+re-encoded to WebP. `restaurant-m.webp` was recaptured with the demo's floating
+WhatsApp button hidden, so the hero phone frame does not show half a button.
+Regenerate them from the pages, never by editing the images.
+
+**They inherit section 1's open question.** Every capture shows demo
+photography from `assets/photos/`, whose provenance is unrecorded. Whatever
+answer closes section 1 covers these too; if a photograph is withdrawn,
+recapture after the replacement lands.

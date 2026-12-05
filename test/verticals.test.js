@@ -168,13 +168,20 @@ module.exports = function run(){
   // followed by star-slash) closes it early; CSS error recovery then eats the
   // whole :root block and every colour silently becomes undefined, while fonts
   // and layout keep working. It looked like a theme bug. It cost a build.
+  // The colours now live in assets/tokens.css, so the same guard applies there.
   {
+    const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
+    const afterTokensComment = tokens.slice(tokens.indexOf('*/') + 2);
+    s.check(/:root\s*\{/.test(afterTokensComment),
+      'tokens.css: :root survives the opening comment');
+    s.check(['--paper', '--ink', '--accent'].every(t => new RegExp(t + '\\s*:').test(afterTokensComment)),
+      'tokens.css: colour tokens are defined, not swallowed');
     const css = fs.readFileSync(path.join(ROOT, 'vertical.css'), 'utf8');
-    const afterFirstComment = css.slice(css.indexOf('*/') + 2);
-    s.check(/:root\s*\{/.test(afterFirstComment),
-      'vertical.css: :root survives the opening comment');
-    s.check(/--bg\s*:/.test(afterFirstComment) && /--gold\s*:/.test(afterFirstComment),
-      'vertical.css: colour tokens are defined, not swallowed');
+    s.check(/^\s*\*,\*::before/.test(css.slice(css.indexOf('*/') + 2)),
+      'vertical.css: the opening comment ends where it should');
+    const page = fs.readFileSync(path.join(ROOT, 'website-design-for-restaurants/index.html'), 'utf8');
+    const t = page.indexOf('/assets/tokens.css'), v = page.indexOf('/vertical.css');
+    s.check(t > -1 && v > t, 'generated pages load tokens.css before vertical.css');
   }
 
   // ── the doorway-page guard ──

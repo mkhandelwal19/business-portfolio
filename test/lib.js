@@ -18,6 +18,12 @@ const ROOT = path.resolve(__dirname, '..');
 function loadPage(relPath, { url, inline, stub } = {}) {
   let html = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 
+  // index.html and its route pages load their behaviour from /assets/site.js.
+  // Always run it: a page whose script never ran would pass every markup check.
+  inline = Object.assign({}, inline);
+  const SITE_JS = '<script src="/assets/site.js"></script>';
+  if (html.includes(SITE_JS)) inline[SITE_JS] = 'assets/site.js';
+
   if (inline) {
     for (const [tag, file] of Object.entries(inline)) {
       const src = fs.readFileSync(path.join(ROOT, file), 'utf8');

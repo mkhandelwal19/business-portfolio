@@ -441,8 +441,16 @@
       bar.parentNode.insertBefore(pill, bar.nextSibling);
     }
 
-    // Keep the name while they click around inside the demo.
+    // Keep the name while they click around inside the demo. Inside the
+    // homepage preview, also stay embedded and keep the theme the homepage
+    // chose (it changes these links when the visitor flips light/dark).
+    // Standalone demos leave ?theme= off, so the visitor's own toggle wins.
     var q = 'biz=' + encodeURIComponent(biz);
+    if (embed) {
+      q += '&embed=1';
+      var t = qs.get('theme');
+      if (t === 'light' || t === 'dark') q += '&theme=' + t;
+    }
     document.querySelectorAll('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
       if (!href || /^(https?:|mailto:|tel:|#)/i.test(href)) return;

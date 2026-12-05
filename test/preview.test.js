@@ -34,9 +34,21 @@ module.exports = function run(){
     s.check(/embed=1/.test(frame.src), 'embed=1 set');
     s.check(d.body.classList.contains('bizmodal-open'), 'body scroll locked');
 
+    // Light / dark inside the preview (the four standard templates only).
+    const themeEl = d.getElementById('bizModalTheme');
+    const openEl  = d.getElementById('bizModalOpen');
+    s.check(themeEl && !themeEl.hidden, 'salon: light/dark switch shown');
+    s.check(/theme=dark/.test(frame.src), 'salon: preview opens dark, explicitly');
+    themeEl.querySelector('[data-modal-theme="light"]').click();
+    s.check(themeEl.querySelector('[data-modal-theme="light"]').getAttribute('aria-pressed') === 'true', 'Light pressed');
+    s.check(/theme=light/.test(openEl.href), '"Open full" follows the switch');
+    themeEl.querySelector('[data-modal-theme="dark"]').click();
+    s.check(!/theme=/.test(openEl.href), 'back to dark: "Open full" drops the param');
+
     [...d.getElementById('bizModalTabs').children]
       .find(b => b.textContent.includes('Jewellery')).click();
     s.check(/jewellery-lux\/index\.html/.test(frame.src), 'switching tab reloads the 3D flagship');
+    s.check(themeEl.hidden && !/theme=/.test(frame.src), 'single-theme 3D flagship: switch hidden, no param');
 
     d.dispatchEvent(new w.KeyboardEvent('keydown', { key:'Escape', bubbles:true }));
     s.check(modal.hidden === true, 'Escape closes the modal');

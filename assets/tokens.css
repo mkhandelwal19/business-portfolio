@@ -1,0 +1,49 @@
+/* tokens.css: the studio's fonts and colours, shared by every netloom.in page
+   that is not a client demo (index + routes, the trade and guide pages, 404,
+   privacy). Demos have their own system in demo.css; do not link this there.
+
+   Fonts are self-hosted subsets (OFL), made with fontTools from Google Fonts:
+   Instrument Sans keeps its wdth and wght axes; Newsreader is pinned to opsz 36
+   and wght 400-600, and carries the rupee sign in its own 1 KB file because
+   Instrument Sans has none. Regenerate both if a new character is needed. */
+
+@font-face{
+  font-family:'Instrument Sans';
+  src:url(/assets/fonts/instrument-sans.woff2) format('woff2');
+  font-weight:400 700;font-stretch:75% 100%;font-display:swap;
+}
+@font-face{
+  font-family:'Newsreader';
+  src:url(/assets/fonts/newsreader.woff2) format('woff2');
+  font-weight:400 600;font-display:swap;
+}
+@font-face{
+  font-family:'Newsreader';
+  src:url(/assets/fonts/newsreader-rupee.woff2) format('woff2');
+  font-weight:400 600;font-display:swap;unicode-range:U+20B9;
+}
+
+:root{
+  /* Paper and ink, one accent. Indigo, because the N mark on WhatsApp is navy. */
+  --paper:#F5F1EA;
+  --paper-2:#ECE6DA;          /* bands, cards on paper */
+  --ink:#141414;
+  --ink-2:#3A3732;            /* body copy, 10:1 on paper */
+  --ink-3:#5E594F;            /* labels and captions, 6:1 on paper */
+  --line:rgba(20,20,20,.14);
+  --accent:#1E3A5F;
+  --accent-2:#152B47;         /* hover */
+  --night:#141414;            /* the one dark band: the demo showcase */
+  --night-2:#1F1E1C;
+  --on-night:#F5F1EA;
+  --on-night-2:#B4AEA3;       /* 8:1 on night */
+  --wa:#197A43;               /* WhatsApp green, darkened for white text at AA */
+
+  --f-sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --f-mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+
+  --gutter:clamp(20px,5vw,56px);
+  --maxw:1200px;
+  --radius:14px;
+}

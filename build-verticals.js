@@ -40,7 +40,7 @@ const VERTICALS = [
     nav: 'Restaurants',
     title: 'Website Design for Restaurants & Cafes in India',
     desc: 'Websites for Indian restaurants, cafes, thali houses, bakeries and cloud kitchens. Menu-first, WhatsApp-ready, FSSAI-compliant. Fixed pricing from ₹14,999.',
-    h1: 'Websites for restaurants, cafes and <em>cloud kitchens</em>',
+    h1: 'Websites for restaurants, cafes and cloud kitchens',
     lede: 'A restaurant website has one job before it has any other. Most of them get it wrong, and it is not a design problem.',
     insight: {
       h: 'People come to read the menu and find out if you are open',
@@ -78,7 +78,7 @@ const VERTICALS = [
     nav: 'Clinics',
     title: 'Website Design for Clinics, Dentists & Doctors in India',
     desc: 'Websites for Indian clinics, dental practices, physiotherapists and diagnostic labs. Registration numbers displayed, appointment-ready, compliant with medical advertising rules.',
-    h1: 'Websites for clinics, dentists and <em>diagnostic labs</em>',
+    h1: 'Websites for clinics, dentists and diagnostic labs',
     lede: 'A patient looking at your website is asking one question, and it is not about your equipment.',
     insight: {
       h: 'They are checking whether you are real, and whether you are qualified',
@@ -116,7 +116,7 @@ const VERTICALS = [
     nav: 'Salons',
     title: 'Website Design for Salons, Spas & Beauty Parlours in India',
     desc: 'Websites for Indian salons, spas, barbers and makeup artists. Full price list, bridal packages, booking-ready. Fixed pricing from ₹14,999.',
-    h1: 'Websites for salons, spas and <em>beauty parlours</em>',
+    h1: 'Websites for salons, spas and beauty parlours',
     lede: 'There is one reason people open a salon website, and most salon websites refuse to answer it.',
     insight: {
       h: 'They came to find out what it costs',
@@ -154,7 +154,7 @@ const VERTICALS = [
     nav: 'Yoga & fitness',
     title: 'Website Design for Yoga Studios, Gyms & Fitness in India',
     desc: 'Websites for Indian yoga studios, pilates, gyms, dance schools and coaching centres. Class schedule, trial-class booking, teacher credentials.',
-    h1: 'Websites for yoga studios, gyms and <em>fitness classes</em>',
+    h1: 'Websites for yoga studios, gyms and fitness classes',
     lede: 'Nobody commits to a year of anything from a website. Knowing that changes what the site should be.',
     insight: {
       h: 'The conversion is the trial class, not the membership',
@@ -192,7 +192,7 @@ const VERTICALS = [
     nav: 'Boutiques',
     title: 'Website Design for Boutiques, Labels & Saree Houses in India',
     desc: 'Websites for Indian boutiques, designer labels, saree houses and handloom studios. Lookbook-first, made-to-measure enquiries, the weave story told properly.',
-    h1: 'Websites for boutiques, labels and <em>saree houses</em>',
+    h1: 'Websites for boutiques, labels and saree houses',
     lede: 'There is a question to settle before a single page is designed, and it decides the entire build.',
     insight: {
       h: 'Do you sell online, or does the site get people into the shop?',
@@ -230,7 +230,7 @@ const VERTICALS = [
     nav: 'Jewellers',
     title: 'Website Design for Jewellers & Goldsmiths in India',
     desc: 'Websites for Indian jewellers, goldsmiths, bridal jewellery and diamond houses. BIS hallmarking shown properly, purity per piece, no gold-rate trap.',
-    h1: 'Websites for jewellers and <em>goldsmiths</em>',
+    h1: 'Websites for jewellers and goldsmiths',
     lede: 'In this trade the website is not selling jewellery. It is selling the reason to walk into your shop rather than a chain store.',
     insight: {
       h: 'Trust is the product, and hallmarking is how you prove it',
@@ -268,7 +268,7 @@ const VERTICALS = [
     nav: 'Real estate',
     title: 'Website Design for Builders, Developers & Property Brokers in India',
     desc: 'Websites for Indian builders, developers and property brokers. RERA-compliant on every page showing a price, carpet area stated honestly, enquiry flow that qualifies.',
-    h1: 'Websites for builders, developers and <em>property brokers</em>',
+    h1: 'Websites for builders, developers and property brokers',
     lede: 'This is the one vertical where getting the website wrong is not a marketing problem. It is a legal one.',
     insight: {
       h: 'The RERA number goes on every page that shows a price',
@@ -306,7 +306,7 @@ const VERTICALS = [
     nav: 'Online stores',
     title: 'E-Commerce Website Development in India',
     desc: 'E-commerce websites for Indian businesses. Razorpay in your name, GST invoicing, the four mandatory legal pages, and honest talk about what running a store costs.',
-    h1: 'E-commerce websites for <em>Indian businesses</em>',
+    h1: 'E-commerce websites for Indian businesses',
     lede: 'Taking money on a website is a different undertaking from having one. Most of the difference is invisible until it goes wrong.',
     insight: {
       h: 'A store is not a website with a buy button',
@@ -353,11 +353,13 @@ function plain (s) {
     .replace(/\s+/g, ' ').trim();
 }
 
-const LOGO = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">'
-  + '<path d="M31 24 L69 76" stroke="#C9A84C" stroke-width="15"/>'
-  + '<rect x="17" y="18" width="15" height="64" fill="#F4EFE6"/>'
-  + '<rect x="68" y="18" width="15" height="64" fill="#F4EFE6"/>'
-  + '<path d="M31 24 L45 43" stroke="#C9A84C" stroke-width="15"/></svg>';
+const LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+  + '<rect width="100" height="100" rx="22" fill="#0A0F1E"/>'
+  + '<path d="M31 24 L69 76" stroke="#E0A94A" stroke-width="15"/>'
+  + '<rect x="17" y="18" width="15" height="64" fill="#F5F2EC"/>'
+  + '<rect x="68" y="18" width="15" height="64" fill="#F5F2EC"/>'
+  + '<path d="M31 24 L45 43" stroke="#E0A94A" stroke-width="15"/>'
+  + '</svg>';
 
 const FAVICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
   + "<rect width='100' height='100' rx='22' fill='%230A0F1E'/>"
@@ -428,9 +430,8 @@ function build (v) {
 <meta name="twitter:image" content="${ORIGIN}/og-cover.png">
 
 <link rel="icon" type="image/svg+xml" href="${FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/vertical.css">
 
 <script type="application/ld+json">
@@ -454,7 +455,7 @@ ${JSON.stringify(faqLd, null, 2)}
 <body>
 
 <nav class="nav">
-  <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom<em>.</em></span></a>
+  <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom</span></a>
   <ul>
     <li><a href="/work/">Work</a></li>
     <li><a href="/services/">Services</a></li>
@@ -543,7 +544,7 @@ ${v.faqs.map(f => `      <details>
       <h2>Tell us about your business</h2>
       <p>You see your homepage before you pay anything. WhatsApp is fastest.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="/contact/">Get a free demo</a>
+        <a class="btn btn-primary" href="/contact/">Start with my homepage</a>
         <a class="btn btn-ghost" href="https://wa.me/919999011395" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
