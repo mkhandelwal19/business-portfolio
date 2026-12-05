@@ -30,6 +30,28 @@ import {
 import { handleOrder, handleVerify, handleWebhook } from './commerce.js';
 import { handleWa } from './wa.js';
 import { leadRef, score } from './lead.js';
+import { DurableObject } from 'cloudflare:workers';
+
+/* The WhatsApp bot's state (see wa.js), behind the get/put/delete calls wa.js
+   already makes. One Durable Object, so every read sees the last write.
+   ponytail: expired keys are dropped only when read again; old m: keys pile up
+   at ~60 bytes a message. Add an alarm sweep if storage ever matters. */
+export class WaStore extends DurableObject {
+  async read(k) {
+    const r = await this.ctx.storage.get(k);
+    return r && (!r.e || r.e > Date.now()) ? r.v : null;
+  }
+  write(k, v, ttl) { return this.ctx.storage.put(k, { v, e: ttl ? Date.now() + ttl * 1000 : 0 }); }
+  drop(k) { return this.ctx.storage.delete(k); }
+}
+function waStore(env) {
+  const o = env.WA_STORE.get(env.WA_STORE.idFromName('wa'));
+  return {
+    get: async (k, type) => { const v = await o.read(k); return v == null ? null : type === 'json' ? JSON.parse(v) : v; },
+    put: (k, v, opt) => o.write(k, v, opt && opt.expirationTtl),
+    delete: k => o.drop(k)
+  };
+}
 
 /* ── minimal SMTP client ─────────────────────────────────────────────────── */
 
@@ -199,7 +221,7 @@ export default {
        with the Meta app secret. GET is Meta's one-time verification. Each lead
        card is also emailed, so a lead survives a missed WhatsApp alert. */
     if (path === '/wa/webhook') {
-      return handleWa(request, env, ctx, (subject, body) => sendAll(env, [{
+      return handleWa(request, { ...env, WA_KV: waStore(env) }, ctx, (subject, body) => sendAll(env, [{
         label: 'wa-lead', to: env.MAIL_TO,
         data: buildMessage({
           fromName: env.FROM_NAME, from: env.MAIL_FROM, to: env.MAIL_TO, subject, text: body,

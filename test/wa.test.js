@@ -119,7 +119,8 @@ module.exports = async function () {
   const V = '919000000001';
   await inbound(V, { body: 'Dear sir we provide SEO services' }, 'SEO Expert');
   await inbound(V, tap('intent:other'), 'SEO Expert');
-  s.check(sent.length === 1 && /only for clients/.test(bodyOf(sent[0])), 'a vendor gets the polite redirect');
+  s.check(sent.length === 1 && /only for clients/.test(bodyOf(sent[0])) && /type \*menu\*/i.test(bodyOf(sent[0])),
+    'a vendor gets the polite redirect, and a way back if they tapped it by mistake');
   await inbound(V, { body: 'Please reply sir' }, 'SEO Expert');
   s.check(sent.length === 0, 'and silence after that');
 
@@ -139,6 +140,17 @@ module.exports = async function () {
   s.check(/type \*menu\*/.test(bodyOf(sent[0])), 'three non-answers park the chat');
   await inbound(B, { body: 'spam again' }, 'bot');
   s.check(sent.length === 0, 'a parked chat gets no further replies');
+
+  /* Scrolling back and tapping an earlier question */
+  const S = '919000000004';
+  await inbound(S, { body: 'hi' }, 'Sana');
+  await inbound(S, tap('intent:owner'), 'Sana');
+  await inbound(S, pick('type:beauty'), 'Sana');
+  await inbound(S, pick('type:fashion'), 'Sana');
+  s.check(sent.length === 1 && /What do you need/.test(bodyOf(sent[0])),
+    'tapping an earlier list again changes that answer and carries on, with no nudge');
+  for (let i = 0; i < 4; i++) await inbound(S, tap('intent:owner'), 'Sana');
+  s.check(/What kind of business/.test(bodyOf(sent[0])), 'old buttons tapped again and again never park the chat');
 
   const mailsBefore = mails.length;
   s.check(![V, L, B].some(x => mails.slice(0, mailsBefore).some(mm => mm.body.includes(x))),
@@ -162,6 +174,13 @@ module.exports = async function () {
   await inbound(ADMIN, tap('intent:client'), 'Mayank');
   s.check(sent.some(p => p.to === PARTNER) && !sent.some(p => p.to === ADMIN && /Existing client/.test(bodyOf(p))),
     'the test lead card goes to the other owner, not to the tester');
+  const R = '919000000005';
+  await inbound(R, { body: 'hi' }, 'Real');
+  await inbound(R, tap('intent:client'), 'Real');
+  s.check(sent.some(p => p.to === ADMIN && /Existing client/.test(bodyOf(p))), 'a real lead still reaches an owner who is testing');
+  await inbound(ADMIN, { body: '/test' }, 'Mayank');
+  await inbound(ADMIN, { body: 'hi' }, 'Mayank');
+  s.check(sent[0] && sent[0].interactive && /What brings you here/.test(bodyOf(sent[0])), '/test again starts the test over');
   await inbound(ADMIN, { body: '/owner' }, 'Mayank');
   s.check(/Back to owner mode/.test(bodyOf(sent[0])), '/owner switches back');
   await inbound(ADMIN, { body: 'random' }, 'Mayank');

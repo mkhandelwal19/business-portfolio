@@ -10,7 +10,8 @@
    number. The customer's replies come back the same way. Customers only ever
    see the business number.
 
-   State lives in Workers KV (binding WA_KV):
+   State lives in one Durable Object (WaStore in index.js), reached as env.WA_KV
+   with KV-style get/put/delete:
      u:<wa_id>    one conversation: step, answers, mode, ref, tier (30 days)
      m:<wamid>    which customer a message sent to the owner belongs to (7 days)
      open         the open chats, for /leads
@@ -81,7 +82,7 @@ const NEXT = { intent: 'type', type: 'need', need: 'budget', budget: 'timeline',
 
 const COPY = {
   vendor: 'Thanks for reaching out! This number is only for clients who want a website. ' +
-    'For partnerships or jobs, please email hello@netloom.in 🙏',
+    'For partnerships or jobs, please email hello@netloom.in 🙏\n\nTapped that by mistake? Type *menu*.',
   client: 'Got it 👍 Mayank will reply here shortly.',
   notfit: 'Thank you for being upfront 🙏 Our smallest package is ₹14,999, so we would not be the right fit ' +
     'at that budget, and we would rather say so now.\n\nThis guide shows what each budget honestly buys: ' +
@@ -163,7 +164,7 @@ async function deliver(env, admin, item) {
 
 async function toAdmin(env, item, except) {
   for (const admin of admins(env)) {
-    if (admin === except || await env.WA_KV.get('as-customer:' + admin)) continue;
+    if (admin === except || admin === item.c) continue;
     const last = Number(await env.WA_KV.get('admin:last:' + admin)) || 0;
     if (Date.now() - last < WINDOW_MS) {
       await deliver(env, admin, item).catch(e => console.error('wa deliver:', e.message));
@@ -194,9 +195,10 @@ async function onAdmin(env, m, adminName) {
   const t = m.type === 'text' ? m.text.body.trim() : '';
   const open = (await env.WA_KV.get('open', 'json')) || {};
   if (t.toLowerCase() === '/test') {
-    await env.WA_KV.put('as-customer:' + admin, '1', { expirationTtl: DAY });
+    await env.WA_KV.put('as-customer:' + admin, '1', { expirationTtl: 2 * 3600 });
     await env.WA_KV.delete('u:' + admin);
-    return send(env, admin, text('🧪 Test mode: you are now a customer. Send "hi" to start. Type /owner to switch back.'));
+    return send(env, admin, text('🧪 Test mode for 2 hours: you are now a customer. Send "hi" to start. ' +
+      '/test starts over, /owner switches back.'));
   }
   if (t.toLowerCase() === '/leads') {
     const rows = Object.entries(open).map(([id, o]) => `• ${o.r || '—'} · ${o.n || '+' + id} · ${o.b || ''}`);
@@ -283,7 +285,7 @@ async function step(env, from, st, m, notify) {
     return reply(ASK.intent(first));
   }
 
-  if (st.step === 'name') {
+  if (st.step === 'name' && !id) {
     if (t.length < 3 || t.length > 120 || !/\p{L}{2}/u.test(t)) return retry(env, from, st, reply);
     st.a.biz = t;
     st.tier = score({ budget: st.a.budget, timeline: st.a.timeline, intent: 'owner', message: t });
@@ -293,9 +295,11 @@ async function step(env, from, st, m, notify) {
     return handOff(env, from, st, notify, { A: '🟢 A-lead', B: '🟡 B-lead', C: '⚪ C-lead' }[st.tier]);
   }
 
-  const opt = id.startsWith(st.step + ':') ? id.slice(st.step.length + 1) : null;
-  if (!opt) return retry(env, from, st, reply);
-  st.a[st.step] = opt; st.n = 0;
+  /* A tap answers its own question, even an earlier one scrolled back to: the
+     chat picks up from there instead of counting it as a wrong answer. */
+  const [q, opt] = id.split(':');
+  if (!opt || !NEXT[q]) return retry(env, from, st, reply);
+  st.step = q; st.a[q] = opt; st.n = 0;
   if (st.step === 'intent' && opt === 'other') { st.step = 'closed'; return reply(text(COPY.vendor)); }
   if (st.step === 'intent' && opt === 'client') {
     st.step = 'human'; st.src = st.src || 'Existing client';
@@ -319,12 +323,13 @@ async function retry(env, from, st, reply) {
 async function onMessage(env, m, profileName, notify) {
   const from = m.from;
   if (admins(env).includes(from)) {
+    const cmd = m.type === 'text' ? m.text.body.trim().toLowerCase() : '';
     const testing = await env.WA_KV.get('as-customer:' + from);
-    if (testing && m.type === 'text' && m.text.body.trim().toLowerCase() === '/owner') {
+    if (testing && cmd === '/owner') {
       await env.WA_KV.delete('as-customer:' + from);
       return send(env, from, text('Back to owner mode ✓'));
     }
-    if (!testing) return onAdmin(env, m, profileName);
+    if (!testing || cmd === '/test') return onAdmin(env, m, profileName);
   }
   const key = 'u:' + from;
   const st = (await env.WA_KV.get(key, 'json')) || { step: 'new', a: {}, n: 0 };

@@ -28,10 +28,15 @@ WA_PHONE_ID       = "1478522385346846"    # Meta TEST number +1 555 136 7800; sw
 GRAPH_VERSION     = "v25.0"
 WA_ALERT_TEMPLATE = "lead_alert"          # Utility template sent when the owner's 24-h window is shut
 
-# Bot conversation state, see src/wa.js.
-[[kv_namespaces]]
-binding = "WA_KV"
-id = "477416a3df804e9ba634095f35dc5b93"
+# Bot conversation state, see src/wa.js. A Durable Object, not KV: KV can
+# serve a read up to 60 s stale, which sent fast tappers back to question one.
+[[durable_objects.bindings]]
+name = "WA_STORE"
+class_name = "WaStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WaStore"]
 
 # Enquiry rate limit, read in src/index.js. Period must be 10 or 60 seconds.
 [[ratelimits]]
