@@ -346,6 +346,15 @@ async function onMessage(env, m, profileName, notify) {
 export async function handleWa(request, env, ctx, notify) {
   const url = new URL(request.url);
   if (request.method === 'GET') {
+    /* ?subscribe=<WABA id>&key=<verify token>: Meta only delivers a WhatsApp
+       account's messages once that account is subscribed to the app. Run once per
+       WABA (test now, production at go-live); uses the Worker's own token. */
+    const waba = url.searchParams.get('subscribe');
+    if (waba && /^\d+$/.test(waba) && env.WA_VERIFY_TOKEN && url.searchParams.get('key') === env.WA_VERIFY_TOKEN) {
+      const sub = await (await fetch(graph(env) + waba + '/subscribed_apps', { method: 'POST', headers: auth(env) })).json();
+      const now = await (await fetch(graph(env) + waba + '/subscribed_apps', { headers: auth(env) })).json();
+      return new Response(JSON.stringify({ sub, now }), { headers: { 'Content-Type': 'application/json' } });
+    }
     const ok = url.searchParams.get('hub.mode') === 'subscribe' && !!env.WA_VERIFY_TOKEN &&
       url.searchParams.get('hub.verify_token') === env.WA_VERIFY_TOKEN;
     return new Response(ok ? url.searchParams.get('hub.challenge') : 'forbidden', { status: ok ? 200 : 403 });

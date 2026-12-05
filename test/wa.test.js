@@ -51,6 +51,14 @@ module.exports = async function () {
   s.check(r.status === 200 && await r.text() === '42', 'GET with the verify token echoes the challenge');
   r = await handleWa(new Request('https://w/wa/webhook?hub.mode=subscribe&hub.verify_token=nope&hub.challenge=42'), env);
   s.check(r.status === 403, 'a wrong verify token is refused');
+  r = await handleWa(new Request('https://w/wa/webhook?subscribe=123&key=nope'), env);
+  s.check(r.status === 403, 'subscribing a WhatsApp account needs the verify token');
+  const realFetch = global.fetch, calls = [];
+  global.fetch = async (u, init) => { calls.push((init && init.method || 'GET') + ' ' + u); return { json: async () => ({ success: true }) }; };
+  r = await handleWa(new Request('https://w/wa/webhook?subscribe=123&key=vt'), env);
+  global.fetch = realFetch;
+  s.check(r.status === 200 && calls.join() === 'POST https://graph.facebook.com/v25.0/123/subscribed_apps,GET https://graph.facebook.com/v25.0/123/subscribed_apps',
+    'with it, the Worker subscribes the account to the app and reads it back');
   r = await handleWa(new Request('https://w/wa/webhook', { method: 'POST', body: '{}', headers: { 'X-Hub-Signature-256': 'sha256=00' } }), env);
   s.check(r.status === 401, 'a POST without a valid Meta signature is refused');
 
