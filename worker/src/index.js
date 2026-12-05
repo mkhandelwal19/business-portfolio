@@ -28,6 +28,8 @@ import {
 } from './templates.js';
 
 import { handleOrder, handleVerify, handleWebhook } from './commerce.js';
+import { handleWa } from './wa.js';
+import { leadRef, score } from './lead.js';
 
 /* ── minimal SMTP client ─────────────────────────────────────────────────── */
 
@@ -159,29 +161,6 @@ const ONE_OF = {
 };
 const MOBILE = /^(?:\+?91)?[6-9]\d{9}$/;
 
-function score(d) {
-  const b = { '10-25': 1, '25-50': 2, '50-150': 3, '150+': 4 }[d.budget] || 0;
-  const t = { now: 2, soon: 1, exploring: 0 }[d.timeline] || 0;
-  const s = b + t + (d.message.length >= 120 ? 1 : 0) + (d.intent === 'owner' ? 1 : 0);
-  return s >= 6 ? 'A' : s >= 3 ? 'B' : 'C';
-}
-
-/* A reference the visitor quotes on WhatsApp. With REF_SECRET set it is an HMAC
-   of their mobile number, so a later WhatsApp bot can check that the person
-   quoting it is the person who filled the form, without storing anything. */
-async function leadRef(env, phone10) {
-  const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-  let bytes;
-  if (env.REF_SECRET) {
-    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.REF_SECRET),
-      { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(phone10)));
-  } else {
-    bytes = crypto.getRandomValues(new Uint8Array(5));
-  }
-  return 'NL-' + Array.from(bytes.slice(0, 5), x => ABC[x % ABC.length]).join('');
-}
-
 /* ── request handling ────────────────────────────────────────────────────── */
 
 function cors(origin, allowed) {
@@ -202,7 +181,7 @@ function json(body, status, headers) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim());
     const origin = request.headers.get('Origin') || '';
     const head = cors(origin, allowed);
@@ -216,6 +195,20 @@ export default {
        would be rejected by the browser-origin check below. It authenticates by
        HMAC over the raw body instead, which is strictly stronger than an
        Origin header a caller controls anyway. So it is routed first. */
+    /* WhatsApp Cloud API webhook: server-to-server like Razorpay's, signed
+       with the Meta app secret. GET is Meta's one-time verification. Each lead
+       card is also emailed, so a lead survives a missed WhatsApp alert. */
+    if (path === '/wa/webhook') {
+      return handleWa(request, env, ctx, (subject, body) => sendAll(env, [{
+        label: 'wa-lead', to: env.MAIL_TO,
+        data: buildMessage({
+          fromName: env.FROM_NAME, from: env.MAIL_FROM, to: env.MAIL_TO, subject, text: body,
+          html: '<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">' +
+                body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>'
+        })
+      }]));
+    }
+
     if (path === '/commerce/webhook') {
       if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405, head);
       return handleWebhook(request, env);

@@ -19,6 +19,19 @@ SITE_URL        = "https://netloom.in"
 LOGO_URL        = "https://netloom.in/assets/email-logo.png"
 WA_NUMBER       = "919999011395"
 
+# WhatsApp bot (src/wa.js). Secrets, set with `wrangler secret put`:
+#   WA_TOKEN (System User token), WA_APP_SECRET (Meta app secret),
+#   WA_VERIFY_TOKEN (webhook handshake), REF_SECRET (shared with the form).
+WA_PHONE_ID       = ""                    # Phone number ID from WhatsApp Manager
+ADMIN_WA          = ""                    # Owner's personal WhatsApp, e.g. 9198xxxxxxxx
+GRAPH_VERSION     = "v24.0"
+WA_ALERT_TEMPLATE = "lead_alert"          # Utility template sent when the owner's 24-h window is shut
+
+# Bot conversation state, see src/wa.js.
+[[kv_namespaces]]
+binding = "WA_KV"
+id = "477416a3df804e9ba634095f35dc5b93"
+
 # Enquiry rate limit, read in src/index.js. Period must be 10 or 60 seconds.
 [[ratelimits]]
 name = "ENQUIRY_LIMIT"

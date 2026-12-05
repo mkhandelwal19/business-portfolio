@@ -1,0 +1,346 @@
+/* wa.js: the WhatsApp front desk for +91 99990 11395.
+   ----------------------------------------------------------------------------
+   Meta posts every inbound message to /wa/webhook. A visitor is asked five
+   tap-to-answer questions and one typed line. Vendors, job seekers and
+   budgets under ₹10k are answered politely and go no further. Everyone else
+   becomes a lead card on the owner's own WhatsApp (ADMIN_WA).
+
+   From then on the bot is a relay. The owner swipe-replies to any message from
+   the bot, and the text or media goes to that customer from the business
+   number. The customer's replies come back the same way. Customers only ever
+   see the business number.
+
+   State lives in Workers KV (binding WA_KV):
+     u:<wa_id>    one conversation: step, answers, mode, ref, tier (30 days)
+     m:<wamid>    which customer a message sent to the owner belongs to (7 days)
+     open         the open chats, for /leads
+     admin:last   when the owner last wrote; WhatsApp only lets a business send
+                  free-form messages within 24 h of that
+     admin:queue  forwards held while that window is shut; the first one sends
+                  the WA_ALERT_TEMPLATE template, and the owner's next message
+                  flushes the queue
+
+   Secrets: WA_TOKEN, WA_APP_SECRET, WA_VERIFY_TOKEN, REF_SECRET.
+   Vars: WA_PHONE_ID, ADMIN_WA, GRAPH_VERSION, WA_ALERT_TEMPLATE. */
+
+import { leadRef, score } from './lead.js';
+
+const DAY = 86400;
+const WINDOW_MS = 23.5 * 3600 * 1000;
+const MEDIA = new Set(['image', 'document', 'audio', 'video', 'sticker']);
+
+const TYPES = [
+  ['food', 'Restaurant / café / food'], ['health', 'Clinic / healthcare'],
+  ['beauty', 'Salon / spa / beauty'], ['fashion', 'Boutique / fashion'],
+  ['jewel', 'Jewellery'], ['realty', 'Real estate'],
+  ['fitness', 'Yoga / gym / coaching'], ['d2c', 'Online store / D2C'],
+  ['retail', 'Shop / retail'], ['other', 'Something else']
+];
+const NEEDS = [
+  ['new', 'First website', 'Starter ₹14,999 · Business ₹24,999'],
+  ['redesign', 'Redo my current site', 'Keep your domain, new design'],
+  ['store', 'Online store', 'Premium ₹44,999 · up to 50 products'],
+  ['custom', 'Something custom', 'From ₹99,999 · bigger stores, integrations']
+];
+const BUDGETS = [
+  ['lt10', 'Under ₹10,000'], ['10-25', '₹10,000 – ₹25,000'], ['25-50', '₹25,000 – ₹50,000'],
+  ['50-150', '₹50,000 – ₹1.5 lakh'], ['150+', '₹1.5 lakh +']
+];
+const TIMES = [['now', 'This month'], ['soon', 'In 1–3 months'], ['exploring', 'Just comparing']];
+const label = (rows, id) => (rows.find(r => r[0] === id) || [, '—'])[1];
+
+/* ── message builders ───────────────────────────────────────────────────── */
+const text = body => ({ type: 'text', text: { body, preview_url: false } });
+const buttons = (body, opts) => ({
+  type: 'interactive',
+  interactive: { type: 'button', body: { text: body },
+    action: { buttons: opts.map(([id, title]) => ({ type: 'reply', reply: { id, title } })) } }
+});
+const list = (body, button, rows) => ({
+  type: 'interactive',
+  interactive: { type: 'list', body: { text: body },
+    action: { button, sections: [{ title: button,
+      rows: rows.map(([id, title, description]) => description ? { id, title, description } : { id, title }) }] } }
+});
+const pre = (step, rows) => rows.map(([id, ...rest]) => [step + ':' + id, ...rest]);
+
+const ASK = {
+  intent: first => buttons(
+    `Hi${first ? ' ' + first : ''} 👋 Welcome to *Netloom*. Mayank builds websites and online stores ` +
+    `for Indian businesses, with fixed prices from ₹14,999.\n\nA few quick taps so he can reply with a ` +
+    `real answer. What brings you here?`,
+    [['intent:owner', 'My business website'], ['intent:client', 'Existing client'], ['intent:other', 'Vendor / job / other']]),
+  type: () => list('Great! What kind of business is it?', 'Business type', pre('type', TYPES)),
+  need: () => list('What do you need?', 'Choose one', pre('need', NEEDS)),
+  budget: () => list('What budget have you set aside? Prices are fixed and published, so this just helps ' +
+    'Mayank suggest the right pack.', 'Budget', pre('budget', BUDGETS)),
+  timeline: () => buttons('When would you like to start?', pre('timeline', TIMES)),
+  name: () => text('Last one ✍️ Type your *business name and city* in one message.\n\nExample: Sharma Sweets, Jaipur')
+};
+const NEXT = { intent: 'type', type: 'need', need: 'budget', budget: 'timeline', timeline: 'name' };
+
+const COPY = {
+  vendor: 'Thanks for reaching out! This number is only for clients who want a website. ' +
+    'For partnerships or jobs, please email hello@netloom.in 🙏',
+  client: 'Got it 👍 Mayank will reply here shortly.',
+  notfit: 'Thank you for being upfront 🙏 Our smallest package is ₹14,999, so we would not be the right fit ' +
+    'at that budget, and we would rather say so now.\n\nThis guide shows what each budget honestly buys: ' +
+    'netloom.in/website-cost-in-india\n\nIf your plans change, just type *menu*.',
+  retry: 'Please tap one of the options 👇',
+  parked: 'No problem. Whenever you are ready, type *menu* to start again.',
+  done: (first, ref, tier) => `Thank you${first ? ', ' + first : ''}! 🙏 Your reference is *${ref}*.\n\n` +
+    'Mayank will reply here personally within a few hours (Mon–Sat, 10am–7pm).\n\n' +
+    'Meanwhile:\n• Live demos: netloom.in/work\n• Prices: netloom.in/pricing' +
+    (tier === 'C' ? '\n\nNo rush at all. Reply here whenever you are ready.' : ''),
+  webref: (first, ref) => `Thanks${first ? ', ' + first : ''}! 🙏 I have your enquiry *${ref}*. ` +
+    'Mayank will reply here personally within a few hours (Mon–Sat, 10am–7pm).',
+  help: 'Netloom bot · owner commands\n• Swipe-reply to a lead\'s message to answer them\n' +
+    '• Swipe-reply */done* to close that chat\n• */leads* lists open chats'
+};
+
+/* ── Graph API ──────────────────────────────────────────────────────────── */
+const graph = env => 'https://graph.facebook.com/' + (env.GRAPH_VERSION || 'v24.0') + '/';
+const auth = env => ({ Authorization: 'Bearer ' + env.WA_TOKEN });
+
+async function send(env, to, payload) {
+  const r = await fetch(graph(env) + env.WA_PHONE_ID + '/messages', {
+    method: 'POST',
+    headers: { ...auth(env), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to, ...payload })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = new Error((j.error && j.error.message) || 'send failed ' + r.status);
+    e.code = j.error && j.error.code;
+    throw e;
+  }
+  return j.messages && j.messages[0] && j.messages[0].id;
+}
+
+/* Inbound media ids cannot be sent on, so the file is fetched and uploaded. */
+async function sendMedia(env, to, m) {
+  const t = m.type, src = m[t];
+  const meta = await (await fetch(graph(env) + src.id, { headers: auth(env) })).json();
+  const bin = await fetch(meta.url, { headers: auth(env) });
+  const form = new FormData();
+  form.append('messaging_product', 'whatsapp');
+  form.append('type', meta.mime_type);
+  form.append('file', new Blob([await bin.arrayBuffer()], { type: meta.mime_type }), src.filename || t);
+  const up = await (await fetch(graph(env) + env.WA_PHONE_ID + '/media',
+    { method: 'POST', headers: auth(env), body: form })).json();
+  const p = { id: up.id };
+  if (src.caption && t !== 'audio' && t !== 'sticker') p.caption = src.caption;
+  if (t === 'document' && src.filename) p.filename = src.filename;
+  return send(env, to, { type: t, [t]: p });
+}
+
+async function validSignature(secret, raw, header) {
+  if (!secret || !header || !header.startsWith('sha256=')) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(raw)));
+  const hex = Array.from(sig, b => b.toString(16).padStart(2, '0')).join('');
+  const got = header.slice(7);
+  let diff = hex.length ^ got.length;
+  for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ (got.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+/* ── owner side ─────────────────────────────────────────────────────────── */
+const adminNum = env => String(env.ADMIN_WA || '').replace(/\D/g, '');
+
+async function deliver(env, item) {
+  const admin = adminNum(env);
+  const ids = [await send(env, admin, text(item.body))];
+  if (item.m) ids.push(await sendMedia(env, admin, item.m));
+  for (const id of ids) if (id) await env.WA_KV.put('m:' + id, item.c, { expirationTtl: 7 * DAY });
+}
+
+async function toAdmin(env, item) {
+  if (!adminNum(env)) return;
+  const last = Number(await env.WA_KV.get('admin:last')) || 0;
+  if (Date.now() - last < WINDOW_MS) return deliver(env, item);
+  const q = (await env.WA_KV.get('admin:queue', 'json')) || [];
+  q.push(item);
+  await env.WA_KV.put('admin:queue', JSON.stringify(q.slice(-50)), { expirationTtl: 7 * DAY });
+  if (q.length === 1) {
+    await send(env, adminNum(env), { type: 'template', template: {
+      name: env.WA_ALERT_TEMPLATE || 'lead_alert', language: { code: env.WA_ALERT_LANG || 'en' },
+      components: [{ type: 'body', parameters: [{ type: 'text', text: item.who || 'a customer' }] }] } })
+      .catch(e => console.error('wa alert template:', e.message));
+  }
+}
+
+async function onAdmin(env, m) {
+  const admin = adminNum(env);
+  await env.WA_KV.put('admin:last', String(Date.now()));
+  const q = (await env.WA_KV.get('admin:queue', 'json')) || [];
+  if (q.length) {
+    await env.WA_KV.delete('admin:queue');
+    for (const item of q) await deliver(env, item).catch(e => console.error('wa flush:', e.message));
+  }
+  const t = m.type === 'text' ? m.text.body.trim() : '';
+  const open = (await env.WA_KV.get('open', 'json')) || {};
+  if (t.toLowerCase() === '/leads') {
+    const rows = Object.entries(open).map(([id, o]) => `• ${o.r || '—'} · ${o.n || '+' + id} · ${o.b || ''}`);
+    return send(env, admin, text(rows.length ? 'Open chats\n' + rows.join('\n') : 'No open chats.'));
+  }
+  const customer = m.context && m.context.id && await env.WA_KV.get('m:' + m.context.id);
+  if (!customer) return q.length ? null : send(env, admin, text(COPY.help));
+  if (t.toLowerCase() === '/done') {
+    delete open[customer];
+    await env.WA_KV.put('open', JSON.stringify(open));
+    return send(env, admin, text('Closed ✓ (+' + customer + ')'));
+  }
+  try {
+    if (m.type === 'text') await send(env, customer, text(m.text.body));
+    else if (MEDIA.has(m.type)) await sendMedia(env, customer, m);
+    else return send(env, admin, text('Only text and media can be relayed.'));
+  } catch (e) {
+    await send(env, admin, text('⚠️ Not delivered to +' + customer + ': ' + (e.code === 131047
+      ? 'their 24-hour window has closed. They need to message Netloom first.' : e.message)));
+  }
+}
+
+/* ── customer side ──────────────────────────────────────────────────────── */
+async function handOff(env, from, st, notify, headline) {
+  const a = st.a, first = (st.name || '').split(' ')[0];
+  const card = [
+    headline + (st.ref ? ' · ' + st.ref : ''),
+    (st.name || 'No name') + ' (+' + from + ')',
+    a.biz,
+    a.type && 'Type: ' + label(TYPES, a.type) + ' · Need: ' + label(NEEDS, a.need),
+    a.budget && 'Budget: ' + label(BUDGETS, a.budget) + ' · Start: ' + label(TIMES, a.timeline),
+    a.pkg && 'Asked about: ' + a.pkg,
+    'Source: ' + (st.src || 'Direct'),
+    '',
+    '↩️ Swipe-reply to answer ' + (first || 'them') + '. Swipe-reply /done to close.'
+  ].filter(x => x !== undefined && x !== null && x !== false).join('\n');
+  const open = (await env.WA_KV.get('open', 'json')) || {};
+  open[from] = { n: st.name, r: st.ref, b: a.biz, t: Date.now() };
+  await env.WA_KV.put('open', JSON.stringify(open));
+  await toAdmin(env, { c: from, body: card, who: first });
+  if (notify) await notify('[' + (st.tier || '-') + '] WhatsApp lead ' + (st.ref || '') + ' — ' + (st.name || from), card)
+    .catch(e => console.error('wa email:', e.message));
+}
+
+function forward(env, from, st, m) {
+  const who = (st.name || '+' + from).split(' ')[0];
+  if (m.type === 'text') return toAdmin(env, { c: from, who, body: '💬 ' + who + ': ' + m.text.body });
+  if (MEDIA.has(m.type)) {
+    const cap = m[m.type].caption;
+    return toAdmin(env, { c: from, who, m, body: '📎 ' + who + ' sent ' + m.type + (cap ? ': ' + cap : '') });
+  }
+  const r = m.interactive && (m.interactive.button_reply || m.interactive.list_reply);
+  return toAdmin(env, { c: from, who, body: '💬 ' + who + ': ' + (r ? r.title : '(' + m.type + ' message)') });
+}
+
+async function step(env, from, st, m, notify) {
+  const reply = p => send(env, from, p);
+  const r = m.interactive && (m.interactive.button_reply || m.interactive.list_reply);
+  const id = (r && r.id) || (m.button && m.button.payload) || '';
+  const t = m.type === 'text' ? m.text.body.trim() : '';
+  const first = (st.name || '').split(' ')[0];
+
+  if (st.step === 'closed') {
+    if (!/^(menu|start|restart)$/i.test(t)) return;
+    st.step = 'intent'; st.a = {}; st.n = 0;
+    return reply(ASK.intent(first));
+  }
+  if (st.step === 'human') return forward(env, from, st, m);
+
+  if (st.step === 'new') {
+    const ref = (t.match(/\bNL-[A-Z0-9]{5}\b/i) || [])[0];
+    if (ref && env.REF_SECRET && ref.toUpperCase() === await leadRef(env, from.slice(-10))) {
+      st.step = 'human'; st.ref = ref.toUpperCase(); st.src = st.src || 'Website form';
+      await reply(text(COPY.webref(first, st.ref)));
+      return handOff(env, from, st, notify, '🌐 Website lead (details in email)');
+    }
+    const pkg = (t.match(/\b(starter|business|premium|custom)\b/i) || [])[1];
+    if (pkg) st.a.pkg = pkg.toLowerCase();
+    st.step = 'intent';
+    return reply(ASK.intent(first));
+  }
+
+  if (st.step === 'name') {
+    if (t.length < 3 || t.length > 120 || !/\p{L}{2}/u.test(t)) return retry(env, from, st, reply);
+    st.a.biz = t;
+    st.tier = score({ budget: st.a.budget, timeline: st.a.timeline, intent: 'owner', message: t });
+    st.ref = await leadRef(env, from.slice(-10));
+    st.step = 'human';
+    await reply(text(COPY.done(first, st.ref, st.tier)));
+    return handOff(env, from, st, notify, { A: '🟢 A-lead', B: '🟡 B-lead', C: '⚪ C-lead' }[st.tier]);
+  }
+
+  const opt = id.startsWith(st.step + ':') ? id.slice(st.step.length + 1) : null;
+  if (!opt) return retry(env, from, st, reply);
+  st.a[st.step] = opt; st.n = 0;
+  if (st.step === 'intent' && opt === 'other') { st.step = 'closed'; return reply(text(COPY.vendor)); }
+  if (st.step === 'intent' && opt === 'client') {
+    st.step = 'human'; st.src = st.src || 'Existing client';
+    await reply(text(COPY.client));
+    return handOff(env, from, st, notify, '🔁 Existing client');
+  }
+  if (st.step === 'budget' && opt === 'lt10') { st.step = 'closed'; return reply(text(COPY.notfit)); }
+  st.step = NEXT[st.step];
+  return reply(ASK[st.step](first));
+}
+
+/* Three wrong answers in a row and the conversation is parked. A bot or a
+   spammer gets nothing further; a person can type "menu" and start again. */
+async function retry(env, from, st, reply) {
+  st.n = (st.n || 0) + 1;
+  if (st.n >= 3) { st.step = 'closed'; return reply(text(COPY.parked)); }
+  if (st.step !== 'name') await reply(text(COPY.retry));
+  return reply(ASK[st.step]((st.name || '').split(' ')[0]));
+}
+
+async function onMessage(env, m, profileName, notify) {
+  const from = m.from;
+  if (adminNum(env) && from === adminNum(env)) return onAdmin(env, m);
+  const key = 'u:' + from;
+  const st = (await env.WA_KV.get(key, 'json')) || { step: 'new', a: {}, n: 0 };
+  if (st.last === m.id) return;                      // Meta redelivered it
+  st.last = m.id;
+  const now = Date.now();
+  if (now - (st.t0 || 0) > 60000) { st.t0 = now; st.c = 0; }
+  st.c = (st.c || 0) + 1;
+  if (st.c <= 15) {        // the questions alone take 7 taps; 15+ a minute is a script
+    st.name = st.name || profileName;
+    if (m.referral && !st.src) st.src = 'Ad: ' + (m.referral.headline || m.referral.source_id || 'click-to-WhatsApp');
+    try { await step(env, from, st, m, notify); }
+    catch (e) { console.error('wa step:', e.message); }
+  }
+  await env.WA_KV.put(key, JSON.stringify(st), { expirationTtl: 30 * DAY });
+}
+
+/* ── entry point ────────────────────────────────────────────────────────── */
+export async function handleWa(request, env, ctx, notify) {
+  const url = new URL(request.url);
+  if (request.method === 'GET') {
+    const ok = url.searchParams.get('hub.mode') === 'subscribe' && !!env.WA_VERIFY_TOKEN &&
+      url.searchParams.get('hub.verify_token') === env.WA_VERIFY_TOKEN;
+    return new Response(ok ? url.searchParams.get('hub.challenge') : 'forbidden', { status: ok ? 200 : 403 });
+  }
+  if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
+  const raw = await request.text();
+  if (!(await validSignature(env.WA_APP_SECRET, raw, request.headers.get('X-Hub-Signature-256')))) {
+    return new Response('bad signature', { status: 401 });
+  }
+  if (!env.WA_KV || !env.WA_TOKEN || !env.WA_PHONE_ID) {
+    console.error('wa: not configured');
+    return new Response('ok');
+  }
+  let body;
+  try { body = JSON.parse(raw); } catch { return new Response('bad json', { status: 400 }); }
+  const jobs = [];
+  for (const entry of body.entry || []) for (const ch of entry.changes || []) {
+    const v = ch.value || {};
+    const names = Object.fromEntries((v.contacts || []).map(c => [c.wa_id, c.profile && c.profile.name]));
+    for (const m of v.messages || []) jobs.push(onMessage(env, m, names[m.from] || '', notify));
+  }
+  /* Answer Meta at once; it retries anything slower. The work carries on. */
+  const all = Promise.all(jobs).catch(e => console.error('wa:', e.message));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(all); else await all;
+  return new Response('ok');
+}

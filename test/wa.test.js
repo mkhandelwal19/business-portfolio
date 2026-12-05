@@ -1,0 +1,140 @@
+/* wa/: the WhatsApp front desk (worker/src/wa.js).
+   Plays whole conversations through the webhook against a fake Graph API and
+   an in-memory KV: the questions arrive in order, vendors and tiny budgets stop
+   short of the owner, a real lead becomes a card, and the owner's swipe-reply
+   reaches the customer. Nothing here talks to Meta. */
+'use strict';
+const crypto = require('crypto');
+const { suite } = require('./lib');
+
+module.exports = async function () {
+  const s = suite('wa/ WhatsApp bot');
+  const { handleWa } = await import('../worker/src/wa.js');
+  const { leadRef } = await import('../worker/src/lead.js');
+
+  const kv = new Map();
+  const KV = {
+    async get(k, type) { const v = kv.get(k); return v == null ? null : type === 'json' ? JSON.parse(v) : v; },
+    async put(k, v) { kv.set(k, v); },
+    async delete(k) { kv.delete(k); }
+  };
+  const env = { WA_KV: KV, WA_TOKEN: 't', WA_PHONE_ID: '111', WA_APP_SECRET: 'sec', WA_VERIFY_TOKEN: 'vt',
+                ADMIN_WA: '+91 82499 92869', REF_SECRET: 'ref-secret' };
+  const ADMIN = '918249992869';
+
+  let sent = [], n = 0;
+  global.fetch = async (url, init) => {
+    const body = JSON.parse(init.body);
+    sent.push(body);
+    return { ok: true, status: 200, json: async () => ({ messages: [{ id: 'wamid.' + (++n) }] }) };
+  };
+  const mails = [];
+  const notify = async (subject, body) => { mails.push({ subject, body }); };
+
+  const sign = raw => 'sha256=' + crypto.createHmac('sha256', 'sec').update(raw).digest('hex');
+  let mid = 0;
+  async function inbound(from, msg, name = 'Priya Sharma') {
+    const m = { from, id: 'in.' + (++mid), type: msg.type || 'text', ...msg };
+    if (!msg.type) m.text = { body: msg.body }, delete m.body;
+    const raw = JSON.stringify({ entry: [{ changes: [{ value: { contacts: [{ wa_id: from, profile: { name } }], messages: [m] } }] }] });
+    sent = [];
+    const res = await handleWa(new Request('https://w/wa/webhook', { method: 'POST', body: raw,
+      headers: { 'X-Hub-Signature-256': sign(raw) } }), env, null, notify);
+    return res.status;
+  }
+  const tap = id => ({ type: 'interactive', interactive: { type: 'button_reply', button_reply: { id, title: id } } });
+  const pick = id => ({ type: 'interactive', interactive: { type: 'list_reply', list_reply: { id, title: id } } });
+  const bodyOf = p => p.text ? p.text.body : p.interactive ? p.interactive.body.text : '';
+
+  /* Meta's verification handshake and signature check */
+  let r = await handleWa(new Request('https://w/wa/webhook?hub.mode=subscribe&hub.verify_token=vt&hub.challenge=42'), env);
+  s.check(r.status === 200 && await r.text() === '42', 'GET with the verify token echoes the challenge');
+  r = await handleWa(new Request('https://w/wa/webhook?hub.mode=subscribe&hub.verify_token=nope&hub.challenge=42'), env);
+  s.check(r.status === 403, 'a wrong verify token is refused');
+  r = await handleWa(new Request('https://w/wa/webhook', { method: 'POST', body: '{}', headers: { 'X-Hub-Signature-256': 'sha256=00' } }), env);
+  s.check(r.status === 401, 'a POST without a valid Meta signature is refused');
+
+  /* A real lead, start to finish */
+  const C = '919876543210';
+  await inbound(C, { body: 'Hi, I saw the Premium package' });
+  s.check(sent.length === 1 && sent[0].interactive.type === 'button' && /Hi Priya/.test(bodyOf(sent[0])),
+    'first message gets the greeting with three buttons, by first name');
+  s.check(sent[0].interactive.action.buttons.every(b => b.reply.title.length <= 20), 'button titles fit WhatsApp\'s 20-character limit');
+  await inbound(C, { body: 'how much?' });
+  s.check(sent.length === 2 && bodyOf(sent[0]).includes('tap one'), 'typing instead of tapping gets a nudge and the question again');
+  await inbound(C, tap('intent:owner'));
+  s.check(sent[0].interactive.type === 'list', 'business type comes as a list');
+  s.check(sent[0].interactive.action.sections[0].rows.every(x => x.title.length <= 24), 'list rows fit WhatsApp\'s 24-character limit');
+  await inbound(C, pick('type:food'));
+  await inbound(C, pick('need:store'));
+  s.check(sent[0].interactive.action.sections[0].rows.length === 5, 'budget list has five bands');
+  await inbound(C, pick('budget:50-150'));
+  s.check(sent[0].interactive.type === 'button', 'timeline comes as buttons');
+  await inbound(C, tap('timeline:now'));
+  s.check(/business name and city/.test(bodyOf(sent[0])), 'then asks for business name and city');
+  await inbound(C, { body: 'Sharma Sweets, Jaipur' });
+  const ref = await leadRef(env, '9876543210');
+  s.check(bodyOf(sent[0]).includes(ref), 'customer gets their NL- reference (' + ref + ')');
+  s.check(sent[1] && sent[1].type === 'template' && sent[1].to === ADMIN,
+    'owner\'s 24-h window is shut, so the owner gets the alert template');
+  s.check(mails.length === 1 && /^\[A\] WhatsApp lead/.test(mails[0].subject) && /Sharma Sweets/.test(mails[0].body),
+    'the lead card is emailed as an A-lead');
+  s.check(/Premium|premium/.test(mails[0].body), 'the package named in the opener is on the card');
+
+  /* The owner answers */
+  await inbound(ADMIN, { body: 'hi' }, 'Mayank');
+  const card = sent.find(p => p.to === ADMIN && /A-lead/.test(bodyOf(p)));
+  s.check(!!card, 'the owner\'s next message releases the queued lead card');
+  const cardId = [...kv.entries()].find(([k, v]) => k.startsWith('m:') && v === C)[0].slice(2);
+  await inbound(ADMIN, { body: 'Hello Priya, happy to help!', context: { id: cardId } }, 'Mayank');
+  s.check(sent.length === 1 && sent[0].to === C && bodyOf(sent[0]) === 'Hello Priya, happy to help!',
+    'a swipe-reply to the card goes to the customer, word for word');
+  await inbound(C, { body: 'Great, when can we talk?' });
+  s.check(sent.length === 1 && sent[0].to === ADMIN && bodyOf(sent[0]) === '💬 Priya: Great, when can we talk?',
+    'the customer\'s reply reaches the owner directly while the window is open');
+  await inbound(ADMIN, { body: 'random' }, 'Mayank');
+  s.check(/owner commands/.test(bodyOf(sent[0])), 'an owner message with no swipe-reply gets the help text');
+  await inbound(ADMIN, { body: '/leads' }, 'Mayank');
+  s.check(bodyOf(sent[0]).includes(ref), '/leads lists the open chat');
+
+  /* The ones that never reach the owner */
+  const V = '919000000001';
+  await inbound(V, { body: 'Dear sir we provide SEO services' }, 'SEO Expert');
+  await inbound(V, tap('intent:other'), 'SEO Expert');
+  s.check(sent.length === 1 && /only for clients/.test(bodyOf(sent[0])), 'a vendor gets the polite redirect');
+  await inbound(V, { body: 'Please reply sir' }, 'SEO Expert');
+  s.check(sent.length === 0, 'and silence after that');
+
+  const L = '919000000002';
+  await inbound(L, { body: 'hi' }, 'Raju');
+  await inbound(L, tap('intent:owner'), 'Raju');
+  await inbound(L, pick('type:retail'), 'Raju');
+  await inbound(L, pick('need:new'), 'Raju');
+  await inbound(L, pick('budget:lt10'), 'Raju');
+  s.check(sent.length === 1 && /would not be the right fit/.test(bodyOf(sent[0])), 'under ₹10k is told kindly, and stops');
+  await inbound(L, { body: 'menu' }, 'Raju');
+  s.check(sent.length === 1 && sent[0].interactive, '"menu" starts a parked chat again');
+
+  const B = '919000000003';
+  await inbound(B, { body: 'x' }, 'bot');
+  for (let i = 0; i < 3; i++) await inbound(B, { body: 'spam ' + i }, 'bot');
+  s.check(/type \*menu\*/.test(bodyOf(sent[0])), 'three non-answers park the chat');
+  await inbound(B, { body: 'spam again' }, 'bot');
+  s.check(sent.length === 0, 'a parked chat gets no further replies');
+
+  const mailsBefore = mails.length;
+  s.check(![V, L, B].some(x => mails.slice(0, mailsBefore).some(mm => mm.body.includes(x))),
+    'no vendor, tiny budget or bot produced a lead card');
+
+  /* A website enquirer who quotes their form reference */
+  const W = '919812345678';
+  const wref = await leadRef(env, '9812345678');
+  await inbound(W, { body: 'Hi Netloom, my enquiry reference is ' + wref + '.' }, 'Anil');
+  s.check(/I have your enquiry/.test(bodyOf(sent[0])) && mails.length === mailsBefore + 1,
+    'a valid website reference skips the questions and goes straight to the owner');
+  const X = '919812345679';
+  await inbound(X, { body: 'my reference is ' + wref }, 'Faker');
+  s.check(sent[0].interactive, 'someone quoting another person\'s reference gets the questions instead');
+
+  return s.report();
+};
