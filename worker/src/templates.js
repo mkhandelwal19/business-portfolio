@@ -443,8 +443,8 @@ function waLeadHtml(env, d) {
         '</table>' +
       '</td></tr>' +
       '<tr><td style="padding:24px 32px 0">' +
-        '<div style="border-left:3px solid ' + WA_GREEN + ';background-color:' + BRAND.wash + ';' +
-                    'padding:14px 18px;border-radius:0 8px 8px 0;font-family:' + FONT + ';' +
+        '<div style="border:1px solid #CDEFD9;background-color:#F4FBF7;' +
+                    'padding:14px 18px;border-radius:8px;font-family:' + FONT + ';' +
                     'font-size:14px;line-height:22px;color:' + BRAND.ink + '">' +
           '<strong>To reply:</strong> open WhatsApp and swipe-reply to this lead\'s card from the Netloom bot. ' +
           'It reaches them from the business number, so your own number stays private. ' +
