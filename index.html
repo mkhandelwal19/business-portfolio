@@ -2908,17 +2908,19 @@ window.SITE_CONFIG = {
      Every WhatsApp link on the site opens with the chat box already filled in,
      so the visitor only has to press send. waMessage is the default; any link
      can ask for a more specific opener with data-wa-msg="<key>".
-     Keep these in the VISITOR's voice - these are the words that reach you. */
-  waMessage: 'Hi Netloom, I found netloom.in and I would like a website for my business.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
+     Keep these in the VISITOR's voice - these are the words that reach you.
+     Keep them to one line: the WhatsApp bot asks the questions. "<Name> package"
+     and "custom build" tell the bot which package to put on the lead card. */
+  waMessage: 'Hi Netloom, I found netloom.in and I would like a website for my business.',
   waMessages: {
-    quick     : 'Hi Netloom, I want a website for my business.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
-    templates : 'Hi Mayank, I was looking at your template demos on netloom.in and I would like one for my business.',
-    flagship  : 'Hi Mayank, I saw the 3D flagship demo on netloom.in. I would like to know more about that package.',
-    starter   : 'Hi Netloom, I am interested in the Starter package (Rs 14,999).\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
-    business  : 'Hi Netloom, I am interested in the Business package (Rs 24,999) and the care plan.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:',
-    premium   : 'Hi Netloom, I am interested in the Premium package (Rs 44,999).\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:\nRoughly how many products:',
-    custom    : 'Hi Netloom, I would like a quote for a custom build.\n\nBusiness name:\nCity:\nType of business:\nWhat I need (new site / store / redesign / custom):\nBudget:\nWhen I want to start:\nWhat it must connect to (shipping, accounts, CRM):',
-    pricing   : 'Hi Mayank, I looked at your pricing on netloom.in and I have a few questions.'
+    quick     : 'Hi Netloom, I want a website for my business.',
+    templates : 'Hi Netloom, I saw your template demos on netloom.in and I would like one for my business.',
+    flagship  : 'Hi Netloom, I saw the 3D flagship demo on netloom.in and I would like to know more.',
+    starter   : 'Hi Netloom, I am interested in the Starter package (Rs 14,999).',
+    business  : 'Hi Netloom, I am interested in the Business package (Rs 24,999) and the care plan.',
+    premium   : 'Hi Netloom, I am interested in the Premium package (Rs 44,999).',
+    custom    : 'Hi Netloom, I would like a quote for a custom build.',
+    pricing   : 'Hi Netloom, I looked at your pricing on netloom.in and I have a few questions.'
   },
 
   /* Email --------------------------------------------------------------------
@@ -4688,7 +4690,7 @@ window.SITE_CONFIG = {
     <strong>Get your website built</strong>
     Live in 5–7 days · from ₹14,999
   </div>
-  <a href="https://wa.me/919999011395?text=Hi%20Mayank%2C%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener" class="sticky-wa-btn">
+  <a href="https://wa.me/919999011395?text=Hi%20Netloom%2C%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener" class="sticky-wa-btn">
     <i class="fa-brands fa-whatsapp"></i> Chat Now
   </a>
   <button class="sticky-wa-close" id="stickyWaClose" aria-label="Dismiss">×</button>

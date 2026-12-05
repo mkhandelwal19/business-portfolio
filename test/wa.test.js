@@ -60,8 +60,25 @@ module.exports = async function () {
   global.fetch = realFetch;
   s.check(r.status === 200 && calls.join() === 'POST https://graph.facebook.com/v25.0/123/subscribed_apps,GET https://graph.facebook.com/v25.0/123/subscribed_apps',
     'with it, the Worker subscribes the account to the app and reads it back');
+  r = await handleWa(new Request('https://w/wa/webhook?status&key=nope'), env);
+  s.check(r.status === 403, 'the name/limit status needs the verify token');
+  calls.length = 0;
+  global.fetch = async u => { calls.push(u); return { text: async () => '{"name_status":"APPROVED"}' }; };
+  r = await handleWa(new Request('https://w/wa/webhook?status&key=vt'), env);
+  global.fetch = realFetch;
+  s.check(/name_status/.test(await r.text()) && /^https:\/\/graph\.facebook\.com\/v25\.0\/111\?fields=.*name_status/.test(calls[0]),
+    'with it, the Worker reads the number\'s name status from Meta');
   r = await handleWa(new Request('https://w/wa/webhook', { method: 'POST', body: '{}', headers: { 'X-Hub-Signature-256': 'sha256=00' } }), env);
   s.check(r.status === 401, 'a POST without a valid Meta signature is refused');
+
+  /* The site's openers: "my business" is not the Business package */
+  await inbound('919800000001', { body: 'Hi Netloom, I found netloom.in and I would like a website for my business.' });
+  await inbound('919800000002', { body: 'Hi Netloom, I am interested in the Business package (Rs 24,999) and the care plan.' });
+  await inbound('919800000003', { body: 'Hi Netloom, I would like a quote for a custom build.' });
+  s.check(!(await KV.get('u:919800000001', 'json')).a.pkg &&
+          (await KV.get('u:919800000002', 'json')).a.pkg === 'business' &&
+          (await KV.get('u:919800000003', 'json')).a.pkg === 'custom',
+    'a package is read only from "X package" or "custom build", not from "my business"');
 
   /* A real lead, start to finish */
   const C = '919876543210';

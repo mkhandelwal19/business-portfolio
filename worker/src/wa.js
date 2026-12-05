@@ -244,6 +244,7 @@ async function handOff(env, from, st, notify, headline) {
     biz: a.biz, type: a.type && label(TYPES, a.type), need: a.need && label(NEEDS, a.need),
     start: a.timeline && label(TIMES, a.timeline), pkg: a.pkg, src: st.src || 'Direct' };
   if (notify) await notify('[' + (st.tier || '-') + '] WhatsApp lead ' + (st.ref || '') + ' — ' + (st.name || from), card, lead)
+    .then(sent => console.log('wa email:', sent && sent.length ? 'sent ' + st.ref : 'NOT sent ' + st.ref))
     .catch(e => console.error('wa email:', e.message));
 }
 
@@ -279,7 +280,9 @@ async function step(env, from, st, m, notify) {
       await reply(text(COPY.webref(first, st.ref)));
       return handOff(env, from, st, notify, '🌐 Website lead (details in email)');
     }
-    const pkg = (t.match(/\b(starter|business|premium|custom)\b/i) || [])[1];
+    /* "Business package", not the "business" in "a website for my business". */
+    const pkg = (t.match(/\b(starter|business|premium) (package|plan)\b/i) || [])[1] ||
+      (/\bcustom (build|website|site|quote)\b/i.test(t) ? 'custom' : '');
     if (pkg) st.a.pkg = pkg.toLowerCase();
     st.step = 'intent';
     return reply(ASK.intent(first));
@@ -353,11 +356,20 @@ export async function handleWa(request, env, ctx, notify) {
     /* ?subscribe=<WABA id>&key=<verify token>: Meta only delivers a WhatsApp
        account's messages once that account is subscribed to the app. Run once per
        WABA (test now, production at go-live); uses the Worker's own token. */
+    const owner = !!env.WA_VERIFY_TOKEN && url.searchParams.get('key') === env.WA_VERIFY_TOKEN;
     const waba = url.searchParams.get('subscribe');
-    if (waba && /^\d+$/.test(waba) && env.WA_VERIFY_TOKEN && url.searchParams.get('key') === env.WA_VERIFY_TOKEN) {
+    if (owner && waba && /^\d+$/.test(waba)) {
       const sub = await (await fetch(graph(env) + waba + '/subscribed_apps', { method: 'POST', headers: auth(env) })).json();
       const now = await (await fetch(graph(env) + waba + '/subscribed_apps', { headers: auth(env) })).json();
       return new Response(JSON.stringify({ sub, now }), { headers: { 'Content-Type': 'application/json' } });
+    }
+    /* ?status&key=…: the number's name approval and messaging limit, which the
+       WhatsApp Manager screens do not show. The name appears in chats only once
+       name_status is APPROVED. */
+    if (owner && url.searchParams.has('status')) {
+      const r = await fetch(graph(env) + env.WA_PHONE_ID + '?fields=verified_name,name_status,new_name_status,' +
+        'messaging_limit_tier,quality_rating,code_verification_status', { headers: auth(env) });
+      return new Response(await r.text(), { headers: { 'Content-Type': 'application/json' } });
     }
     const ok = url.searchParams.get('hub.mode') === 'subscribe' && !!env.WA_VERIFY_TOKEN &&
       url.searchParams.get('hub.verify_token') === env.WA_VERIFY_TOKEN;
