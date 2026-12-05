@@ -146,5 +146,18 @@ module.exports = async function () {
   await inbound(X, { body: 'my reference is ' + wref }, 'Faker');
   s.check(sent[0].interactive, 'someone quoting another person\'s reference gets the questions instead');
 
+  /* An owner can play customer with /test, and come back with /owner */
+  await inbound(ADMIN, { body: '/test' }, 'Mayank');
+  s.check(/Test mode/.test(bodyOf(sent[0])), '/test puts an owner into customer mode');
+  await inbound(ADMIN, { body: 'hi' }, 'Mayank');
+  s.check(sent[0] && sent[0].interactive && sent[0].to === ADMIN, 'in test mode the owner gets the customer questions');
+  await inbound(ADMIN, tap('intent:client'), 'Mayank');
+  s.check(sent.some(p => p.to === PARTNER) && !sent.some(p => p.to === ADMIN && /Existing client/.test(bodyOf(p))),
+    'the test lead card goes to the other owner, not to the tester');
+  await inbound(ADMIN, { body: '/owner' }, 'Mayank');
+  s.check(/Back to owner mode/.test(bodyOf(sent[0])), '/owner switches back');
+  await inbound(ADMIN, { body: 'random' }, 'Mayank');
+  s.check(/owner commands/.test(bodyOf(sent[0])), 'and the owner is an owner again');
+
   return s.report();
 };

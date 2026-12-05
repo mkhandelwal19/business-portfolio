@@ -95,11 +95,12 @@ const COPY = {
   webref: (first, ref) => `Thanks${first ? ', ' + first : ''}! 🙏 I have your enquiry *${ref}*. ` +
     'Mayank will reply here personally within a few hours (Mon–Sat, 10am–7pm).',
   help: 'Netloom bot · owner commands\n• Swipe-reply to a lead\'s message to answer them\n' +
-    '• Swipe-reply */done* to close that chat\n• */leads* lists open chats'
+    '• Swipe-reply */done* to close that chat\n• */leads* lists open chats\n' +
+    '• */test* to try the bot as a customer, */owner* to come back'
 };
 
 /* ── Graph API ──────────────────────────────────────────────────────────── */
-const graph = env => 'https://graph.facebook.com/' + (env.GRAPH_VERSION || 'v24.0') + '/';
+const graph = env => 'https://graph.facebook.com/' + (env.GRAPH_VERSION || 'v25.0') + '/';
 const auth = env => ({ Authorization: 'Bearer ' + env.WA_TOKEN });
 
 async function send(env, to, payload) {
@@ -162,7 +163,7 @@ async function deliver(env, admin, item) {
 
 async function toAdmin(env, item, except) {
   for (const admin of admins(env)) {
-    if (admin === except) continue;
+    if (admin === except || await env.WA_KV.get('as-customer:' + admin)) continue;
     const last = Number(await env.WA_KV.get('admin:last:' + admin)) || 0;
     if (Date.now() - last < WINDOW_MS) {
       await deliver(env, admin, item).catch(e => console.error('wa deliver:', e.message));
@@ -192,6 +193,11 @@ async function onAdmin(env, m, adminName) {
   }
   const t = m.type === 'text' ? m.text.body.trim() : '';
   const open = (await env.WA_KV.get('open', 'json')) || {};
+  if (t.toLowerCase() === '/test') {
+    await env.WA_KV.put('as-customer:' + admin, '1', { expirationTtl: DAY });
+    await env.WA_KV.delete('u:' + admin);
+    return send(env, admin, text('🧪 Test mode: you are now a customer. Send "hi" to start. Type /owner to switch back.'));
+  }
   if (t.toLowerCase() === '/leads') {
     const rows = Object.entries(open).map(([id, o]) => `• ${o.r || '—'} · ${o.n || '+' + id} · ${o.b || ''}`);
     return send(env, admin, text(rows.length ? 'Open chats\n' + rows.join('\n') : 'No open chats.'));
@@ -312,7 +318,14 @@ async function retry(env, from, st, reply) {
 
 async function onMessage(env, m, profileName, notify) {
   const from = m.from;
-  if (admins(env).includes(from)) return onAdmin(env, m, profileName);
+  if (admins(env).includes(from)) {
+    const testing = await env.WA_KV.get('as-customer:' + from);
+    if (testing && m.type === 'text' && m.text.body.trim().toLowerCase() === '/owner') {
+      await env.WA_KV.delete('as-customer:' + from);
+      return send(env, from, text('Back to owner mode ✓'));
+    }
+    if (!testing) return onAdmin(env, m, profileName);
+  }
   const key = 'u:' + from;
   const st = (await env.WA_KV.get(key, 'json')) || { step: 'new', a: {}, n: 0 };
   if (st.last === m.id) return;                      // Meta redelivered it
