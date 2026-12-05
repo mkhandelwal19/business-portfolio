@@ -159,6 +159,35 @@ module.exports = async function () {
     'a send refused for a shut window is queued with an alert, not dropped');
   kv.delete('admin:queue:' + PARTNER);
 
+  /* An alert Meta refuses is tried again on the next lead, not skipped because
+     the queue already holds something */
+  kv.set('admin:last:' + PARTNER, '0');
+  global.fetch = async (url, init) => {
+    const b = JSON.parse(init.body);
+    sent.push(b);
+    if (b.type === 'template') return { ok: false, status: 400, json: async () => ({ error: { code: 131042, message: 'payment' } }) };
+    return { ok: true, status: 200, json: async () => ({ messages: [{ id: 'wamid.' + (++n) }] }) };
+  };
+  await inbound(C, { body: 'one more thing' });
+  global.fetch = okFetch;
+  await inbound(C, { body: 'and another' });
+  s.check(sent.some(p => p.to === PARTNER && p.type === 'template') && kv.get('admin:unalerted:' + PARTNER) === undefined,
+    'a refused alert is retried with the next message, and stops once one gets through');
+  kv.delete('admin:queue:' + PARTNER);
+  kv.set('admin:last:' + PARTNER, String(Date.now()));
+
+  /* A handed-off customer who comes back after a quiet spell */
+  const stC = JSON.parse(kv.get('u:' + C));
+  stC.seen = Date.now() - 13 * 3600e3;
+  kv.set('u:' + C, JSON.stringify(stC));
+  await inbound(C, { body: 'Hi again' });
+  s.check(sent.some(p => p.to === C && /Netloom team has your message/.test(bodyOf(p))) &&
+          sent.some(p => p.to === ADMIN && /Hi again/.test(bodyOf(p))),
+    'after 12 quiet hours the customer gets a holding reply, and the owners still get the message');
+  await inbound(C, { body: 'menu' });
+  s.check(sent.length === 1 && sent[0].to === C && /What brings you here/.test(bodyOf(sent[0])),
+    '"menu" starts the questions again, even after the hand-off');
+
   /* The ones that never reach the owner */
   const V = '919000000001';
   await inbound(V, { body: 'Dear sir we provide SEO services' }, 'SEO Expert');

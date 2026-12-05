@@ -29,6 +29,7 @@ import { leadRef, score } from './lead.js';
 
 const DAY = 86400;
 const WINDOW_MS = 23.5 * 3600 * 1000;
+const HOLD_MS = 12 * 3600 * 1000;   // quiet this long, and a handed-off customer hears back from the bot
 const MEDIA = new Set(['image', 'document', 'audio', 'video', 'sticker']);
 
 const TYPES = [
@@ -84,6 +85,8 @@ const COPY = {
   client: 'Got it 👍 The Netloom team will reply here shortly.',
   retry: 'Please tap one of the options 👇',
   parked: 'No problem. Whenever you are ready, type *menu* to start again.',
+  held: first => `Thanks${first ? ', ' + first : ''} 🙏 The Netloom team has your message and will reply here ` +
+    'soon (Mon–Sat, 10am–7pm).\n\nStarting a new enquiry? Type *menu*.',
   done: (first, ref, tier) => `Thank you${first ? ', ' + first : ''}! 🙏 Your reference is *${ref}*.\n\n` +
     'The Netloom team will reply here within a few hours (Mon–Sat, 10am–7pm).\n\n' +
     'Meanwhile:\n• Live demos: netloom.in/work\n• Prices: netloom.in/pricing' +
@@ -171,11 +174,18 @@ async function toAdmin(env, item, except) {
     const q = (await env.WA_KV.get(qk, 'json')) || [];
     q.push(item);
     await env.WA_KV.put(qk, JSON.stringify(q.slice(-50)), { expirationTtl: 7 * DAY });
-    if (q.length === 1) {
+    /* Alert on the first queued item, and on every one after it until an alert
+       gets through: one refused alert (template not approved yet, no payment
+       method) must not silence every lead behind it. */
+    const ak = 'admin:unalerted:' + admin;
+    if (q.length === 1 || await env.WA_KV.get(ak)) {
       await send(env, admin, { type: 'template', template: {
         name: env.WA_ALERT_TEMPLATE || 'lead_alert', language: { code: env.WA_ALERT_LANG || 'en' },
         components: [{ type: 'body', parameters: [{ type: 'text', text: item.who || 'a customer' }] }] } })
-        .catch(e => console.error('wa alert template:', e.message));
+        .then(() => env.WA_KV.delete(ak), e => {
+          console.error('wa alert template:', e.code, e.message);
+          return env.WA_KV.put(ak, '1', { expirationTtl: 7 * DAY });
+        });
     }
   }
 }
@@ -266,12 +276,17 @@ async function step(env, from, st, m, notify) {
   const t = m.type === 'text' ? m.text.body.trim() : '';
   const first = (st.name || '').split(' ')[0];
 
-  if (st.step === 'closed') {
-    if (!/^(menu|start|restart)$/i.test(t)) return;
+  /* "menu" starts over from a parked chat, or from one already with the team. */
+  if ((st.step === 'closed' || st.step === 'human') && /^(menu|start|restart)$/i.test(t)) {
     st.step = 'intent'; st.a = {}; st.n = 0;
     return reply(ASK.intent(first));
   }
-  if (st.step === 'human') return forward(env, from, st, m);
+  if (st.step === 'closed') return;
+  if (st.step === 'human') {
+    /* Back after a quiet spell: a word from the bot instead of silence. */
+    if (Date.now() - (st.seen || 0) > HOLD_MS) await reply(text(COPY.held(first)));
+    return forward(env, from, st, m);
+  }
 
   if (st.step === 'new') {
     const ref = (t.match(/\bNL-[A-Z0-9]{5}\b/i) || [])[0];
@@ -346,6 +361,7 @@ async function onMessage(env, m, profileName, notify) {
     try { await step(env, from, st, m, notify); }
     catch (e) { console.error('wa step:', e.message); }
   }
+  st.seen = now;
   await env.WA_KV.put(key, JSON.stringify(st), { expirationTtl: 30 * DAY });
 }
 
