@@ -24,7 +24,7 @@ WA_NUMBER       = "919999011395"
 #   WA_VERIFY_TOKEN (webhook handshake), REF_SECRET (shared with the form),
 #   ADMIN_WA (owners' personal WhatsApp numbers, comma-separated; a secret so
 #   they are not published with this repo).
-WA_PHONE_ID       = "1478522385346846"    # Meta TEST number +1 555 136 7800; swap for 99990 11395 at go-live
+WA_PHONE_ID       = "1492185677309341"    # +91 99990 11395, WABA "Netloom" 919119921289812 (test number was 1478522385346846)
 GRAPH_VERSION     = "v25.0"
 WA_ALERT_TEMPLATE = "lead_alert"          # Utility template sent when the owner's 24-h window is shut
 
