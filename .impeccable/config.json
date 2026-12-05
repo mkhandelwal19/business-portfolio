@@ -83,6 +83,49 @@
         ],
         "createdAt": "2026-09-29T06:56:40.609Z",
         "reason": "Video render source, not UI: phone and tile screens show real captures edge-to-edge inside device bezels, as real screens do"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T11:39:49.122Z",
+        "reason": "Claude, 5 Dec 2026: measured in browser at 1366 and 390. Demos/closing bands keep >=20px text inset (gutter); .step is an open ruled list (top rule only, no side edge or fill); compare-wrap insets cells 19px and scrolls sideways by design; bizmodal-stage is an iframe meant to fill its frame"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-05T11:39:49.720Z",
+        "reason": "Redesign brief Mayank asked to implement (outreach/nextgen-product-plan.md s3 shortlist; won the s6.1 type test), set at 88% width and paired with Newsreader numerals"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "404.html",
+          "about/index.html",
+          "contact/index.html",
+          "ecommerce-website-development/index.html",
+          "index.html",
+          "pricing/index.html",
+          "privacy/index.html",
+          "services/index.html",
+          "website-cost-in-india/index.html",
+          "website-design-for-*/index.html",
+          "work/index.html"
+        ],
+        "createdAt": "2026-12-05T11:40:07.190Z",
+        "reason": "Paper #F5F1EA is specified by the redesign brief Mayank asked to implement (outreach/nextgen-product-plan.md s3, Editorial paper & ink); scoped to the studio pages that load assets/tokens.css, demos still checked"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "pricing/index.html"
+        ],
+        "createdAt": "2026-12-05T11:40:55.527Z",
+        "reason": "Claude, 5 Dec 2026: the 14px h2s it counts as dominant are the footer column labels; the page's scale is 64px h1, 54px h2, 32-44px prices, 18px card names, 15-17px body"
       }
     ]
   }
