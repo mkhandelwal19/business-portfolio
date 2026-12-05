@@ -14,11 +14,11 @@
      u:<wa_id>    one conversation: step, answers, mode, ref, tier (30 days)
      m:<wamid>    which customer a message sent to the owner belongs to (7 days)
      open         the open chats, for /leads
-     admin:last   when the owner last wrote; WhatsApp only lets a business send
-                  free-form messages within 24 h of that
-     admin:queue  forwards held while that window is shut; the first one sends
-                  the WA_ALERT_TEMPLATE template, and the owner's next message
-                  flushes the queue
+     admin:last:<n>   when owner n last wrote; WhatsApp only lets a business
+                      send free-form messages within 24 h of that
+     admin:queue:<n>  forwards held while that window is shut; the first one
+                      sends the WA_ALERT_TEMPLATE template, and the owner's
+                      next message flushes the queue
 
    Secrets: WA_TOKEN, WA_APP_SECRET, WA_VERIFY_TOKEN, REF_SECRET.
    Vars: WA_PHONE_ID, ADMIN_WA, GRAPH_VERSION, WA_ALERT_TEMPLATE. */
@@ -147,37 +147,48 @@ async function validSignature(secret, raw, header) {
 }
 
 /* ── owner side ─────────────────────────────────────────────────────────── */
-const adminNum = env => String(env.ADMIN_WA || '').replace(/\D/g, '');
+/* ADMIN_WA may list several numbers ("9182..., 9198..."): the founders share
+   one inbox. Every card goes to each of them, either can swipe-reply, and the
+   others get a copy of the reply so nobody answers twice. A plain WhatsApp
+   group cannot do this, because a business number cannot post into one. Each
+   owner has their own 24-hour window, so the queue and alert are per owner. */
+const admins = env => String(env.ADMIN_WA || '').split(',').map(x => x.replace(/\D/g, '')).filter(Boolean);
 
-async function deliver(env, item) {
-  const admin = adminNum(env);
+async function deliver(env, admin, item) {
   const ids = [await send(env, admin, text(item.body))];
   if (item.m) ids.push(await sendMedia(env, admin, item.m));
   for (const id of ids) if (id) await env.WA_KV.put('m:' + id, item.c, { expirationTtl: 7 * DAY });
 }
 
-async function toAdmin(env, item) {
-  if (!adminNum(env)) return;
-  const last = Number(await env.WA_KV.get('admin:last')) || 0;
-  if (Date.now() - last < WINDOW_MS) return deliver(env, item);
-  const q = (await env.WA_KV.get('admin:queue', 'json')) || [];
-  q.push(item);
-  await env.WA_KV.put('admin:queue', JSON.stringify(q.slice(-50)), { expirationTtl: 7 * DAY });
-  if (q.length === 1) {
-    await send(env, adminNum(env), { type: 'template', template: {
-      name: env.WA_ALERT_TEMPLATE || 'lead_alert', language: { code: env.WA_ALERT_LANG || 'en' },
-      components: [{ type: 'body', parameters: [{ type: 'text', text: item.who || 'a customer' }] }] } })
-      .catch(e => console.error('wa alert template:', e.message));
+async function toAdmin(env, item, except) {
+  for (const admin of admins(env)) {
+    if (admin === except) continue;
+    const last = Number(await env.WA_KV.get('admin:last:' + admin)) || 0;
+    if (Date.now() - last < WINDOW_MS) {
+      await deliver(env, admin, item).catch(e => console.error('wa deliver:', e.message));
+      continue;
+    }
+    const qk = 'admin:queue:' + admin;
+    const q = (await env.WA_KV.get(qk, 'json')) || [];
+    q.push(item);
+    await env.WA_KV.put(qk, JSON.stringify(q.slice(-50)), { expirationTtl: 7 * DAY });
+    if (q.length === 1) {
+      await send(env, admin, { type: 'template', template: {
+        name: env.WA_ALERT_TEMPLATE || 'lead_alert', language: { code: env.WA_ALERT_LANG || 'en' },
+        components: [{ type: 'body', parameters: [{ type: 'text', text: item.who || 'a customer' }] }] } })
+        .catch(e => console.error('wa alert template:', e.message));
+    }
   }
 }
 
-async function onAdmin(env, m) {
-  const admin = adminNum(env);
-  await env.WA_KV.put('admin:last', String(Date.now()));
-  const q = (await env.WA_KV.get('admin:queue', 'json')) || [];
+async function onAdmin(env, m, adminName) {
+  const admin = m.from, me = (adminName || 'Owner').split(' ')[0];
+  await env.WA_KV.put('admin:last:' + admin, String(Date.now()));
+  const qk = 'admin:queue:' + admin;
+  const q = (await env.WA_KV.get(qk, 'json')) || [];
   if (q.length) {
-    await env.WA_KV.delete('admin:queue');
-    for (const item of q) await deliver(env, item).catch(e => console.error('wa flush:', e.message));
+    await env.WA_KV.delete(qk);
+    for (const item of q) await deliver(env, admin, item).catch(e => console.error('wa flush:', e.message));
   }
   const t = m.type === 'text' ? m.text.body.trim() : '';
   const open = (await env.WA_KV.get('open', 'json')) || {};
@@ -187,19 +198,23 @@ async function onAdmin(env, m) {
   }
   const customer = m.context && m.context.id && await env.WA_KV.get('m:' + m.context.id);
   if (!customer) return q.length ? null : send(env, admin, text(COPY.help));
+  const cname = ((open[customer] && open[customer].n) || '+' + customer).split(' ')[0];
   if (t.toLowerCase() === '/done') {
     delete open[customer];
     await env.WA_KV.put('open', JSON.stringify(open));
-    return send(env, admin, text('Closed ✓ (+' + customer + ')'));
+    await toAdmin(env, { c: customer, body: '✅ ' + me + ' closed the chat with ' + cname + '.' }, admin);
+    return send(env, admin, text('Closed ✓ (' + cname + ')'));
   }
   try {
     if (m.type === 'text') await send(env, customer, text(m.text.body));
     else if (MEDIA.has(m.type)) await sendMedia(env, customer, m);
     else return send(env, admin, text('Only text and media can be relayed.'));
   } catch (e) {
-    await send(env, admin, text('⚠️ Not delivered to +' + customer + ': ' + (e.code === 131047
+    return send(env, admin, text('⚠️ Not delivered to ' + cname + ': ' + (e.code === 131047
       ? 'their 24-hour window has closed. They need to message Netloom first.' : e.message)));
   }
+  await toAdmin(env, { c: customer, body: '↪️ ' + me + ' → ' + cname + ': ' +
+    (m.type === 'text' ? m.text.body : '(' + m.type + ')') }, admin);
 }
 
 /* ── customer side ──────────────────────────────────────────────────────── */
@@ -297,7 +312,7 @@ async function retry(env, from, st, reply) {
 
 async function onMessage(env, m, profileName, notify) {
   const from = m.from;
-  if (adminNum(env) && from === adminNum(env)) return onAdmin(env, m);
+  if (admins(env).includes(from)) return onAdmin(env, m, profileName);
   const key = 'u:' + from;
   const st = (await env.WA_KV.get(key, 'json')) || { step: 'new', a: {}, n: 0 };
   if (st.last === m.id) return;                      // Meta redelivered it

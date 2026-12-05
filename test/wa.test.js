@@ -19,8 +19,8 @@ module.exports = async function () {
     async delete(k) { kv.delete(k); }
   };
   const env = { WA_KV: KV, WA_TOKEN: 't', WA_PHONE_ID: '111', WA_APP_SECRET: 'sec', WA_VERIFY_TOKEN: 'vt',
-                ADMIN_WA: '+91 82499 92869', REF_SECRET: 'ref-secret' };
-  const ADMIN = '918249992869';
+                ADMIN_WA: '+91 82499 92869, 919811111111', REF_SECRET: 'ref-secret' };
+  const ADMIN = '918249992869', PARTNER = '919811111111';
 
   let sent = [], n = 0;
   global.fetch = async (url, init) => {
@@ -75,8 +75,8 @@ module.exports = async function () {
   await inbound(C, { body: 'Sharma Sweets, Jaipur' });
   const ref = await leadRef(env, '9876543210');
   s.check(bodyOf(sent[0]).includes(ref), 'customer gets their NL- reference (' + ref + ')');
-  s.check(sent[1] && sent[1].type === 'template' && sent[1].to === ADMIN,
-    'owner\'s 24-h window is shut, so the owner gets the alert template');
+  s.check(sent.filter(p => p.type === 'template').map(p => p.to).sort().join() === [ADMIN, PARTNER].sort().join(),
+    'both owners\' 24-h windows are shut, so each gets the alert template');
   s.check(mails.length === 1 && /^\[A\] WhatsApp lead/.test(mails[0].subject) && /Sharma Sweets/.test(mails[0].body),
     'the lead card is emailed as an A-lead');
   s.check(/Premium|premium/.test(mails[0].body), 'the package named in the opener is on the card');
@@ -89,9 +89,19 @@ module.exports = async function () {
   await inbound(ADMIN, { body: 'Hello Priya, happy to help!', context: { id: cardId } }, 'Mayank');
   s.check(sent.length === 1 && sent[0].to === C && bodyOf(sent[0]) === 'Hello Priya, happy to help!',
     'a swipe-reply to the card goes to the customer, word for word');
+  await inbound(PARTNER, { body: 'hi' }, 'Rohan Gupta');
+  s.check(sent.some(p => p.to === PARTNER && /A-lead/.test(bodyOf(p))) &&
+          sent.some(p => p.to === PARTNER && bodyOf(p) === '↪️ Mayank → Priya: Hello Priya, happy to help!'),
+    'the co-founder gets the card and a copy of Mayank\'s reply, so nobody answers twice');
   await inbound(C, { body: 'Great, when can we talk?' });
-  s.check(sent.length === 1 && sent[0].to === ADMIN && bodyOf(sent[0]) === '💬 Priya: Great, when can we talk?',
-    'the customer\'s reply reaches the owner directly while the window is open');
+  s.check(sent.length === 2 && sent.every(p => bodyOf(p) === '💬 Priya: Great, when can we talk?') &&
+          sent.map(p => p.to).sort().join() === [ADMIN, PARTNER].sort().join(),
+    'the customer\'s reply reaches both owners while their windows are open');
+  const copyId = [...kv.entries()].filter(([k, v]) => k.startsWith('m:') && v === C).pop()[0].slice(2);
+  await inbound(PARTNER, { body: 'I can call at 5pm', context: { id: copyId } }, 'Rohan Gupta');
+  s.check(sent.some(p => p.to === C && bodyOf(p) === 'I can call at 5pm') &&
+          sent.some(p => p.to === ADMIN && bodyOf(p) === '↪️ Rohan → Priya: I can call at 5pm'),
+    'the co-founder can answer too, and Mayank sees the copy');
   await inbound(ADMIN, { body: 'random' }, 'Mayank');
   s.check(/owner commands/.test(bodyOf(sent[0])), 'an owner message with no swipe-reply gets the help text');
   await inbound(ADMIN, { body: '/leads' }, 'Mayank');

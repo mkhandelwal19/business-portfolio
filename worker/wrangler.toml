@@ -23,7 +23,7 @@ WA_NUMBER       = "919999011395"
 #   WA_TOKEN (System User token), WA_APP_SECRET (Meta app secret),
 #   WA_VERIFY_TOKEN (webhook handshake), REF_SECRET (shared with the form).
 WA_PHONE_ID       = ""                    # Phone number ID from WhatsApp Manager
-ADMIN_WA          = ""                    # Owner's personal WhatsApp, e.g. 9198xxxxxxxx
+ADMIN_WA          = ""                    # Owners' WhatsApp numbers, comma-separated: "9182..., 9198..."
 GRAPH_VERSION     = "v24.0"
 WA_ALERT_TEMPLATE = "lead_alert"          # Utility template sent when the owner's 24-h window is shut
 
