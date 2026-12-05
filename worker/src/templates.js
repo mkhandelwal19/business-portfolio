@@ -394,7 +394,6 @@ function ackText(env, d) {
    The owners reply on WhatsApp, not by mail: the button opens their chat with
    the business number, where the bot has put the same lead card. */
 
-const WA_GREEN = '#25D366';
 const TIER = { A: ['#E3F6EA', '#11703A'], B: ['#FDF3D8', '#8A6100'], C: ['#EEF0F3', '#4A5160'] };
 
 function waPhone(n) {
