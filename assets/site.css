@@ -4,19 +4,23 @@
    House rules, from the 5 Dec 2026 redesign brief (outreach/nextgen-product-plan.md §6):
    - no italic or coloured "emphasis word" in headings;
    - serif (Newsreader) only for numbers and pull quotes, mono only for reference codes;
-   - two motions at most: a view entering, and a demo card lifting on hover.
-     Both are off under prefers-reduced-motion;
+   - three motions, all functional and all off under prefers-reduced-motion:
+     a view entering, a demo card lifting on hover, and the payment amounts
+     crossfading when a pack is picked (CXO panel, round 1, 5 Dec 2026);
+   - no section is text only: each carries a capture, a number or a document;
    - the demo showcase is the only dark band. */
 
 :root{ --nav-h:64px }
 
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px);accent-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--paper);color:var(--ink-2);font:400 17px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
+input,textarea{caret-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--accent);color:var(--paper)}
 [hidden]{display:none!important}
@@ -83,20 +87,23 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 /* ---------- hero ---------- */
 .hero{padding:clamp(32px,4.5vw,64px) 0 clamp(64px,8vw,104px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(40px,6vw,96px);align-items:center}
-.hero-k{font-size:15.5px;font-weight:500;color:var(--ink-3);margin-bottom:18px}
 .hero h1{font-size:clamp(44px,6.6vw,86px);font-stretch:88%;letter-spacing:-.032em;line-height:.98;max-width:11.5ch}
 .hero-sub{font-size:clamp(17px,1.5vw,19.5px);max-width:33em;margin-top:22px}
 .facts{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:28px;list-style:none}
 .facts li{font-size:15px;line-height:1.35}
 .facts .num{display:block;font-size:29px;line-height:1.1;margin-bottom:3px}
-.hero-cta{margin-top:32px}
+.hero-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.hero-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.hero-wa .ico{color:var(--wa)}
+.hero-wa [data-wa-display]{font-weight:500;color:var(--ink-2)}
+.hero-wa:hover{text-decoration:underline;text-underline-offset:4px}
 .try{margin-top:26px;max-width:460px}
 .try label{display:block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:8px}
 .try-row{display:flex;border:1.5px solid var(--ink);border-radius:999px;background:#FBF9F5;padding:4px}
 .try-row:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .try input{flex:1;min-width:0;border:0;background:none;padding:10px 16px;font-size:16px;outline:none}
-.try button{border:0;border-radius:999px;background:var(--ink);color:var(--paper);padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer}
-.try button:hover{background:var(--accent)}
+.try button{border:0;border-radius:999px;background:var(--paper-2);color:var(--ink);padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer}
+.try button:hover{background:var(--ink);color:var(--paper)}
 .try-hint{font-size:14px;color:var(--ink-3);margin-top:8px;padding-left:4px}
 .try-hint.is-error{color:#A32019}
 .byline{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-3);max-width:460px}
@@ -116,7 +123,8 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .demos .sec-head p{color:var(--on-night-2)}
 .demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .demo{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--night-2);border-radius:var(--radius);overflow:hidden;outline-offset:4px}
-.demo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#000}
+/* Phone captures at every width: a desktop screen shrunk to a 280px card was unreadable. */
+.demo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#000}
 .demo-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 20px}
 .demo h3,.demo .h3{color:var(--on-night);font-size:18px;letter-spacing:-.01em}
 .demo p{font-size:14.5px;line-height:1.5;margin-top:5px}
@@ -132,6 +140,8 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .demos .btn-ghost{border-color:var(--on-night);color:var(--on-night)}
 .demos .btn-ghost:hover{background:var(--on-night);color:var(--night)}
 .demos .link{color:var(--on-night)}
+/* Indigo on near-black measures 1.6:1; the ring needs 3:1 against the band. */
+.demos :focus-visible{outline-color:var(--on-night)}
 
 .flagship{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;margin-top:56px;padding:clamp(24px,4vw,40px);border:1px solid rgba(245,241,234,.16);border-radius:var(--radius);text-decoration:none;color:inherit}
 .flagship img{border-radius:10px;aspect-ratio:16/10;object-fit:cover}
@@ -148,7 +158,7 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .step dl{margin-top:18px;display:grid;gap:10px;font-size:14.5px;line-height:1.45}
 .step dt{font-weight:600;color:var(--ink)}
 .step dd{margin-top:1px}
-.steps-note{margin-top:40px;font-size:16px;max-width:52em}
+.steps-note{margin-top:40px;font-size:16px;max-width:36em}
 
 /* ---------- prices ---------- */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);background:#FBF9F5}
@@ -158,6 +168,8 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .tier-pages{font-size:14.5px;color:var(--ink-3)}
 .tier-amt{display:block;font-size:clamp(38px,3.6vw,48px);line-height:1;margin:18px 0 6px}
 .tier-terms{font-size:14px;color:var(--ink-3);margin-bottom:16px}
+/* "from": the packs are starting prices (Mayank, 6 Dec 2026). Sans and small, so the number still leads. */
+.tier-from{margin-right:2px;font:500 15px/1 var(--f-sans);letter-spacing:0;color:var(--ink-3);vertical-align:.55em}
 .tier-for{font-size:15.5px}
 .tier-badge{position:absolute;top:-12px;left:28px;background:var(--accent);color:var(--paper);font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
 .tier.is-rec{box-shadow:inset 0 0 0 2px var(--accent);border-radius:var(--radius)}
@@ -181,10 +193,11 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
 .care-card{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:#FBF9F5}
 .care-card .tier-amt{font-size:36px;margin:10px 0 4px}
-.care-note{margin-top:28px;max-width:52em;font-size:15.5px}
+.care-note{margin-top:28px;max-width:32em;font-size:15.5px}
 .care-note p + p{margin-top:12px}
-.addons{margin-top:56px}
-.addons h3{font-size:18px;margin-bottom:14px}
+.addons{margin-top:40px}
+.addons h2{margin-bottom:14px}
+.addons-eg{margin-top:14px;max-width:40em;font-size:15.5px}
 .addons ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .addons li{padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;background:#FBF9F5}
 .addons .num{font-size:16px;margin-left:6px}
@@ -216,6 +229,7 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .compare tbody tr:last-child td{border-bottom:0}
 .compare td:first-child{font-weight:500;color:var(--ink)}
 .compare .us{background:rgba(30,58,95,.07);color:var(--ink);font-weight:500}
+.compare td,.compare th{font-variant-numeric:tabular-nums}
 .compare-note{margin-top:16px;font-size:14px;color:var(--ink-3)}
 
 /* ---------- about ---------- */
@@ -276,7 +290,7 @@ a.channel:hover .v{color:var(--accent)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:400 26px/1 var(--f-serif);color:var(--accent);flex:none}
 .faq details[open] summary::after{content:"\2212"}
-.faq details p{padding:0 0 24px;max-width:46em;font-size:16.5px}
+.faq details p{padding:0 0 24px;max-width:32em;font-size:16.5px}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:64px 0 32px;font-size:15px}
@@ -377,4 +391,102 @@ body.bizmodal-open{overflow:hidden}
   .bizmodal-panel{border-radius:0;height:100%}
   .bizmodal-actions{width:100%}
   .bizmodal-actions .btn{flex:1}
+}
+
+/* ---------- round 2 of the panel review (5 Dec 2026) ---------- */
+
+/* Nav: one action on desktop; WhatsApp beside the menu on phones. */
+.nav-links{align-items:center}
+.nav-links .nav-cta .btn{padding:10px 18px;font-size:15px;color:var(--paper);border:0}
+.nav-links .nav-cta .btn:hover{color:var(--paper)}
+.nav-cta-wa,.nav-wa{display:none}
+
+/* How it works: what changes hands at each step, on one rule. */
+.paysel{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:36px;border:1.5px solid rgba(20,20,20,.22);border-radius:999px}
+.paysel button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;font:500 15px/1 var(--f-sans);color:var(--ink-2);cursor:pointer}
+.paysel button .num{margin-left:4px;font-size:16px;color:inherit}
+.paysel button:hover{color:var(--ink)}
+.paysel button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.paytrack{border-top:0;column-gap:0}
+.paytrack .step,.paytrack .step + .step{padding:0;border:0}
+.paytrack .step > :not(.pay){padding-right:28px}
+.pay{position:relative;display:block;padding:0 28px 22px 0;border-bottom:2px solid var(--ink);font-size:clamp(34px,3.4vw,46px);line-height:1;color:var(--ink-3)}
+.pay::after{content:"";position:absolute;left:0;bottom:-8px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.pay[data-half]{color:var(--accent)}
+.pay[data-half]::after{background:var(--accent);border-color:var(--accent)}
+.paytrack h3{margin:26px 0 8px}
+.step-n{margin-right:4px;font-family:var(--f-serif);font-weight:500;color:var(--ink-3)}
+@media (prefers-reduced-motion:no-preference){.pay{transition:opacity .16s ease}}
+.pay.is-swapping{opacity:0}
+.paysum{margin:-20px 0 36px;max-width:40em;font-size:15.5px;color:var(--ink)}
+/* wide screens show every figure on the track itself; the line stays for screen readers */
+@media (min-width:561px){.paysum{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+/* The terms: one statement, then the four promises under it. */
+.statement{max-width:15ch;font-size:clamp(40px,6vw,88px);font-stretch:88%;letter-spacing:-.035em;line-height:.98}
+.statement-sub{max-width:34em;margin:28px 0 clamp(40px,5vw,64px);font-size:18px}
+.statement-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 56px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.statement-head .statement-sub{margin:0}
+.terms-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.terms-4 .term h3{font-size:19px}
+.terms-4 .term p{font-size:15.5px}
+
+/* Pricing: running costs, one way to ask, the packs side by side. */
+.tier-run{margin-bottom:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.tiers-help{margin-top:20px;font-size:15.5px}
+.packs-wrap{margin-top:40px}
+.packs{min-width:600px}
+.packs caption{caption-side:top;padding:16px 18px 6px;text-align:left;font-size:16px;font-weight:600;color:var(--ink)}
+.packs th[scope=row]{font-weight:500;color:var(--ink)}
+.price-faq{margin-top:56px}
+.swipe-cue{display:none;margin-bottom:8px;font-size:14px;color:var(--ink-3)}
+.price-faq h2{margin-bottom:12px}
+.price-faq-more{margin-top:16px;font-size:15.5px}
+
+/* Form errors, written on the page next to the field. */
+.hint{font-weight:400;color:var(--ink-3)}
+.err{margin-top:2px;font-size:14px;font-weight:500;color:#A32019}
+.form [aria-invalid="true"]{border-color:#A32019}
+.choice.is-invalid legend{color:#A32019}
+
+@media (min-width:861px){
+  .contact-left{position:sticky;top:calc(var(--nav-h) + 24px)}
+}
+@media (max-width:1080px){
+  .nav{gap:24px}
+  .nav-links{gap:22px}
+  .paytrack{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .terms-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+}
+@media (max-width:860px){
+  .nav-wa{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;color:var(--wa)}
+  .nav-wa .ico{width:26px;height:26px}
+  .hamburger{margin-left:0}
+  .nav-links{align-items:stretch}
+  .nav-links .nav-cta{padding-top:18px}
+  .nav-links .nav-cta .btn{width:100%;padding:15px 24px;font-size:16px}
+  .nav-cta-wa{display:block}
+  .nav-links .nav-cta-wa a{display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:0;font-size:16px;font-weight:600;color:var(--ink)}
+  .nav-cta-wa .ico{color:var(--wa)}
+  /* The header carries WhatsApp on phones; a floating button only covered text. */
+  .wa-float{display:none}
+  .terms-4{grid-template-columns:1fr;gap:0}
+  .statement-head{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .swipe-cue{display:block}
+  .compare th:first-child,.compare td:first-child{position:sticky;left:0;z-index:1;background:#FBF9F5}
+}
+@media (max-width:560px){
+  .hero-wa{width:100%;justify-content:center}
+  .paysel{display:flex;border-radius:16px}
+  .paysel button{flex:1 1 30%;padding:0 8px;font-size:14px}
+  .paysel button .num{display:block;margin:4px 0 0;font-size:15px}
+  .paytrack{grid-template-columns:1fr;row-gap:0}
+  .paytrack .step,.paytrack .step + .step{padding:0 0 30px 30px;border-left:2px solid var(--ink)}
+  .paytrack .step:last-child{border-left-color:transparent;padding-bottom:0}
+  .paytrack .step > :not(.pay){padding-right:0}
+  .pay{padding:0 0 4px;border-bottom:0;font-size:34px}
+  .pay::after{left:-39px;bottom:auto;top:10px}
+  .paytrack h3{margin-top:10px}
 }

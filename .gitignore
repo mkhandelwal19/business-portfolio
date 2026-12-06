@@ -53,3 +53,6 @@ outreach/nextgen-product-plan.md
 
 # impeccable's per-session hook cache (config.json is tracked).
 .impeccable/hook.cache.json
+
+# Impeccable critique snapshots are internal review notes; this repo is public.
+.impeccable/critique/

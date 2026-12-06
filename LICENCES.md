@@ -205,7 +205,8 @@ releases. Each `.woff2` keeps its copyright notice (name ID 0) and the licence
 URL (name ID 14), which is how the licence travels with a web font. The
 studio's other icons (`#i-mail`, `#i-pin`, the N mark) are drawn in-house.
 
-**Screenshots.** `assets/work/*-d.webp` (800 x 506) and `*-m.webp` (600 x 1298)
+**Screenshots.** `assets/work/*-p.webp` (480 x 600, the template cards),
+`jewellery-lux-d.webp` (800 x 506) and `restaurant-m.webp` (600 x 1298)
 are headless-Chrome captures of this repo's own demo pages at `?embed=1`,
 re-encoded to WebP. `restaurant-m.webp` was recaptured with the demo's floating
 WhatsApp button hidden, so the hero phone frame does not show half a button.

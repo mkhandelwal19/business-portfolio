@@ -1805,3 +1805,14 @@ html.tilt .pricing-card:hover::after, html.tilt .testimonial:hover::after { opac
     animation: none !important;
   }
 }
+
+/* Booking and appointment pages (all four templates) set their two columns
+   inline. Below tablet width the form goes under the list; without this the
+   grid kept two columns and phones zoomed the whole page out to ~550px. */
+@media (max-width:860px) {
+  .booking-layout, .booking-wrapper { grid-template-columns: 1fr !important; gap: 32px !important }
+}
+/* A grid column will not shrink below its longest unbroken line: on a 360px
+   phone the yoga contact details pushed the page to 380px. */
+.contact-grid > * { min-width: 0 }
+.contact-item { overflow-wrap: anywhere }

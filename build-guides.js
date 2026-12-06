@@ -31,7 +31,7 @@ const GUIDES = [
 
     answer: {
       big: '₹15,000 to ₹50,000',
-      p: 'is what a properly built website costs for the overwhelming majority of Indian small businesses — a shop, a clinic, a restaurant, a studio. Below that band you are usually buying a template. Above it you are usually paying for an agency’s overheads, or for functionality you genuinely need. Both happen; only one of them is a problem.'
+      p: 'is what a properly built website costs for most Indian small businesses — a shop, a clinic, a restaurant, a studio. Below that band you are usually buying a template. Above it you are usually paying for an agency’s overheads, or for functionality you genuinely need. Both happen; only one of them is a problem.'
     },
 
     bands: {
@@ -72,7 +72,7 @@ const GUIDES = [
         ['The domain is registered in the agency’s name', 'This is the big one. If the domain is not in your account, you cannot leave — and the renewal price becomes whatever they say it is. Ask to be shown the registrar account with your name on it, before you pay anything.'],
         ['The ₹5,000 website', 'It is a template, and the real cost arrives in a year when it needs replacing rather than updating. Cheap is fine. Cheap and disposable is not the same as cheap.'],
         ['"Free website" bundled with hosting', 'You are renting, not buying. The site usually cannot be moved, so the hosting price is whatever they decide next year. Work out the three-year cost before agreeing.'],
-        ['Per-page pricing', 'It quietly rewards padding your site with pages nobody reads. A four-page site that converts beats a twelve-page site that exists to justify an invoice.'],
+        ['Page counts with no published rate', 'A price that grows with pages but never says by how much rewards padding your site with pages nobody reads. A four-page site that converts beats a twelve-page site that exists to justify an invoice. We do charge for pages beyond your pack, ₹2,999 each and published, and on the call we will tell you when a page is not worth paying for.'],
         ['Being charged for SSL, or for "SEO setup" that is three meta tags', 'SSL is free. Basic on-page SEO — titles, descriptions, schema, alt text — should be included in any competent build, not sold as an upgrade.']
       ]
     },
@@ -87,7 +87,7 @@ const GUIDES = [
       { q: 'Is a cheap website actually worse?', a: 'Not automatically. A well-built simple site beats an expensive bad one. What makes cheap dangerous is the things that get skipped to hit the price: the domain in your name, mobile testing, real photographs, and anyone answering the phone in six months. Ask what is excluded, not what is included.' },
       { q: 'Should I pay monthly or once?', a: 'Pay once for the build, and separately for maintenance only if you need it. Be careful with arrangements where the site stops working if you stop paying — that is renting. A brochure site you own can sit there for years costing you only the domain and hosting.' },
       { q: 'What should I never pay extra for?', a: 'SSL, basic on-page SEO, mobile responsiveness, and "submitting your site to Google". Those are either free or table stakes. In 2026 a site that is not mobile-first is not finished, so it is not an upgrade.' },
-      { q: 'How much does an e-commerce site cost?', a: 'More, and the difference is mostly not design. Taking money brings GST-correct invoicing, four legally required policy pages and a payment gateway in your name, plus a real maintenance obligation. Our store tier is ₹44,999 and it carries a monthly plan, because a store nobody is watching is the one that stops taking orders.' }
+      { q: 'How much does an e-commerce site cost?', a: 'More, and the difference is mostly not design. Taking money brings GST-correct invoicing, four legally required policy pages and a payment gateway in your name, plus a real maintenance obligation. Our store tier starts at ₹44,999 and it carries a monthly plan, because a store nobody is watching is the one that stops taking orders.' }
     ],
 
     related: [
@@ -105,8 +105,8 @@ const GUIDES = [
 
 const TIERS = [
   { name: 'Starter',  price: '₹14,999', note: 'A presence that works: home, services or menu, about, contact.' },
-  { name: 'Business', price: '₹24,999', note: 'Adds gallery, testimonials, FAQ and the booking or enquiry flow.', mid: true },
-  { name: 'Premium',  price: '₹44,999', note: 'The full build, or a store that takes money on the site.' }
+  { name: 'Business', price: '₹24,999', note: 'Adds a gallery, reviews and FAQ, and sets up your Google Business Profile.', mid: true },
+  { name: 'Premium',  price: '₹44,999', note: 'Ten pages with online booking, a 3D showcase page, or a store of up to 50 products that takes money on the site (with a ₹3,499/month care plan).' }
 ];
 
 function esc (s) {
@@ -247,7 +247,7 @@ ${JSON.stringify(faqLd, null, 2)}
 <nav class="nav">
   <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom</span></a>
   <ul>
-    <li><a href="/work/">Work</a></li>
+    <li><a href="/work/">Templates</a></li>
     <li><a href="/services/">Services</a></li>
     <li><a href="/pricing/">Pricing</a></li>
     <li><a href="/contact/">Contact</a></li>
@@ -295,10 +295,11 @@ ${g.traps.items.map(t => `      <li class="trap"><h3>${esc(t[0])}</h3><p>${esc(t
     <div class="tiers">
 ${TIERS.map(t => `      <div class="tier${t.mid ? ' mid' : ''}">
         <div class="name">${esc(t.name)}</div>
-        <div class="price">${t.price}</div>
+        <div class="price"><span class="from">from</span> ${t.price}</div>
         <p>${esc(t.note)}</p>
       </div>`).join('\n')}
     </div>
+    <p class="sub">Extra pages and features are added at our <a href="/pricing/#addons">published add-on prices</a>. No GST is added.</p>
   </section>
 
   <section>
@@ -333,7 +334,7 @@ ${g.related.map(r => `      <a href="${r[0]}">${esc(r[1])}</a>`).join('\n')}
 
 <footer>
   <div class="foot-nav">
-    <a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
+    <a href="/">Home</a><a href="/work/">Templates</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
   </div>
   © <span id="y">2026</span> Netloom · Websites for local businesses across India
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>

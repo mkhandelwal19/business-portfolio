@@ -85,15 +85,6 @@
         "reason": "Video render source, not UI: phone and tile screens show real captures edge-to-edge inside device bezels, as real screens do"
       },
       {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "index.html"
-        ],
-        "createdAt": "2026-12-05T11:39:49.122Z",
-        "reason": "Claude, 5 Dec 2026: measured in browser at 1366 and 390. Demos/closing bands keep >=20px text inset (gutter); .step is an open ruled list (top rule only, no side edge or fill); compare-wrap insets cells 19px and scrolls sideways by design; bizmodal-stage is an iframe meant to fill its frame"
-      },
-      {
         "rule": "overused-font",
         "value": "instrument sans",
         "createdAt": "2026-12-05T11:39:49.720Z",
@@ -122,10 +113,36 @@
         "rule": "flat-type-hierarchy",
         "value": "*",
         "files": [
-          "pricing/index.html"
+          "pricing/index.html",
+          "**/netloom/index.html"
         ],
         "createdAt": "2026-12-05T11:40:55.527Z",
         "reason": "Claude, 5 Dec 2026: the 14px h2s it counts as dominant are the footer column labels; the page's scale is 64px h1, 54px h2, 32-44px prices, 18px card names, 15-17px body"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "**/netloom/index.html"
+        ],
+        "createdAt": "2026-12-05T11:51:31.287Z",
+        "reason": "Claude, 5 Dec 2026: root home page only (a bare 'index.html' glob matched every page). Measured in browser at 1366 and 390: demos/closing bands keep >=20px text inset (gutter); .step is an open ruled list (top rule only, no side edge or fill); compare-wrap insets cells 19px and scrolls sideways by design; bizmodal-stage is an iframe meant to fill its frame"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "**/about/index.html",
+          "**/contact/index.html",
+          "**/ecommerce-website-development/index.html",
+          "**/pricing/index.html",
+          "**/services/index.html",
+          "**/website-cost-in-india/index.html",
+          "**/website-design-for-*/index.html",
+          "**/work/index.html"
+        ],
+        "createdAt": "2026-12-05T11:51:59.157Z",
+        "reason": "Claude, 5 Dec 2026, measured at 1366 and 390: route pages are generated copies of home's components (see the home entry). Trade/guide tinted panels (.insight .compliance .answer .cta) keep >=18px text inset on phones; .truth/.trap and ruled sections are open lists with a top rule only, no side edge or fill"
       }
     ]
   }

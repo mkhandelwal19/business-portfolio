@@ -30,8 +30,8 @@ const ORIGIN = 'https://netloom.in';
    the site contradicts itself, which it has done before. */
 const TIERS = [
   { name: 'Starter',  price: '₹14,999', note: 'A presence that works: home, menu or services, about, contact.' },
-  { name: 'Business', price: '₹24,999', note: 'Adds gallery, testimonials, FAQ and the booking or enquiry flow.', mid: true },
-  { name: 'Premium',  price: '₹44,999', note: 'Ten pages, a 3D flagship, or a store of up to 50 products that takes money on the site.' }
+  { name: 'Business', price: '₹24,999', note: 'Adds a gallery, reviews and FAQ, and sets up your Google Business Profile.', mid: true },
+  { name: 'Premium',  price: '₹44,999', note: 'Ten pages with online booking, a 3D showcase page, or a store of up to 50 products that takes money on the site (with a ₹3,499/month care plan).' }
 ];
 
 const VERTICALS = [
@@ -39,12 +39,12 @@ const VERTICALS = [
     slug: 'website-design-for-restaurants',
     nav: 'Restaurants',
     title: 'Website Design for Restaurants & Cafes in India',
-    desc: 'Websites for Indian restaurants, cafes, thali houses, bakeries and cloud kitchens. Menu-first, WhatsApp-ready, FSSAI-compliant. Fixed pricing from ₹14,999.',
+    desc: 'Websites for Indian restaurants, cafes, thali houses, bakeries and cloud kitchens. Menu-first, WhatsApp-ready, FSSAI-compliant. Published pricing from ₹14,999.',
     h1: 'Websites for restaurants, cafes and cloud kitchens',
     lede: 'A restaurant website has one job before it has any other. Most of them get it wrong, and it is not a design problem.',
     insight: {
       h: 'People come to read the menu and find out if you are open',
-      p: `That is it. That is the whole visit, for the overwhelming majority of people who land on a restaurant site. They are hungry, they are deciding between you and two others, and they are on a phone.<br><br>So the menu is <strong>one tap from anywhere</strong> on the site, and the opening hours are exact — not "open daily", but the actual times, including the afternoon break. A beautiful site where the menu is a downloadable PDF has failed. We have seen that PDF cost more bookings than a bad logo ever did.`
+      p: `That is it. That is the whole visit, for most people who land on a restaurant site. They are hungry, they are deciding between you and two others, and they are on a phone.<br><br>So the menu is <strong>one tap from anywhere</strong> on the site, and the opening hours are exact — not "open daily", but the actual times, including the afternoon break. A beautiful site where the menu is a downloadable PDF has failed: a PDF is slow to open on a phone and unreadable without pinching.`
     },
     truths: [
       { h: 'Veg, non-veg, Jain and egg markers are not optional', p: 'In this market they decide whether someone orders at all. If the physical menu card does not mark them, that is a conversation to have before the site goes live, not after.' },
@@ -68,7 +68,7 @@ const VERTICALS = [
     ],
     faqs: [
       { q: 'Our menu changes every day. Can the website keep up?', a: 'Yes. A daily board is a normal thing to build for — a section you send us on WhatsApp each morning, or that you edit yourself. Seasonal and festival menus work the same way. What does not work is a PDF that gets replaced once a year.' },
-      { q: 'Do we need a booking system?', a: 'Usually not. Most restaurants of this size take bookings by phone or WhatsApp and answer them faster than any form. We build the booking flow you will actually use. If you genuinely hold tables and need a form with times, that is the Premium tier.' },
+      { q: 'Do we need a booking system?', a: 'Usually not. Most restaurants of this size take bookings by phone or WhatsApp and answer them faster than any form. We build the booking flow you will actually use. If you genuinely hold tables and need a form with times, that is a ₹3,999 add-on on any pack, and included in Premium.' },
       { q: 'We are only on Swiggy and Zomato. Do we need a website at all?', a: 'The aggregators own your customer relationship and take a cut of every order. A website does not replace them — it means someone searching your name finds you, sees your full menu at your prices, and can order directly. The two work together.' }
     ]
   },
@@ -115,7 +115,7 @@ const VERTICALS = [
     slug: 'website-design-for-salons',
     nav: 'Salons',
     title: 'Website Design for Salons, Spas & Beauty Parlours in India',
-    desc: 'Websites for Indian salons, spas, barbers and makeup artists. Full price list, bridal packages, booking-ready. Fixed pricing from ₹14,999.',
+    desc: 'Websites for Indian salons, spas, barbers and makeup artists. Full price list, bridal packages, booking-ready. Published pricing from ₹14,999.',
     h1: 'Websites for salons, spas and beauty parlours',
     lede: 'There is one reason people open a salon website, and most salon websites refuse to answer it.',
     insight: {
@@ -389,8 +389,7 @@ function build (v) {
     offers: TIERS.map(t => ({
       '@type': 'Offer',
       name: t.name + ' website',
-      price: t.price.replace(/[^0-9]/g, ''),
-      priceCurrency: 'INR'
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: t.price.replace(/[^0-9]/g, ''), priceCurrency: 'INR' }
     }))
   };
 
@@ -457,7 +456,7 @@ ${JSON.stringify(faqLd, null, 2)}
 <nav class="nav">
   <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom</span></a>
   <ul>
-    <li><a href="/work/">Work</a></li>
+    <li><a href="/work/">Templates</a></li>
     <li><a href="/services/">Services</a></li>
     <li><a href="/pricing/">Pricing</a></li>
     <li><a href="/contact/">Contact</a></li>
@@ -480,7 +479,7 @@ ${JSON.stringify(faqLd, null, 2)}
   </section>
 
   <section>
-    <h2>What we have learned building these</h2>
+    <h2>Why we build it this way</h2>
     <p class="sub">The things that decide whether a site in this trade works, which are rarely the things a brochure talks about.</p>
     <ul class="truths">
 ${v.truths.map((t, i) => `      <li class="truth">
@@ -518,19 +517,20 @@ ${v.demos.map(d => `      <a class="demo" href="${d.href}">
 
   <section>
     <h2>What it costs</h2>
-    <p class="sub">Fixed, published, and the same for every trade. You see your homepage before you pay anything.</p>
+    <p class="sub">Starting prices, published and the same for every trade. Your exact price is fixed in writing before work starts, and you see your homepage before you pay anything.</p>
     <div class="tiers">
 ${TIERS.map(t => `      <div class="tier${t.mid ? ' mid' : ''}">
         <div class="name">${esc(t.name)}</div>
-        <div class="price">${t.price}</div>
+        <div class="price"><span class="from">from</span> ${t.price}</div>
         <p>${esc(t.note)}</p>
       </div>`).join('\n')}
     </div>
+    <p class="sub">Extra pages and features are added at our <a href="/pricing/#addons">published add-on prices</a>. No GST is added.</p>
     <p class="sub">Bigger catalogue, trade pricing or integrations? <a href="/pricing/#custom">Custom builds</a> are quoted in writing from ₹99,999 after a scoping call.</p>
   </section>
 
   <section>
-    <h2>Questions we get from this trade</h2>
+    <h2>Questions owners in this trade ask</h2>
     <div class="faq">
 ${v.faqs.map(f => `      <details>
         <summary>${esc(f.q)}</summary>
@@ -562,7 +562,7 @@ ${others.map(o => `      <a href="/${o.slug}/">${esc(o.nav)}</a>`).join('\n')}
 
 <footer>
   <div class="foot-nav">
-    <a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
+    <a href="/">Home</a><a href="/work/">Templates</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
   </div>
   © <span id="y">2026</span> Netloom · Websites for local businesses across India
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>

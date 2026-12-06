@@ -1,6 +1,6 @@
 # Tiers, prices and what is actually in them
 
-Prices as of 8 September 2026. If you change one, change it in `index.html`,
+Prices as of 8 September 2026. **Since 6 December 2026 the three packs are published as starting prices** ("from ₹14,999"): extra pages and features add at the add-on prices below, anything else is quoted on the call, and the total is fixed in writing before any payment. Never move the price after it is written. If you change one, change it in `index.html`,
 `build-routes.js`, `worker/src/templates.js`, `outreach/`, and here — then run
 `node build-routes.js` and `node worker/preview.js`.
 

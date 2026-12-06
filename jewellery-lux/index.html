@@ -518,6 +518,9 @@ footer{ padding:64px 0 34px; border-top:1px solid var(--line-soft) }
   .gal-item.lead{ grid-column:span 2; grid-row:span 1; aspect-ratio:4/3 }
 }
 @media (prefers-reduced-motion: reduce){ .gal-item:hover img{ transform:none } }
+/* The hero glow is wider than a phone. Clip it here: body overflow-x does
+   not stop a phone browser zooming the whole page out to fit it. */
+.hero{ overflow-x:clip }
 </style>
 </head>
 <body>

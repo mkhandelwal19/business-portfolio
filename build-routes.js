@@ -20,7 +20,8 @@ const SRC   = path.join(ROOT, 'index.html');
 const ROUTES = [
   {
     view: 'work',
-    title: 'Work — Netloom',
+    label: 'Templates',
+    title: 'Templates — Netloom',
     desc: 'Eight industry website templates you can open and test right now — restaurants, clinics, salons, boutiques, yoga, jewellery, online stores and real estate.'
   },
   {
@@ -36,7 +37,7 @@ const ROUTES = [
   {
     view: 'pricing',
     title: 'Pricing — Netloom',
-    desc: 'Honest, fixed pricing: Starter ₹14,999, Business ₹24,999, Premium ₹44,999, and custom builds from ₹99,999. No hidden charges, and a full refund if the design is not right.'
+    desc: 'Published starting prices: Starter from ₹14,999, Business from ₹24,999, Premium from ₹44,999, custom builds from ₹99,999. Your price is fixed in writing before work starts, with a full refund if the design is not right.'
   },
   {
     view: 'contact',
@@ -138,7 +139,7 @@ function buildRoute (src, route) {
   // ── Keep only this route's view, then make it the active one ──
   out = keepOnlyView(out, route.view);
 
-  const label = route.view.charAt(0).toUpperCase() + route.view.slice(1);
+  const label = route.label || route.view.charAt(0).toUpperCase() + route.view.slice(1);
   const from  = `<div class="view" id="view-${route.view}" data-view="${route.view}" role="region" aria-label="${label}" hidden>`;
   const to    = `<div class="view is-active" id="view-${route.view}" data-view="${route.view}" role="region" aria-label="${label}">`;
   if (!out.includes(from)) {

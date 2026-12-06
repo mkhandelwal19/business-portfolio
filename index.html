@@ -8,7 +8,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="Netloom — Websites for Indian Small Businesses" />
-<meta property="og:description" content="See your new website before you pay a rupee. Fixed, published prices from ₹14,999, and everything registered in your name." />
+<meta property="og:description" content="See your new website before you pay a rupee. Published prices from ₹14,999, and everything registered in your name." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_IN" />
 
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Netloom" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Netloom — Websites for Indian Small Businesses" />
-<meta name="twitter:description" content="See your new website before you pay a rupee. Fixed, published prices from ₹14,999." />
+<meta name="twitter:description" content="See your new website before you pay a rupee. Published prices from ₹14,999." />
 <meta name="twitter:image" content="https://netloom.in/og-cover.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230A0F1E'/><path d='M31 24 L69 76' stroke='%23E0A94A' stroke-width='15'/><rect x='17' y='18' width='15' height='64' fill='%23F5F2EC'/><rect x='68' y='18' width='15' height='64' fill='%23F5F2EC'/><path d='M31 24 L45 43' stroke='%23E0A94A' stroke-width='15'/></svg>" />
 <!-- ==================== SEARCH & ANALYTICS ====================
@@ -125,7 +125,7 @@ fbq('track', 'PageView');
   ],
   "telephone": "+91-99990-11395",
   "email": "hello@netloom.in",
-  "priceRange": "₹14999-₹249999",
+  "priceRange": "From ₹14,999",
   "currenciesAccepted": "INR",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -134,22 +134,19 @@ fbq('track', 'PageView');
       {
         "@type": "Offer",
         "name": "Starter website",
-        "price": "14999",
-        "priceCurrency": "INR",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "14999", "priceCurrency": "INR" },
         "itemOffered": { "@type": "Service", "name": "Starter website", "serviceType": "Website design and development" }
       },
       {
         "@type": "Offer",
         "name": "Business website",
-        "price": "24999",
-        "priceCurrency": "INR",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "24999", "priceCurrency": "INR" },
         "itemOffered": { "@type": "Service", "name": "Business website", "serviceType": "Website design and development" }
       },
       {
         "@type": "Offer",
         "name": "Premium website",
-        "price": "44999",
-        "priceCurrency": "INR",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "44999", "priceCurrency": "INR" },
         "itemOffered": { "@type": "Service", "name": "Premium website", "serviceType": "E-commerce website design and development" }
       },
       {
@@ -176,12 +173,12 @@ fbq('track', 'PageView');
     {
       "@type": "Question",
       "name": "Do I own the website after I pay?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, entirely. Once the project is complete and final payment clears, the domain, hosting account and all website files are yours. Nothing is held hostage, and nothing is registered in our name." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, entirely. The domain and hosting are in your name from day one. The site files are handed over when the final payment clears. Nothing is held hostage, and nothing is registered in our name." }
     },
     {
       "@type": "Question",
       "name": "What about domain and hosting costs — are they extra?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 per year and basic hosting ₹350–₹700 per month. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 per year, and hosting from nothing to about ₹700 a month: a simple site like ours often runs free, shared hosting costs ₹350–₹700. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us." }
     },
     {
       "@type": "Question",
@@ -191,7 +188,7 @@ fbq('track', 'PageView');
     {
       "@type": "Question",
       "name": "Do I need to provide photos and content?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, at a small extra charge. Real photos always outperform stock: customers trust what looks like the actual place." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, quoted before we start. Real photos always outperform stock: customers trust what looks like the actual place." }
     },
     {
       "@type": "Question",
@@ -206,7 +203,7 @@ fbq('track', 'PageView');
     {
       "@type": "Question",
       "name": "Can I update the website myself after launch?",
-      "acceptedAnswer": { "@type": "Answer", "text": "For most updates — new photos, changed hours, festival offers — just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, updates are billed at a small flat rate." }
+      "acceptedAnswer": { "@type": "Answer", "text": "For most updates — new photos, changed hours, festival offers — just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, each change is quoted before we make it, or a care plan covers them." }
     },
     {
       "@type": "Question",
@@ -239,9 +236,9 @@ window.SITE_CONFIG = {
     quick     : 'Hi Netloom, I want a website for my business.',
     templates : 'Hi Netloom, I saw your template demos on netloom.in and I would like one for my business.',
     flagship  : 'Hi Netloom, I saw the 3D flagship demo on netloom.in and I would like to know more.',
-    starter   : 'Hi Netloom, I am interested in the Starter package (Rs 14,999).',
-    business  : 'Hi Netloom, I am interested in the Business package (Rs 24,999) and the care plan.',
-    premium   : 'Hi Netloom, I am interested in the Premium package (Rs 44,999).',
+    starter   : 'Hi Netloom, I am interested in the Starter package (from Rs 14,999).',
+    business  : 'Hi Netloom, I am interested in the Business package (from Rs 24,999) and the care plan.',
+    premium   : 'Hi Netloom, I am interested in the Premium package (from Rs 44,999).',
     custom    : 'Hi Netloom, I would like a quote for a custom build.',
     pricing   : 'Hi Netloom, I looked at your pricing on netloom.in and I have a few questions.'
   },
@@ -254,7 +251,7 @@ window.SITE_CONFIG = {
                      whole site switches over - mailto links, the displayed
                      address, and the enquiry form's reply-to.
      See ZOHO_EMAIL_SETUP.md for the DNS records. */
-  email        : 'imayank.khandelwal@gmail.com',
+  email        : 'hello@netloom.in',
   workEmail    : 'hello@netloom.in',
   workEmailLive: true,
 
@@ -284,12 +281,15 @@ window.SITE_CONFIG = {
     <span>Netloom</span>
   </a>
   <ul class="nav-links" id="site-menu">
-    <li><a href="/work" data-route="work">Work</a></li>
+    <li><a href="/work" data-route="work">Templates</a></li>
     <li><a href="/services" data-route="services">Services</a></li>
     <li><a href="/pricing" data-route="pricing">Pricing</a></li>
     <li><a href="/about" data-route="about">About</a></li>
     <li><a href="/contact" data-route="contact">Contact</a></li>
+    <li class="nav-cta"><a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage</a></li>
+    <li class="nav-cta-wa"><a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a></li>
   </ul>
+  <a class="nav-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick" aria-label="WhatsApp us"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
   <button class="hamburger" aria-label="Menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
 </nav>
 
@@ -301,19 +301,20 @@ window.SITE_CONFIG = {
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-k">Websites for Indian shops, clinics and restaurants</p>
       <h1>See your new website before you pay a rupee.</h1>
       <p class="hero-sub">
-        We build your homepage first, with your name, your photos and your prices.
-        Like it, and we finish the site. Don&rsquo;t, and you owe nothing.
+        Netloom builds websites for Indian shops, clinics and restaurants. We make
+        your homepage first, with your name, your photos and your prices. Like it,
+        and we finish the site. Don&rsquo;t, and you owe nothing.
       </p>
       <ul class="facts">
-        <li><span class="num">&#8377;14,999</span>Starter, one-time</li>
-        <li><span class="num">5&ndash;7 days</span>to go live</li>
-        <li><span class="num">Yours</span>domain in your name</li>
+        <li><span class="num">&#8377;0</span>until you see your homepage</li>
+        <li><span class="num">&#8377;14,999</span>Starter builds start at</li>
+        <li><span class="num">5&#8288;&ndash;&#8288;7 days</span>to go live</li>
       </ul>
       <div class="hero-cta">
         <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
+        <a class="hero-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> or WhatsApp us <span data-wa-display>+91 99990 11395</span></a>
       </div>
       <form class="try" id="bizPreviewForm" autocomplete="off">
         <label for="bizNameInput">Or try a template with your shop&rsquo;s name</label>
@@ -349,35 +350,35 @@ window.SITE_CONFIG = {
     </div>
     <div class="demo-grid">
       <a href="/restaurant/index.html" data-demo="/restaurant/index.html" class="demo">
-        <img src="/assets/work/restaurant-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/restaurant-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Restaurant &amp; Caf&eacute;</h3><p>Menu, table booking, gallery. Nine pages.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/healthcare/index.html" data-demo="/healthcare/index.html" class="demo">
-        <img src="/assets/work/healthcare-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/healthcare-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Clinic &amp; Healthcare</h3><p>Appointments, services, health tips. Nine pages.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/salon/index.html" data-demo="/salon/index.html" class="demo">
-        <img src="/assets/work/salon-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/salon-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Salon &amp; Spa</h3><p>Service menu, slot booking, gallery. Nine pages.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/yoga/index.html" data-demo="/yoga/index.html" class="demo">
-        <img src="/assets/work/yoga-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/yoga-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Yoga &amp; Fitness</h3><p>Class calendar, booking, blog. Nine pages.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/commerce/index.html" data-demo="/commerce/index.html" class="demo">
-        <img src="/assets/work/commerce-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/commerce-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Online Store</h3><p>Cart, checkout, GST invoice, owner admin. Twelve pages.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/jewellery-lux/index.html" data-demo="/jewellery-lux/index.html" class="demo">
-        <img src="/assets/work/jewellery-lux-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/jewellery-lux-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Jewellery, in 3D</h3><p>Gems rendered live in the browser. One page.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/boutique-lux/index.html" data-demo="/boutique-lux/index.html" class="demo">
-        <img src="/assets/work/boutique-lux-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/boutique-lux-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Boutique, in 3D</h3><p>Fabric and drape in real time. One page.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/realestate-lux/index.html" data-demo="/realestate-lux/index.html" class="demo">
-        <img src="/assets/work/realestate-lux-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/realestate-lux-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h3>Real Estate, in 3D</h3><p>A building you can orbit, unit by unit. One page.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
     </div>
@@ -393,35 +394,44 @@ window.SITE_CONFIG = {
   <div class="container">
     <div class="sec-head">
       <h2>Four steps. You pay at two of them.</h2>
-      <p>Every step ends with something you can open, check or keep. Nothing is paid for before you have seen it.</p>
+      <p>Every step ends with something you can open, check or keep. Pick a pack to see what you pay at its starting price, and when. <a class="link" href="/pricing/#addons">Add-ons</a> raise both halves equally.</p>
     </div>
-    <ol class="steps">
+    <div class="paysel" id="paySel" role="group" aria-label="Show the payments for">
+      <button type="button" data-price="14999" data-name="Starter" aria-pressed="true">Starter <span class="num">&#8377;14,999</span></button>
+      <button type="button" data-price="24999" data-name="Business" aria-pressed="false">Business <span class="num">&#8377;24,999</span></button>
+      <button type="button" data-price="44999" data-name="Premium" aria-pressed="false">Premium <span class="num">&#8377;44,999</span></button>
+    </div>
+    <p class="paysum" id="paySum" aria-live="polite">Starter, from &#8377;14,999: &#8377;0 until you see your homepage &middot; &#8377;7,500 to start the build &middot; &#8377;7,499 before go-live</p>
+    <!-- The amount on each step is what changes hands there, at the pack's
+         starting price. The first half is
+         rounded up to the rupee, so the two halves add up to the exact price. -->
+    <ol class="steps paytrack">
       <li class="step">
-        <span class="num">1</span>
-        <h3>A 30-minute call</h3>
+        <span class="pay num">&#8377;0</span>
+        <h3><span class="step-n">1</span> A 30-minute call</h3>
         <p>We learn what you sell, who buys it and what the site has to do. On WhatsApp or Google Meet.</p>
-        <dl><dt>You get</dt><dd>A written scope and a fixed price.</dd><dt>You pay</dt><dd>Nothing.</dd></dl>
+        <dl><dt>You get</dt><dd>A written scope and a fixed price.</dd></dl>
       </li>
       <li class="step">
-        <span class="num">2</span>
-        <h3>Your homepage, first</h3>
-        <p>Built with your name, your photos and your prices, at a private link you can open on your phone.</p>
-        <dl><dt>You get</dt><dd>A working homepage.</dd><dt>You pay</dt><dd>Nothing. If it is wrong, you walk away.</dd></dl>
+        <span class="pay num">&#8377;0</span>
+        <h3><span class="step-n">2</span> Your homepage, first</h3>
+        <p>Built with your name, your photos and your prices, at a private link you can open on your phone. If it is wrong, you walk away.</p>
+        <dl><dt>You get</dt><dd>A working homepage.</dd></dl>
       </li>
       <li class="step">
-        <span class="num">3</span>
-        <h3>The rest of the site</h3>
-        <p>Every page in your pack, with two rounds of changes agreed in writing.</p>
-        <dl><dt>You get</dt><dd>The full site at the same link.</dd><dt>You pay</dt><dd>Half the price, to start this step.</dd></dl>
+        <span class="pay num" data-half="1">&#8377;7,500</span>
+        <h3><span class="step-n">3</span> The rest of the site</h3>
+        <p>Every page in your pack, with two rounds of changes agreed in writing. Half the price starts this step.</p>
+        <dl><dt>You get</dt><dd>The full site at the same link.</dd></dl>
       </li>
       <li class="step">
-        <span class="num">4</span>
-        <h3>Launch</h3>
-        <p>Your domain goes live, Google Business is set up and we walk you through everything.</p>
-        <dl><dt>You get</dt><dd>Domain, hosting and logins, all in your name.</dd><dt>You pay</dt><dd>The other half, before go-live.</dd></dl>
+        <span class="pay num" data-half="2">&#8377;7,499</span>
+        <h3><span class="step-n">4</span> Launch</h3>
+        <p>Your domain goes live, Google Business is set up and we walk you through everything. The other half is due before go-live.</p>
+        <dl><dt>You get</dt><dd>Domain, hosting and logins, all in your name.</dd></dl>
       </li>
     </ol>
-    <p class="steps-note">Starter sites go live in <strong>5&ndash;7 days</strong>, Business sites in <strong>10&ndash;14 days</strong> and Premium in <strong>3&ndash;4 weeks</strong>. Custom builds get their dates in the written quote.</p>
+    <p class="steps-note">Starter sites go live in <strong>5&#8288;&ndash;&#8288;7 days</strong>, Business sites in <strong>10&#8288;&ndash;&#8288;14 days</strong> and Premium in <strong>3&#8288;&ndash;&#8288;4 weeks</strong>. Custom builds get their dates in the written quote.</p>
   </div>
 </section>
 
@@ -429,27 +439,27 @@ window.SITE_CONFIG = {
 <section id="home-prices">
   <div class="container">
     <div class="sec-head">
-      <h2>Three prices, all of them public.</h2>
-      <p>One-time, in rupees. Domain setup, hosting guidance, two rounds of changes and a strategy call are included in every pack.</p>
+      <h2>Starting prices, in public.</h2>
+      <p>Each pack starts at the price below. More pages or features add to it, at the <a class="link" href="/pricing/#addons">add-on prices we publish</a>, and your exact price is fixed in writing after the first call, before you pay anything. No GST is added.</p>
     </div>
     <div class="tiers">
       <div class="tier">
         <div class="tier-name">Starter <span class="tier-pages">&middot; 4 pages</span></div>
-        <span class="tier-amt num">&#8377;14,999</span>
-        <div class="tier-terms">Live in 5&ndash;7 days</div>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;14,999</span>
+        <div class="tier-terms">Live in 5&#8288;&ndash;&#8288;7 days</div>
         <p class="tier-for">Be findable and contactable: your hours, your location and a WhatsApp button.</p>
       </div>
       <div class="tier">
         <div class="tier-name">Business <span class="tier-pages">&middot; 7 pages</span></div>
-        <span class="tier-amt num">&#8377;24,999</span>
-        <div class="tier-terms">Live in 10&ndash;14 days</div>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;24,999</span>
+        <div class="tier-terms">Live in 10&#8288;&ndash;&#8288;14 days</div>
         <p class="tier-for">Be chosen: a gallery, reviews, FAQ and your Google Business Profile set up.</p>
       </div>
       <div class="tier">
         <div class="tier-name">Premium <span class="tier-pages">&middot; store or 3D</span></div>
-        <span class="tier-amt num">&#8377;44,999</span>
-        <div class="tier-terms">Live in 3&ndash;4 weeks &middot; care plan &#8377;3,499/month</div>
-        <p class="tier-for">Take payments on your site (up to 50 products), or win the meeting with a 3D flagship.</p>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;44,999</span>
+        <div class="tier-terms">Live in 3&#8288;&ndash;&#8288;4 weeks &middot; a store adds a &#8377;3,499/month care plan</div>
+        <p class="tier-for">Take payments on your site (up to 50 products), or impress with a 3D showcase page.</p>
       </div>
     </div>
     <div class="price-foot">
@@ -462,11 +472,11 @@ window.SITE_CONFIG = {
 <!-- The terms: proof without testimonials -->
 <section id="home-terms">
   <div class="container">
-    <div class="sec-head">
-      <h2>We have no testimonials yet. Here are the terms instead.</h2>
-      <p>Netloom is a young studio with few finished projects, so there is nothing honest to quote at you. What we can do is carry the risk ourselves, in writing, before you pay anything.</p>
+    <div class="statement-head">
+    <h2 class="statement">Nothing is paid until you have seen your homepage.</h2>
+    <p class="statement-sub">We have no testimonials yet. Netloom is a young studio with few finished projects, so there is nothing honest to quote at you. What we can do is carry the risk ourselves, in writing, before you pay anything.</p>
     </div>
-    <ul class="terms">
+    <ul class="terms terms-4">
       <li class="term"><h3>You see it before you pay</h3><p>We build your homepage first, with your photos, prices and name, and you look at it before a rupee moves. If it is wrong, you owe nothing.</p></li>
       <li class="term"><h3>Full refund, two rounds in</h3><p>If the design is still not right after two full rounds of changes, we refund everything you paid. It is in the agreement before work starts.</p></li>
       <li class="term"><h3>Everything is in your name</h3><p>Domain, hosting, payment gateway and database are registered to you, on your card. We hold access, never ownership. If we part ways, your site keeps running.</p></li>
@@ -479,7 +489,7 @@ window.SITE_CONFIG = {
   <div class="container closing-inner">
     <h2>Tell us about your shop.</h2>
     <div>
-      <p>Two minutes on the form, or one WhatsApp message. We reply within a few hours, every day of the week.</p>
+      <p>A short form, or one WhatsApp message. We reply within a few hours, every day of the week.</p>
       <div class="closing-actions">
         <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
         <a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a>
@@ -490,7 +500,7 @@ window.SITE_CONFIG = {
 </div>
 
 <!-- ============ VIEW: WORK ============ -->
-<div class="view" id="view-work" data-view="work" role="region" aria-label="Work" hidden>
+<div class="view" id="view-work" data-view="work" role="region" aria-label="Templates" hidden>
 <section class="demos" id="work">
   <div class="container">
     <div class="sec-head">
@@ -499,35 +509,35 @@ window.SITE_CONFIG = {
     </div>
     <div class="demo-grid" id="workGrid">
       <a href="/restaurant/index.html" data-demo="/restaurant/index.html" class="demo">
-        <img src="/assets/work/restaurant-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/restaurant-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Restaurant &amp; Caf&eacute;</h2><p>Menu, table booking, gallery. Nine pages.</p><p class="for">For thali houses, caf&eacute;s, bakeries and cloud kitchens.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/healthcare/index.html" data-demo="/healthcare/index.html" class="demo">
-        <img src="/assets/work/healthcare-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/healthcare-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Clinic &amp; Healthcare</h2><p>Appointments, services, health tips. Nine pages.</p><p class="for">For clinics, dentists, physios and diagnostic centres.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/salon/index.html" data-demo="/salon/index.html" class="demo">
-        <img src="/assets/work/salon-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/salon-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Salon &amp; Spa</h2><p>Service menu, slot booking, gallery. Nine pages.</p><p class="for">For salons, spas, barbers and bridal studios.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/yoga/index.html" data-demo="/yoga/index.html" class="demo">
-        <img src="/assets/work/yoga-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/yoga-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Yoga &amp; Fitness</h2><p>Class calendar, booking, blog. Nine pages.</p><p class="for">For yoga studios, gyms and wellness centres.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/commerce/index.html" data-demo="/commerce/index.html" class="demo">
-        <img src="/assets/work/commerce-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/commerce-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Online Store</h2><p>Cart, checkout, GST invoice, owner admin. Twelve pages.</p><p class="for">For D2C brands, craft, food and gift stores.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/jewellery-lux/index.html" data-demo="/jewellery-lux/index.html" class="demo">
-        <img src="/assets/work/jewellery-lux-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/jewellery-lux-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Jewellery, in 3D</h2><p>Gems rendered live in the browser. One page.</p><p class="for">For gold, diamond, bridal and bespoke jewellers.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/boutique-lux/index.html" data-demo="/boutique-lux/index.html" class="demo">
-        <img src="/assets/work/boutique-lux-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/boutique-lux-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Boutique, in 3D</h2><p>Fabric and drape in real time. One page.</p><p class="for">For fashion labels, handloom and design studios.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
       <a href="/realestate-lux/index.html" data-demo="/realestate-lux/index.html" class="demo">
-        <img src="/assets/work/realestate-lux-d.webp" width="800" height="506" alt="" loading="lazy" decoding="async">
+        <img src="/assets/work/realestate-lux-p.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
         <div class="demo-body"><h2 class="h3">Real Estate, in 3D</h2><p>A building you can orbit, unit by unit. One page.</p><p class="for">For builders, brokers and co-living operators.</p><span class="demo-open">Open it &rarr;</span></div>
       </a>
     </div>
@@ -573,22 +583,35 @@ window.SITE_CONFIG = {
       <h2>How Netloom compares to the alternatives.</h2>
       <p>Website builders look free, and a big agency sounds safe. Here is the plain breakdown.</p>
     </div>
+    <p class="swipe-cue" aria-hidden="true">Swipe the table to see every column &rarr;</p>
     <div class="compare-wrap">
       <table class="compare">
         <thead>
           <tr><th scope="col">What you need</th><th scope="col" class="us">Netloom</th><th scope="col">Wix / Squarespace</th><th scope="col">Local freelancer</th><th scope="col">Big agency</th></tr>
         </thead>
         <tbody>
-          <tr><td>Time to go live</td><td class="us">5&ndash;7 days (Starter) to 3&ndash;4 weeks (Premium), dated in writing</td><td>Weeks of your own time</td><td>Varies</td><td>4&ndash;12 weeks</td></tr>
-          <tr><td>WhatsApp, Razorpay and UPI</td><td class="us">Included</td><td>Add-ons, often paid</td><td>Sometimes</td><td>Included</td></tr>
+          <tr><td>Time to go live</td><td class="us">5&#8288;&ndash;&#8288;7 days (Starter) to 3&#8288;&ndash;&#8288;4 weeks (Premium), dated in writing</td><td>Weeks of your own time</td><td>Varies</td><td>4&#8288;&ndash;&#8288;12 weeks</td></tr>
+          <tr><td>WhatsApp, Razorpay and UPI</td><td class="us">WhatsApp in every pack; payments from Premium</td><td>App add-ons, often billed monthly</td><td>Sometimes</td><td>Included</td></tr>
           <tr><td>Google Business Profile set-up</td><td class="us">Included from the Business pack</td><td>Not offered</td><td>Usually extra</td><td>Sometimes</td></tr>
-          <tr><td>Pricing</td><td class="us">One-time and published</td><td>A monthly subscription, for as long as the site runs</td><td>Varies</td><td>High retainer</td></tr>
+          <tr><td>Pricing</td><td class="us">Starting prices published; your price fixed in writing before work starts</td><td>A monthly subscription, for as long as the site runs</td><td>Varies</td><td>High retainer</td></tr>
           <tr><td>Support after launch</td><td class="us">Direct, on WhatsApp</td><td>Help centre and tickets</td><td>Depends on the person</td><td>Through an account manager</td></tr>
           <tr><td>Who owns the domain and hosting</td><td class="us">You, on your card</td><td>You, inside their platform</td><td>Often the freelancer</td><td>Varies</td></tr>
         </tbody>
       </table>
     </div>
     <p class="compare-note">Website builders are good tools if you have the time. This table is about who does the work, and who holds the keys afterwards.</p>
+  </div>
+</section>
+<section class="closing">
+  <div class="container closing-inner">
+    <h2>See it before you pay for it.</h2>
+    <div>
+      <p>We build your homepage first. If it is not right, you owe nothing.</p>
+      <div class="closing-actions">
+        <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
+        <a href="/pricing" data-route="pricing" class="btn btn-ghost">See the prices</a>
+      </div>
+    </div>
   </div>
 </section>
 </div>
@@ -598,35 +621,36 @@ window.SITE_CONFIG = {
 <section id="pricing">
   <div class="container">
     <div class="sec-head">
-      <h1>Simple prices, all of them public.</h1>
-      <p>One-time, in rupees, with no hidden charges. Every pack includes domain setup, hosting guidance, mobile optimisation, two rounds of changes and a free 30-minute strategy call. You see your homepage before you pay anything; then half starts the build and the other half is due before go-live.</p>
+      <h1>Starting prices, all of them public.</h1>
+      <p>Each pack starts at the price shown. What your site needs moves it up: extra pages and features at the add-on prices below, anything else quoted on the first call. We fix your price in writing before you pay anything. After that it changes only if you ask for more, and we quote that before doing it. Nothing is due until you have seen your homepage; half starts the build and half is due before go-live. No GST is added. Running costs after launch are listed under each pack.</p>
     </div>
 
     <div class="tiers">
       <div class="tier">
         <div class="tier-name">Starter</div>
-        <span class="tier-amt num">&#8377;14,999</span>
-        <div class="tier-terms">one-time &middot; live in 5&ndash;7 days</div>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;14,999</span>
+        <div class="tier-terms">your price if your site fits the list below &middot; live in 5&#8288;&ndash;&#8288;7 days</div>
         <ul>
           <li>4 pages: home, your main page, about, contact</li>
           <li>Built for phones first</li>
           <li>WhatsApp click-to-chat</li>
           <li>Google Maps and opening hours</li>
+          <li>On-page SEO: titles, descriptions, schema, alt text</li>
           <li>Enquiry form to your email and WhatsApp</li>
           <li>1 month of support</li>
         </ul>
+        <p class="tier-run"><strong>After launch:</strong> domain about &#8377;800&#8288;&ndash;&#8288;1,200 a year, and hosting from nothing to about &#8377;700 a month, paid to the provider in your name. After the first month, each change is quoted before we make it.</p>
         <p class="tier-best">Good for salons, coaching centres, gyms, sweet shops.</p>
         <div class="tier-actions">
           <a href="/contact" data-route="contact" data-pkg="starter" class="btn btn-ghost">Choose Starter</a>
-          <a class="wa-link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="starter"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
         </div>
       </div>
 
       <div class="tier is-rec">
         <span class="tier-badge">Recommended</span>
         <div class="tier-name">Business</div>
-        <span class="tier-amt num">&#8377;24,999</span>
-        <div class="tier-terms">one-time &middot; live in 10&ndash;14 days &middot; care plan &#8377;1,999/month, optional</div>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;24,999</span>
+        <div class="tier-terms">your price if your site fits the list below &middot; live in 10&#8288;&ndash;&#8288;14 days</div>
         <ul>
           <li>7 pages: Starter plus gallery, reviews and FAQ</li>
           <li>Search and speed tuning</li>
@@ -635,19 +659,19 @@ window.SITE_CONFIG = {
           <li>A light and a dark version of your site</li>
           <li>3 months of support</li>
         </ul>
+        <p class="tier-run"><strong>After launch:</strong> domain and hosting as on Starter. Care plan &#8377;1,999/month if you want one; it is optional.</p>
         <p class="tier-best">Good for restaurants, boutiques, clinics, yoga studios.</p>
         <div class="tier-actions">
           <a href="/contact" data-route="contact" data-pkg="business" class="btn btn-primary">Choose Business</a>
-          <a class="wa-link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="business"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
         </div>
       </div>
 
       <div class="tier">
         <div class="tier-name">Premium</div>
-        <span class="tier-amt num">&#8377;44,999</span>
-        <div class="tier-terms">one-time &middot; live in 3&ndash;4 weeks &middot; care plan &#8377;3,499/month, required</div>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;44,999</span>
+        <div class="tier-terms">your price if your site fits the list below &middot; live in 3&#8288;&ndash;&#8288;4 weeks</div>
         <ul>
-          <li>10 pages, a 3D flagship, or a store of up to 50 products</li>
+          <li>10 pages, a 3D showcase page, or a store of up to 50 products</li>
           <li>Online ordering and payments</li>
           <li>Razorpay, UPI and cash on delivery</li>
           <li>Owner admin for orders, stock and prices</li>
@@ -655,20 +679,53 @@ window.SITE_CONFIG = {
           <li>GST invoices for your customers, and the four legal pages</li>
           <li>6 months of support</li>
         </ul>
+        <p class="tier-run"><strong>After launch:</strong> domain and hosting as on Starter. A store also needs the Commerce care plan, &#8377;3,499/month.</p>
         <p class="tier-best">Good for jewellers, real estate, D2C brands.</p>
         <div class="tier-actions">
           <a href="/contact" data-route="contact" data-pkg="premium" class="btn btn-ghost">Choose Premium</a>
-          <a class="wa-link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="premium"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
         </div>
       </div>
+    </div>
+    <p class="tiers-help">Not sure which? <a class="link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="pricing">Ask us on WhatsApp</a> and we will tell you honestly, including when the smaller pack is enough.</p>
+
+    <div class="addons" id="addons">
+      <h2 class="h3">Add-ons: what moves the price</h2>
+      <ul>
+        <li>Extra page <span class="num">+&#8377;2,999</span></li>
+        <li>QR menu and table ordering <span class="num">+&#8377;2,999</span></li>
+        <li>Appointment booking <span class="num">+&#8377;3,999</span></li>
+        <li>Instagram shop sync <span class="num">+&#8377;2,499</span></li>
+        <li>Property listings <span class="num">+&#8377;5,999</span></li>
+        <li>Logo and brand kit <span class="num">+&#8377;4,999</span></li>
+      </ul>
+      <p class="addons-eg"><strong>For example:</strong> a restaurant on Business that adds QR table ordering and booking pays &#8377;24,999 + &#8377;2,999 + &#8377;3,999 = <strong>&#8377;31,997</strong>. That is &#8377;15,999 to start the build and &#8377;15,998 before go-live.</p>
+      <p class="addons-eg"><strong>Quoted on the call, before any payment, never added later:</strong> writing your copy from scratch, a third round of changes, and a store past 50 products, which is a custom build.</p>
+    </div>
+
+    <p class="swipe-cue" aria-hidden="true">Swipe the table to see every column &rarr;</p>
+    <div class="compare-wrap packs-wrap">
+      <table class="compare packs">
+        <caption>The three packs, side by side</caption>
+        <thead><tr><th scope="col">In the pack</th><th scope="col">Starter</th><th scope="col" class="us">Business</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pages</th><td>4</td><td class="us">7</td><td>10, a store, or a 3D showcase page</td></tr>
+          <tr><th scope="row">Live in</th><td>5&#8288;&ndash;&#8288;7 days</td><td class="us">10&#8288;&ndash;&#8288;14 days</td><td>3&#8288;&ndash;&#8288;4 weeks</td></tr>
+          <tr><th scope="row">Gallery, reviews and FAQ</th><td>&mdash;</td><td class="us">Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Google Business Profile set up</th><td>&mdash;</td><td class="us">Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Online booking</th><td>Add-on, &#8377;3,999</td><td class="us">Add-on, &#8377;3,999</td><td>On the 10-page site</td></tr>
+          <tr><th scope="row">Payments and orders</th><td>&mdash;</td><td class="us">&mdash;</td><td>With the store</td></tr>
+          <tr><th scope="row">Support included</th><td>1 month</td><td class="us">3 months</td><td>6 months</td></tr>
+          <tr><th scope="row">Care plan</th><td>&mdash;</td><td class="us">Optional, &#8377;1,999/month</td><td>Required for a store, &#8377;3,499/month</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- Custom build: everything past the Premium store's 50-product line -->
     <div class="custom" id="custom">
       <div>
         <div class="tier-name">Custom build</div>
-        <span class="tier-amt num">from &#8377;99,999</span>
-        <div class="tier-terms">a fixed written quote after a 30-minute scoping call &middot; 6&ndash;10 weeks</div>
+        <span class="tier-amt num"><span class="tier-from">from</span> &#8377;99,999</span>
+        <div class="tier-terms">a fixed written quote after a 30-minute scoping call &middot; 6&#8288;&ndash;&#8288;10 weeks</div>
         <p class="tier-best">Good for D2C brands, distributors and multi-store retail.</p>
       </div>
       <ul class="ticks" style="margin:0">
@@ -681,7 +738,6 @@ window.SITE_CONFIG = {
       </ul>
       <div class="tier-actions">
         <a href="/contact" data-route="contact" data-pkg="custom" class="btn btn-primary">Scope my build</a>
-        <a class="wa-link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="custom"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
       </div>
     </div>
 
@@ -695,7 +751,7 @@ window.SITE_CONFIG = {
         <div class="care-card tier">
           <div class="tier-name">Care &middot; Business</div>
           <span class="tier-amt num">&#8377;1,999<span style="font-size:.45em">/month</span></span>
-          <div class="tier-terms">Optional with the &#8377;24,999 pack</div>
+          <div class="tier-terms">Optional with the Business pack</div>
           <ul>
             <li>Hosting and domain renewals handled for you</li>
             <li>Up to four content or price changes a month</li>
@@ -720,23 +776,33 @@ window.SITE_CONFIG = {
         </div>
       </div>
       <div class="care-note">
-        <p><strong>Why the store&rsquo;s plan is not optional.</strong> A shop that takes money is an ongoing relationship, not a delivery. Sold flat with no arrangement, the support that follows would be either unpaid or refused, and neither is good for the person whose customers are waiting.</p>
+        <p><strong>Why the store&rsquo;s plan is not optional.</strong> A shop takes money every day, so someone has to watch it: failed payments, refunds, stock. The plan pays for that work. Without it, that help would be unpaid or refused, and your customers would be the ones waiting.</p>
         <p><strong>Cancel with 30 days&rsquo; notice, any time.</strong> Your domain, hosting, payment gateway and database are registered in your name, exactly as on every other pack. Ending a care plan changes who maintains the site; it does not move, lock or hold anything of yours.</p>
       </div>
     </div>
 
-    <div class="addons">
-      <h3>Popular add-ons</h3>
-      <ul>
-        <li>QR menu and table ordering <span class="num">+&#8377;2,999</span></li>
-        <li>Appointment booking <span class="num">+&#8377;3,999</span></li>
-        <li>Instagram shop sync <span class="num">+&#8377;2,499</span></li>
-        <li>Property listings <span class="num">+&#8377;5,999</span></li>
-        <li>Logo and brand kit <span class="num">+&#8377;4,999</span></li>
-      </ul>
-    </div>
+    <p class="guarantee"><strong>The refund, in one line:</strong> if the design is not right for you after two full rounds of changes, we refund every rupee you paid.</p>
 
-    <p class="guarantee"><strong>The refund, in one line:</strong> if the design is not right for you after two full rounds of changes, we refund every rupee you paid. <a class="link" href="/contact#faq">Read the FAQ</a></p>
+    <div class="faq price-faq">
+      <h2 class="h3">Before you choose</h2>
+      <details><summary>When do I pay?</summary><p>Nothing for the first call or for your homepage. If you want us to go ahead, half the price starts the rest of the build and the other half is due before the site goes live. UPI or bank transfer, with an invoice.</p></details>
+      <details><summary>What do the domain and hosting cost?</summary><p>A domain runs about &#8377;800&#8288;&ndash;&#8288;1,200 a year. Hosting runs from nothing to about &#8377;700 a month: a simple site often runs free, shared hosting costs &#8377;350&#8288;&ndash;&#8288;700. Both are bought in your name, on your card. We set them up and walk you through renewals.</p></details>
+      <details><summary>What if I am not happy with it?</summary><p>If the design is still not right after the two rounds of changes, we refund everything you have paid. It is written into the agreement before any work starts.</p></details>
+      <details><summary>Do I own the site?</summary><p>Yes. The domain and hosting are in your name from day one, and the site files are handed over when the final payment clears.</p></details>
+      <p class="price-faq-more">More answers on the <a class="link" href="/contact#faq">contact page</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="closing">
+  <div class="container closing-inner">
+    <h2>Start with the homepage.</h2>
+    <div>
+      <p>It costs nothing to look. Tell us about your shop on the form or in one WhatsApp message, and we reply within a few hours.</p>
+      <div class="closing-actions">
+        <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
+        <a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="pricing" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a>
+      </div>
+    </div>
   </div>
 </section>
 </div>
@@ -747,7 +813,7 @@ window.SITE_CONFIG = {
   <div class="container">
     <div class="sec-head">
       <h1>A small studio, on purpose.</h1>
-      <p>Netloom builds websites for independent Indian businesses: a tailor in Surat, a caf&eacute; in Pune, a clinic in Kochi. Each has a story worth telling and a Google search that does not find them yet.</p>
+      <p>Netloom builds websites for independent Indian businesses: the kind of tailor, caf&eacute; or clinic that a Google search does not find yet.</p>
     </div>
     <div class="about-grid">
       <div class="prose">
@@ -760,7 +826,7 @@ window.SITE_CONFIG = {
           <div><dt>Founder</dt><dd>Mayank Khandelwal</dd></div>
           <div><dt>Started</dt><dd>2026</dd></div>
           <div><dt>Where</dt><dd>Remote, working with businesses across India</dd></div>
-          <div><dt>Email</dt><dd><a class="link" href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry"><span data-email-display>imayank.khandelwal@gmail.com</span></a></dd></div>
+          <div><dt>Email</dt><dd><a class="link" href="mailto:hello@netloom.in" data-email-subject="Website enquiry"><span data-email-display>hello@netloom.in</span></a></dd></div>
           <div><dt>WhatsApp</dt><dd><a class="link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick"><span data-wa-display>+91 99990 11395</span></a></dd></div>
         </dl>
       </div>
@@ -779,7 +845,7 @@ window.SITE_CONFIG = {
       <li class="term"><h3>You own everything</h3><p>Domain and hosting are registered in your name, on your card, never ours. If we part ways, your site keeps running. You are never locked in.</p></li>
       <li class="term"><h3>You talk to the builder</h3><p>No account manager, no ticket queue, no handoff to a junior. After a few quick questions on WhatsApp, the person writing your code is the person you talk to.</p></li>
       <li class="term"><h3>Judge the work, not the pitch</h3><p>Every template on this site is live and clickable. Open one on your phone, test the booking and check how fast it loads. That is the standard you will get.</p></li>
-      <li class="term"><h3>Launch pricing, stated plainly</h3><p>Netloom is young and prices accordingly. You get the founders&rsquo; attention, a direct number and launch rates, in exchange for a review and permission to show your site in our work. That is the whole arrangement.</p></li>
+      <li class="term"><h3>Young, and plain about it</h3><p>Netloom is new. You get the founders&rsquo; attention and a direct number. We will ask, never require, permission to show your site in our work.</p></li>
     </ul>
     <div class="closing-actions">
       <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
@@ -800,9 +866,9 @@ window.SITE_CONFIG = {
           <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
           <span><span class="k">WhatsApp, fastest</span><span class="v" data-wa-display>+91 99990 11395</span></span>
         </a></li>
-        <li><a class="channel" href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry">
+        <li><a class="channel" href="mailto:hello@netloom.in" data-email-subject="Website enquiry">
           <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
-          <span><span class="k">Email</span><span class="v" data-email-display>imayank.khandelwal@gmail.com</span></span>
+          <span><span class="k">Email</span><span class="v" data-email-display>hello@netloom.in</span></span>
         </a></li>
         <li><div class="channel">
           <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
@@ -812,7 +878,7 @@ window.SITE_CONFIG = {
       <p class="wa-note">Our WhatsApp line asks a few quick questions first, so we come back to you prepared.</p>
     </div>
 
-    <form class="form" id="contactForm">
+    <form class="form" id="contactForm" novalidate>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
       <input type="hidden" name="_t" value="" />
       <fieldset class="choice">
@@ -823,80 +889,6 @@ window.SITE_CONFIG = {
           <label><input type="radio" name="intent" value="vendor" /><span>I am offering a service or looking for work</span></label>
         </div>
       </fieldset>
-      <div class="form-row">
-        <div class="form-field">
-          <label for="f-name">Your name</label>
-          <input type="text" id="f-name" name="name" required placeholder="Priya Sharma" autocomplete="name" />
-        </div>
-        <div class="form-field">
-          <label for="f-city">City</label>
-          <select id="f-city" name="city" required>
-            <option value="">Select your city</option>
-            <option>Mumbai</option>
-            <option>Delhi</option>
-            <option>Bengaluru</option>
-            <option>Hyderabad</option>
-            <option>Chennai</option>
-            <option>Kolkata</option>
-            <option>Pune</option>
-            <option>Ahmedabad</option>
-            <option>Jaipur</option>
-            <option>Surat</option>
-            <option>Lucknow</option>
-            <option>Kochi</option>
-            <option>Indore</option>
-            <option>Chandigarh</option>
-            <option>Gurugram</option>
-            <option>Noida</option>
-            <option>Nagpur</option>
-            <option>Bhopal</option>
-            <option>Visakhapatnam</option>
-            <option>Patna</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field">
-          <label for="emailInput">Email address</label>
-          <input type="text" name="email" id="emailInput" required placeholder="priya@yourshop.in" autocomplete="email" inputmode="email" />
-          <ul id="emailSuggestions" hidden></ul>
-        </div>
-        <div class="form-field">
-          <label for="f-phone">WhatsApp number</label>
-          <input type="tel" id="f-phone" name="phone" required placeholder="98765 43210" inputmode="tel" autocomplete="tel" pattern="^(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}$" title="A 10-digit Indian mobile number" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field">
-          <label for="f-package">Interested in</label>
-          <select id="f-package" name="package" required>
-            <option value="">Select a package</option>
-            <option value="starter">Starter — ₹14,999</option>
-            <option value="business">Business — ₹24,999</option>
-            <option value="premium">Premium — ₹44,999</option>
-            <option value="custom">Custom build — from ₹99,999</option>
-            <option value="unsure">Not sure yet — help me choose</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="f-type">Business type</label>
-          <select id="f-type" name="type" required>
-          <option value="">Select one</option>
-          <option>Restaurant / Café / Cloud Kitchen</option>
-          <option>Boutique / Fashion / Handloom</option>
-          <option>Clinic / Hospital / Diagnostic</option>
-          <option>Salon / Spa / Beauty</option>
-          <option>Jewellery / Accessories</option>
-          <option>Real Estate / Builder / Broker</option>
-          <option>Yoga / Wellness / Fitness</option>
-          <option>E-commerce / D2C Store</option>
-          <option>Sweet Shop / Bakery / Food</option>
-          <option>Gym / Fitness / Sports</option>
-          <option>Coaching / Tuition / Education</option>
-          <option>Other</option>
-          </select>
-        </div>
-      </div>
       <fieldset class="choice">
         <legend>What do you need</legend>
         <div class="choice-row">
@@ -924,18 +916,71 @@ window.SITE_CONFIG = {
           <label><input type="radio" name="timeline" value="exploring" /><span>Just comparing options</span></label>
         </div>
       </fieldset>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" required placeholder="Priya Sharma" autocomplete="name" />
+        </div>
+        <div class="form-field">
+          <label for="f-city">City</label>
+          <input type="text" id="f-city" name="city" required list="nl-cities" placeholder="Nashik" autocomplete="address-level2" />
+          <datalist id="nl-cities"><option value="Mumbai"><option value="Delhi"><option value="Bengaluru"><option value="Hyderabad"><option value="Chennai"><option value="Kolkata"><option value="Pune"><option value="Ahmedabad"><option value="Jaipur"><option value="Surat"><option value="Lucknow"><option value="Kochi"><option value="Indore"><option value="Chandigarh"><option value="Gurugram"><option value="Noida"><option value="Nagpur"><option value="Bhopal"><option value="Visakhapatnam"><option value="Patna"></datalist>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="emailInput">Email address</label>
+          <input type="text" name="email" id="emailInput" required placeholder="priya@yourshop.in" autocomplete="email" inputmode="email" />
+          <ul id="emailSuggestions" hidden></ul>
+        </div>
+        <div class="form-field">
+          <label for="f-phone">WhatsApp number</label>
+          <input type="tel" id="f-phone" name="phone" required placeholder="98765 43210" inputmode="tel" autocomplete="tel" pattern="^(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}$" title="A 10-digit Indian mobile number" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="f-package">Interested in</label>
+          <select id="f-package" name="package" required>
+            <option value="">Select a package</option>
+            <option value="starter">Starter — from ₹14,999</option>
+            <option value="business">Business — from ₹24,999</option>
+            <option value="premium">Premium — from ₹44,999</option>
+            <option value="custom">Custom build — from ₹99,999</option>
+            <option value="unsure">Not sure yet — help me choose</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="f-type">Business type</label>
+          <select id="f-type" name="type" required>
+          <option value="">Select one</option>
+          <option>Restaurant / Café / Cloud Kitchen</option>
+          <option>Boutique / Fashion / Handloom</option>
+          <option>Clinic / Hospital / Diagnostic</option>
+          <option>Salon / Spa / Beauty</option>
+          <option>Jewellery / Accessories</option>
+          <option>Real Estate / Builder / Broker</option>
+          <option>Yoga / Wellness / Fitness</option>
+          <option>E-commerce / D2C Store</option>
+          <option>Sweet Shop / Bakery / Food</option>
+          <option>Gym / Fitness / Sports</option>
+          <option>Coaching / Tuition / Education</option>
+          <option>Other</option>
+          </select>
+        </div>
+      </div>
       <div class="form-field">
-        <label for="f-message">Business name, and what the site must do</label>
+        <label for="f-message">Business name, and what the site must do <span class="hint" id="msgHint">(a sentence or two)</span></label>
         <textarea id="f-message" name="message" required minlength="30" maxlength="2000" placeholder="Sharma Sweets, Jaipur. We want people to see the menu and order on WhatsApp. We have an Instagram page and our own photos."></textarea>
       </div>
       <button type="submit" class="btn btn-primary" id="formBtn">Send enquiry <span aria-hidden="true">&rarr;</span></button>
       <p class="form-note">No spam and no sales sequences. A reply from a person.</p>
       <div class="form-gate" id="formGate" role="status"></div>
       <div class="form-success" id="formSuccess" role="status">
-        Thanks, your message is on its way. We will reply within a few hours.
+        Thanks, your message is on its way. Next, we WhatsApp you within a few hours to book the 30-minute call.
       </div>
       <div class="form-error" id="formError" role="alert">
-        Something went wrong. Please email us at <a href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry"><span data-email-display>imayank.khandelwal@gmail.com</span></a>
+        Something went wrong. Please email us at <a href="mailto:hello@netloom.in" data-email-subject="Website enquiry"><span data-email-display>hello@netloom.in</span></a>
       </div>
     </form>
   </div>
@@ -949,13 +994,13 @@ window.SITE_CONFIG = {
     </div>
     <div class="faq">
       <details><summary>When do I pay?</summary><p>Nothing for the first call or for your homepage. If you want us to go ahead, half the price starts the rest of the build and the other half is due before the site goes live. UPI or bank transfer, with an invoice.</p></details>
-      <details><summary>Do I own the website after I pay?</summary><p>Yes, entirely. Once the project is complete and final payment clears, the domain, hosting account and all website files are yours. Nothing is held hostage, and nothing is registered in our name.</p></details>
-      <details><summary>What about domain and hosting costs? Are they extra?</summary><p>Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 a year and basic hosting ₹350–₹700 a month. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us.</p></details>
+      <details><summary>Do I own the website after I pay?</summary><p>Yes, entirely. The domain and hosting are in your name from day one. The site files are handed over when the final payment clears. Nothing is held hostage, and nothing is registered in our name.</p></details>
+      <details><summary>What about domain and hosting costs? Are they extra?</summary><p>Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 a year, and hosting from nothing to about ₹700 a month: a simple site like ours often runs free, shared hosting costs ₹350–₹700. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us.</p></details>
       <details><summary>How many rounds of changes do I get?</summary><p>Two full rounds, agreed in writing before the first one starts. A third round, or a structural change such as new pages or a rethought layout, is quoted before we do it, so nothing is charged by surprise.</p></details>
-      <details><summary>Do I need to provide photos and content?</summary><p>Yes: your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, at a small extra charge. Real photos always outperform stock, because customers trust what looks like the actual place.</p></details>
+      <details><summary>Do I need to provide photos and content?</summary><p>Yes: your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, quoted before we start. Real photos always outperform stock, because customers trust what looks like the actual place.</p></details>
       <details><summary>What if I am not happy with the result?</summary><p>If the design is still not right after the two rounds of changes, we refund everything you have paid. It is written into the agreement before any work starts, so you never have to argue for it.</p></details>
       <details><summary>Will my website rank on Google?</summary><p>Every site ships with on-page SEO as standard (titles, descriptions, schema markup and image alt text), and from the Business pack up we set up your Google Business Profile so you appear on Maps. Organic rankings typically take 4–12 weeks depending on city and competition. We will tell you plainly what to expect in your niche rather than over-promise.</p></details>
-      <details><summary>Can I update the website myself after launch?</summary><p>For most updates (new photos, changed hours, festival offers) just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, updates are billed at a small flat rate.</p></details>
+      <details><summary>Can I update the website myself after launch?</summary><p>For most updates (new photos, changed hours, festival offers) just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, each change is quoted before we make it, or a care plan covers them.</p></details>
       <details><summary>Which cities do you work in?</summary><p>All of them. Netloom works remotely with businesses anywhere in India: Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad, Jaipur and the smaller towns just the same. The first call is on Google Meet or WhatsApp video; everything after that runs through screen shares and chat. Nothing about the price changes with your postcode.</p></details>
     </div>
   </div>
@@ -978,7 +1023,7 @@ window.SITE_CONFIG = {
       <div>
         <h2>Netloom</h2>
         <ul>
-          <li><a href="/work" data-route="work">Work</a></li>
+          <li><a href="/work" data-route="work">Templates</a></li>
           <li><a href="/services" data-route="services">Services</a></li>
           <li><a href="/pricing" data-route="pricing">Pricing</a></li>
           <li><a href="/about" data-route="about">About</a></li>
@@ -1002,7 +1047,7 @@ window.SITE_CONFIG = {
         <h2>Talk to us</h2>
         <ul>
           <li><a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick">WhatsApp <span data-wa-display>+91 99990 11395</span></a></li>
-          <li><a href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry"><span data-email-display>imayank.khandelwal@gmail.com</span></a></li>
+          <li><a href="mailto:hello@netloom.in" data-email-subject="Website enquiry"><span data-email-display>hello@netloom.in</span></a></li>
           <li><a href="#" data-social="instagram">Instagram</a></li>
           <li><a href="#" data-social="linkedin">LinkedIn</a></li>
         </ul>
@@ -1047,7 +1092,7 @@ window.SITE_CONFIG = {
       </div>
       <button type="button" class="bizmodal-x" id="bizModalClose" aria-label="Close preview" data-bizmodal-close>&times;</button>
     </div>
-    <div class="bizmodal-tabs" id="bizModalTabs" role="tablist" aria-label="Choose an industry"></div>
+    <div class="bizmodal-tabs" id="bizModalTabs" role="group" aria-label="Choose an industry"></div>
     <div class="bizmodal-stage">
       <div class="bizmodal-loading show" id="bizModalLoading">Loading the template&hellip;</div>
       <iframe id="bizModalFrame" title="Live website preview" referrerpolicy="no-referrer"></iframe>

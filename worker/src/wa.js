@@ -40,9 +40,9 @@ const TYPES = [
   ['retail', 'Shop / retail'], ['other', 'Something else']
 ];
 const NEEDS = [
-  ['new', 'First website', 'Starter ₹14,999 · Business ₹24,999'],
+  ['new', 'First website', 'Starter from ₹14,999 · Business from ₹24,999'],
   ['redesign', 'Redo my current site', 'From ₹14,999 · keep your domain'],
-  ['store', 'Online store', 'Premium ₹44,999 · up to 50 products'],
+  ['store', 'Online store', 'Premium from ₹44,999 · up to 50 products'],
   ['custom', 'Something custom', 'From ₹99,999 · bigger stores, integrations']
 ];
 /* The need options show the prices, so there is no budget question: the
@@ -69,7 +69,7 @@ const pre = (step, rows) => rows.map(([id, ...rest]) => [step + ':' + id, ...res
 const ASK = {
   intent: first => buttons(
     `Hi${first ? ' ' + first : ''} 👋 Welcome to *Netloom*. We build websites and online stores ` +
-    `for Indian businesses, with fixed prices from ₹14,999.\n\nA few quick taps so our team can reply with a ` +
+    `for Indian businesses, with published prices from ₹14,999.\n\nA few quick taps so our team can reply with a ` +
     `real answer. What brings you here?`,
     [['intent:owner', 'My business website'], ['intent:client', 'Existing client'], ['intent:other', 'Vendor / job / other']]),
   type: () => list('Great! What kind of business is it?', 'Business type', pre('type', TYPES)),

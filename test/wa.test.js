@@ -113,7 +113,7 @@ module.exports = async function () {
   s.check(/assets\/email-whatsapp\.png/.test(html) && /From WhatsApp Business/.test(html) &&
           html.includes('A-lead · ' + ref) && html.includes('+91 98765 43210') && html.includes('Something custom'),
     'the lead email carries the WhatsApp mark, tier, reference, number and answers');
-  s.check(/Premium — ₹44,999/.test(waLeadText(mails[0].lead)), 'its plain-text part names the package asked about');
+  s.check(/Premium — from ₹44,999/.test(waLeadText(mails[0].lead)), 'its plain-text part names the package asked about');
   s.check(/Premium|premium/.test(mails[0].body), 'the package named in the opener is on the card');
 
   /* The owner answers */

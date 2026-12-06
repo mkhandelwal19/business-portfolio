@@ -15,12 +15,32 @@
 /* ============================================
    NAV: scrolled border, mobile menu
    ============================================ */
+/* Overlays (the mobile menu, the live preview) push a history entry when they
+   open, so Android's Back button closes them instead of leaving the page.
+   Closing any other way (X, Esc, a tap outside) pops that entry again. */
+var overlayClose = null;
+function overlayOpened(close){
+  overlayClose = close;
+  history.pushState({ view: window.__activeView, overlay: 1 }, '');
+}
+function overlayClosed(){
+  overlayClose = null;
+  if (history.state && history.state.overlay) history.back();
+}
+window.addEventListener('popstate', function(){
+  if (overlayClose){ var f = overlayClose; overlayClose = null; f(); }
+});
+
 var nav = document.getElementById('nav');
 var menuButton = document.querySelector('.hamburger');
-function closeNav(){
-  if (!nav) return;
+function shutNav(){
   nav.classList.remove('nav-open');
   if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+}
+function closeNav(){
+  if (!nav || !nav.classList.contains('nav-open')) return;
+  shutNav();
+  overlayClosed();
 }
 if (nav){
   window.addEventListener('scroll', function(){
@@ -29,8 +49,14 @@ if (nav){
 }
 if (nav && menuButton){
   menuButton.addEventListener('click', function(){
-    var open = nav.classList.toggle('nav-open');
-    menuButton.setAttribute('aria-expanded', String(open));
+    if (nav.classList.contains('nav-open')) return closeNav();
+    nav.classList.add('nav-open');
+    menuButton.setAttribute('aria-expanded', 'true');
+    overlayOpened(shutNav);
+  });
+  // A tap anywhere outside the open menu closes it.
+  document.addEventListener('click', function(e){
+    if (nav.classList.contains('nav-open') && !nav.contains(e.target)) closeNav();
   });
   window.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeNav(); });
   window.addEventListener('resize', function(){ if (window.innerWidth > 860) closeNav(); });
@@ -45,7 +71,7 @@ if (nav && menuButton){
   var VIEWS = ['home','work','services','pricing','about','contact'];
   var TITLES = {
     home:     'Netloom — Websites for Indian Small Businesses',
-    work:     'Work — Netloom',
+    work:     'Templates — Netloom',
     services: 'Services — Netloom',
     pricing:  'Pricing — Netloom',
     about:    'About — Netloom',
@@ -111,7 +137,14 @@ if (nav && menuButton){
       return;
     }
     if (push !== false){
-      history.pushState({ view: view }, '', href);
+      // Leaving from the open menu: take over its history entry, so Back
+      // returns to the page underneath rather than to a closed menu.
+      if (history.state && history.state.overlay){
+        overlayClose = null;
+        history.replaceState({ view: view }, '', href);
+      } else {
+        history.pushState({ view: view }, '', href);
+      }
     }
     show(view);
   }
@@ -129,7 +162,9 @@ if (nav && menuButton){
   });
 
   window.addEventListener('popstate', function(e){
-    show((e.state && e.state.view) || pathToView(location.pathname), { instant:true, silent:true });
+    var v = (e.state && e.state.view) || pathToView(location.pathname);
+    if (v === window.__activeView) return;   // an overlay closed; stay put
+    show(v, { instant:true, silent:true });
   });
 
   // 404.html stashes the requested path so a direct link or refresh lands on
@@ -177,27 +212,108 @@ document.addEventListener('click', function(e){
 if (form){
   form.elements._t.value = String(Date.now());
   try { var p = sessionStorage.getItem('nl_pkg'); if (p) form.elements.package.value = p; } catch(err){}
+  // A name typed into the hero preview starts the message, so it is not typed twice.
+  try {
+    var b0 = sessionStorage.getItem('netloom:biz');
+    if (b0 && !form.elements.message.value) form.elements.message.value = b0 + '. ';
+  } catch(err){}
 }
 var WA_SVG = '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>';
 var SEND_LABEL = 'Send enquiry <span aria-hidden="true">&rarr;</span>';
 /* First layer. Vendors and sub-₹10k budgets are turned away here, kindly, and
    the Worker repeats every check because a static page can be bypassed. */
 var gate = document.getElementById('formGate');
-function gateSay(html){ gate.innerHTML = html; gate.classList.add('show'); }
+/* Said the moment the chip is picked, under that question, so nobody fills in
+   ten fields to be told no at the end. */
+function gateCheck(){
+  var f = form.elements, msg = '', at = null;
+  if (f.intent.value === 'vendor'){
+    msg = 'Thanks, but this form is only for businesses that want a website. For partnerships or work, email <a href="mailto:hello@netloom.in?subject=Partnership">hello@netloom.in</a> with that in the subject.';
+    at = f.intent[0].closest('fieldset');
+  } else if (f.budget.value === 'lt10'){
+    msg = 'Our smallest package is &#8377;14,999, so below &#8377;10,000 we would not be the right fit, and we would rather say so now. <a href="/website-cost-in-india/">The cost guide</a> lists what each budget honestly buys.';
+    at = f.budget[0].closest('fieldset');
+  }
+  if (!msg){ gate.classList.remove('show'); return false; }
+  gate.innerHTML = msg;
+  at.after(gate);
+  gate.classList.add('show');
+  return true;
+}
+
+/* Our own messages, next to the field, instead of the browser's bubbles,
+   which on the chip questions pointed at a hidden 1px radio. */
+var ERR = {
+  intent:   'Choose why you are writing.',
+  need:     'Choose what you need.',
+  budget:   'Choose a budget range.',
+  timeline: 'Choose when you want to start.',
+  name:     'Add your name.',
+  city:     'Add your city or town.',
+  email:    'Add an email address, so we can send you a copy.',
+  phone:    'Add a 10-digit Indian mobile number.',
+  package:  'Choose a package, or “Not sure yet”.',
+  type:     'Choose your business type, or “Other”.',
+  message:  'A sentence or two, please: at least 30 characters.'
+};
+function control(name){
+  var c = form.elements[name];
+  return (c && c[0] && c[0].type === 'radio') ? c[0] : c;
+}
+function setErr(name, msg){
+  var c = control(name), radio = c.type === 'radio';
+  var box = radio ? c.closest('fieldset') : c;
+  var id = 'err-' + name, p = document.getElementById(id);
+  if (!msg){
+    if (p) p.remove();
+    box.removeAttribute('aria-invalid');
+    box.removeAttribute('aria-describedby');
+    box.classList.remove('is-invalid');
+    return;
+  }
+  if (!p){
+    p = document.createElement('p');
+    p.className = 'err';
+    p.id = id;
+    (radio ? box : c.parentNode).appendChild(p);
+  }
+  p.textContent = msg;
+  if (radio) box.classList.add('is-invalid'); else box.setAttribute('aria-invalid', 'true');
+  box.setAttribute('aria-describedby', id);
+}
+function checkField(name){
+  var c = control(name), v = form.elements[name].value || '';
+  var bad = !c.checkValidity();
+  if (name === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  if (name === 'message') bad = v.trim().length < 30;
+  setErr(name, bad ? ERR[name] : '');
+  return !bad;
+}
+var msgHint = document.getElementById('msgHint');
+if (form){
+  // Once a field has been flagged, it clears as soon as it is put right.
+  ['input', 'change'].forEach(function(t){
+    form.addEventListener(t, function(e){
+      var n = e.target.name;
+      if (ERR[n] && document.getElementById('err-' + n)) checkField(n);
+      if (n === 'intent' || n === 'budget') gateCheck();
+      if (n === 'message' && msgHint){
+        var len = e.target.value.trim().length;
+        msgHint.textContent = len < 30 ? '(' + len + ' of 30 characters)' : '(a sentence or two)';
+      }
+    });
+  });
+}
+
 if (form) form.addEventListener('submit', async function(e){
   e.preventDefault();
   var btn = document.getElementById('formBtn');
   var success = document.getElementById('formSuccess');
   var error = document.getElementById('formError');
-  gate.classList.remove('show');
-  if (form.elements.intent.value === 'vendor'){
-    gateSay('Thanks, but this form is only for businesses that want a website. For partnerships or work, email <a href="mailto:hello@netloom.in?subject=Partnership">hello@netloom.in</a> with that in the subject.');
-    return;
-  }
-  if (form.elements.budget.value === 'lt10'){
-    gateSay('Our smallest package is &#8377;14,999, so below &#8377;10,000 we would not be the right fit, and we would rather say so now. <a href="/website-cost-in-india/">The cost guide</a> lists what each budget honestly buys.');
-    return;
-  }
+  if (gateCheck()){ gate.scrollIntoView({ block:'center' }); return; }
+  var firstBad = null;
+  Object.keys(ERR).forEach(function(n){ if (!checkField(n) && !firstBad) firstBad = n; });
+  if (firstBad){ control(firstBad).focus(); return; }
   btn.disabled = true;
   btn.textContent = 'Sending…';
   success.classList.remove('show');
@@ -214,7 +330,7 @@ if (form) form.addEventListener('submit', async function(e){
     if (out.ref){
       var f = form.elements;
       var txt = 'Hi Netloom, my enquiry reference is ' + out.ref + '. ' + f.name.value.trim() + ', ' + f.city.value + ' (' + f.type.value + ').';
-      success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. We reply within a few hours. ' +
+      success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. Next, we WhatsApp you within a few hours to book the 30-minute call. ' +
         '<a class="wa-link" style="display:flex;justify-content:flex-start;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/' + window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(txt) + '">' +
         WA_SVG + ' Continue on WhatsApp with this reference</a>';
     }
@@ -222,6 +338,14 @@ if (form) form.addEventListener('submit', async function(e){
     btn.textContent = 'Sent';
     setTimeout(function(){ form.reset(); btn.disabled = false; btn.innerHTML = SEND_LABEL; }, 4000);
   } catch(err){
+    // Offer WhatsApp with the same details, so a failed send loses nothing.
+    var g = form.elements;
+    var brief = 'Hi Netloom, the form on netloom.in did not go through. ' + g.name.value.trim() + ', ' +
+      g.city.value.trim() + ' (' + g.type.value + '). ' + g.message.value.trim();
+    error.innerHTML = 'That did not go through. ' +
+      '<a class="wa-link" style="display:flex;justify-content:flex-start;margin:8px 0" target="_blank" rel="noopener" href="https://wa.me/' +
+      window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(brief) + '">' + WA_SVG + ' Send the same details on WhatsApp</a>' +
+      'or email us at <a href="mailto:' + (window.__netloomEmail || 'hello@netloom.in') + '">' + (window.__netloomEmail || 'hello@netloom.in') + '</a>.';
     error.classList.add('show');
     btn.disabled = false;
     btn.innerHTML = SEND_LABEL;
@@ -528,7 +652,7 @@ if (form) form.addEventListener('submit', async function(e){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'bizmodal-tab';
-    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-pressed', 'false');
     b.textContent = ind.label;
     b.addEventListener('click', function(){ select(ind.key); });
     ind.btn = b;
@@ -543,7 +667,7 @@ if (form) form.addEventListener('submit', async function(e){
     INDUSTRIES.forEach(function(x){
       var on = x.key === key;
       x.btn.classList.toggle('is-current', on);
-      x.btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var q = '?biz=' + encodeURIComponent(bizName);
     loadEl.classList.add('show');
@@ -556,31 +680,76 @@ if (form) form.addEventListener('submit', async function(e){
     if (frame.src && frame.src.indexOf('about:blank') === -1) loadEl.classList.remove('show');
   });
 
+  // Everything behind the dialog: inert while it is open, so Tab stays inside.
+  var behind = ['main', 'nav', 'footer', 'waFloat'].map(function(id){
+    return document.getElementById(id) || document.querySelector(id);
+  }).filter(Boolean);
+
   function open(name){
     bizName = name;
     nameEl.textContent = name;
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add('bizmodal-open');
+    behind.forEach(function(el){ el.setAttribute('inert', ''); });
     current = null;
     select(guess(name));
     closeB.focus();
+    overlayOpened(shut);
   }
 
-  function close(){
+  function shut(){
+    if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('bizmodal-open');
+    behind.forEach(function(el){ el.removeAttribute('inert'); });
     frame.src = 'about:blank';     // stop the demo animating behind the page
     current = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  function close(){ shut(); overlayClosed(); }
 
   modal.addEventListener('click', function(e){
-    if (e.target.closest && e.target.closest('[data-bizmodal-close]')) close();
+    var t = e.target.closest && e.target.closest('[data-bizmodal-close]');
+    if (!t) return;
+    // A link that routes takes over the dialog's history entry itself.
+    if (t.hasAttribute('data-route')) shut(); else close();
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !modal.hidden) close();
   });
 
   window.__netloomOpenPreview = open;
+})();
+
+/* ============================================
+   HOW IT WORKS: THE PAYMENT TRACK
+   Shows what changes hands at each step for the pack picked. The first half
+   is rounded up to the rupee so the two halves add up to the exact price.
+   ============================================ */
+(function payTrack(){
+  var sel = document.getElementById('paySel');
+  if (!sel) return;
+  var halves = document.querySelectorAll('.pay[data-half]');
+  var sum = document.getElementById('paySum');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function inr(n){ return '\u20B9' + n.toLocaleString('en-IN'); }
+  sel.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-price]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    [].forEach.call(sel.querySelectorAll('button'), function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    var price = Number(b.getAttribute('data-price')), first = Math.ceil(price / 2);
+    var amounts = [first, price - first];
+    // Said in one line under the switch: on a phone the track itself is below the fold.
+    if (sum) sum.textContent = b.getAttribute('data-name') + ', from ' + inr(price) + ': ₹0 until you see your homepage · ' +
+      inr(amounts[0]) + ' to start the build · ' + inr(amounts[1]) + ' before go-live';
+    [].forEach.call(halves, function(el, i){
+      function paint(){ el.textContent = inr(amounts[i]); el.classList.remove('is-swapping'); }
+      if (reduce) return paint();
+      el.classList.add('is-swapping');
+      setTimeout(paint, 160);
+    });
+  });
 })();

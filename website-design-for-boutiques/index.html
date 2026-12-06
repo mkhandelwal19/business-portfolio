@@ -49,20 +49,29 @@
     {
       "@type": "Offer",
       "name": "Starter website",
-      "price": "14999",
-      "priceCurrency": "INR"
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": "14999",
+        "priceCurrency": "INR"
+      }
     },
     {
       "@type": "Offer",
       "name": "Business website",
-      "price": "24999",
-      "priceCurrency": "INR"
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": "24999",
+        "priceCurrency": "INR"
+      }
     },
     {
       "@type": "Offer",
       "name": "Premium website",
-      "price": "44999",
-      "priceCurrency": "INR"
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": "44999",
+        "priceCurrency": "INR"
+      }
     }
   ]
 }
@@ -116,7 +125,7 @@
 <nav class="nav">
   <a href="/" class="logo" aria-label="Netloom home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0A0F1E"/><path d="M31 24 L69 76" stroke="#E0A94A" stroke-width="15"/><rect x="17" y="18" width="15" height="64" fill="#F5F2EC"/><rect x="68" y="18" width="15" height="64" fill="#F5F2EC"/><path d="M31 24 L45 43" stroke="#E0A94A" stroke-width="15"/></svg><span>Netloom</span></a>
   <ul>
-    <li><a href="/work/">Work</a></li>
+    <li><a href="/work/">Templates</a></li>
     <li><a href="/services/">Services</a></li>
     <li><a href="/pricing/">Pricing</a></li>
     <li><a href="/contact/">Contact</a></li>
@@ -139,7 +148,7 @@
   </section>
 
   <section>
-    <h2>What we have learned building these</h2>
+    <h2>Why we build it this way</h2>
     <p class="sub">The things that decide whether a site in this trade works, which are rarely the things a brochure talks about.</p>
     <ul class="truths">
       <li class="truth">
@@ -197,29 +206,30 @@
 
   <section>
     <h2>What it costs</h2>
-    <p class="sub">Fixed, published, and the same for every trade. You see your homepage before you pay anything.</p>
+    <p class="sub">Starting prices, published and the same for every trade. Your exact price is fixed in writing before work starts, and you see your homepage before you pay anything.</p>
     <div class="tiers">
       <div class="tier">
         <div class="name">Starter</div>
-        <div class="price">₹14,999</div>
+        <div class="price"><span class="from">from</span> ₹14,999</div>
         <p>A presence that works: home, menu or services, about, contact.</p>
       </div>
       <div class="tier mid">
         <div class="name">Business</div>
-        <div class="price">₹24,999</div>
-        <p>Adds gallery, testimonials, FAQ and the booking or enquiry flow.</p>
+        <div class="price"><span class="from">from</span> ₹24,999</div>
+        <p>Adds a gallery, reviews and FAQ, and sets up your Google Business Profile.</p>
       </div>
       <div class="tier">
         <div class="name">Premium</div>
-        <div class="price">₹44,999</div>
-        <p>Ten pages, a 3D flagship, or a store of up to 50 products that takes money on the site.</p>
+        <div class="price"><span class="from">from</span> ₹44,999</div>
+        <p>Ten pages with online booking, a 3D showcase page, or a store of up to 50 products that takes money on the site (with a ₹3,499/month care plan).</p>
       </div>
     </div>
+    <p class="sub">Extra pages and features are added at our <a href="/pricing/#addons">published add-on prices</a>. No GST is added.</p>
     <p class="sub">Bigger catalogue, trade pricing or integrations? <a href="/pricing/#custom">Custom builds</a> are quoted in writing from ₹99,999 after a scoping call.</p>
   </section>
 
   <section>
-    <h2>Questions we get from this trade</h2>
+    <h2>Questions owners in this trade ask</h2>
     <div class="faq">
       <details>
         <summary>Should we sell online or not?</summary>
@@ -265,7 +275,7 @@
 
 <footer>
   <div class="foot-nav">
-    <a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
+    <a href="/">Home</a><a href="/work/">Templates</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
   </div>
   © <span id="y">2026</span> Netloom · Websites for local businesses across India
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>

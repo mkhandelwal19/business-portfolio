@@ -35,7 +35,7 @@ section + section{border-top:1px solid var(--line)}
 /* ---------- hero ---------- */
 .hero{padding-block:clamp(48px,8vw,84px) clamp(36px,6vw,56px)}
 .crumb{font-size:14.5px;font-weight:500;color:var(--ink-3);margin-bottom:16px}
-.crumb a{text-decoration:underline;text-underline-offset:3px}
+.crumb a,.sub a{text-decoration:underline;text-underline-offset:3px}
 .crumb a:hover{color:var(--ink)}
 h1{color:var(--ink);font-weight:650;font-stretch:88%;font-size:clamp(2.2rem,5.6vw,3.6rem);line-height:1;letter-spacing:-.032em;text-wrap:balance;margin-bottom:18px}
 h1 em{font-style:normal}
@@ -51,13 +51,13 @@ p:last-child{margin-bottom:0}
 /* ---------- the insight panel: the point of each page ---------- */
 .insight{background:var(--paper-2);border-radius:12px;padding:clamp(22px,4vw,32px)}
 .insight h2{margin-bottom:12px}
-.insight p{max-width:64ch}
+.insight p{max-width:32em}
 
 /* ---------- truth list ---------- */
 .truths{list-style:none;display:grid;margin-top:22px}
 .truth{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding-block:18px;border-top:1px solid var(--line)}
 .truth .n{font-family:var(--f-serif);font-size:22px;line-height:1.1;color:var(--accent);font-variant-numeric:lining-nums}
-.truth p{font-size:15.5px;margin:0}
+.truth p{font-size:15.5px;margin:0;max-width:32em}
 
 /* ---------- includes ---------- */
 .includes{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
@@ -67,7 +67,7 @@ p:last-child{margin-bottom:0}
 /* ---------- compliance callout ---------- */
 .compliance{background:var(--paper-2);border-radius:10px;padding:clamp(20px,3.5vw,28px)}
 .compliance h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
-.compliance p{font-size:15.5px;max-width:64ch}
+.compliance p{font-size:15.5px;max-width:32em}
 
 /* ---------- demo links ---------- */
 .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}
@@ -84,6 +84,7 @@ p:last-child{margin-bottom:0}
 .tier .name{font-size:16px;font-weight:650;color:var(--ink);margin-bottom:6px}
 .tier .price{font-family:var(--f-serif);font-size:32px;font-weight:500;color:var(--ink);line-height:1.1;margin-bottom:8px;font-variant-numeric:lining-nums}
 .tier p{font-size:14.5px;margin:0}
+.tier .price .from{font:500 14px/1 var(--f-sans);color:var(--ink-3);vertical-align:.5em}
 .tiers + .sub{margin-top:16px}
 
 /* ---------- faq ---------- */
@@ -94,7 +95,7 @@ p:last-child{margin-bottom:0}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:400 24px/1 var(--f-serif);color:var(--accent);flex:none}
 .faq details[open] summary::after{content:"\2212"}
-.faq .a{padding:0 0 20px;font-size:15.5px;max-width:64ch}
+.faq .a{padding:0 0 20px;font-size:15.5px;max-width:32em}
 
 /* ---------- cta ---------- */
 .cta{background:var(--paper-2);border-radius:14px;padding:clamp(28px,5vw,44px)}
@@ -128,7 +129,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 /* ---------- guides: cost tables and price bands ---------- */
 .answer{background:var(--paper-2);border-radius:14px;padding:clamp(24px,4vw,34px)}
 .answer .big{font-family:var(--f-serif);font-size:clamp(2rem,5vw,2.8rem);font-weight:500;color:var(--ink);line-height:1.1;margin-bottom:12px;letter-spacing:-.015em;font-variant-numeric:lining-nums}
-.answer p{max-width:60ch}
+.answer p{max-width:32em}
 
 .scroller{overflow-x:auto;margin-top:22px}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
@@ -142,4 +143,4 @@ td span.note{color:var(--ink-3);font-size:13.5px}
 .traps{list-style:none;display:grid;margin-top:20px}
 .trap{padding-block:18px;border-top:1px solid var(--line)}
 .trap h3{margin-bottom:5px}
-.trap p{font-size:15.5px;margin:0}
+.trap p{font-size:15.5px;margin:0;max-width:32em}

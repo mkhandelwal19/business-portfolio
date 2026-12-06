@@ -8,7 +8,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="About — Netloom" />
-<meta property="og:description" content="See your new website before you pay a rupee. Fixed, published prices from ₹14,999, and everything registered in your name." />
+<meta property="og:description" content="See your new website before you pay a rupee. Published prices from ₹14,999, and everything registered in your name." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_IN" />
 
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Netloom" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="About — Netloom" />
-<meta name="twitter:description" content="See your new website before you pay a rupee. Fixed, published prices from ₹14,999." />
+<meta name="twitter:description" content="See your new website before you pay a rupee. Published prices from ₹14,999." />
 <meta name="twitter:image" content="https://netloom.in/og-cover.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230A0F1E'/><path d='M31 24 L69 76' stroke='%23E0A94A' stroke-width='15'/><rect x='17' y='18' width='15' height='64' fill='%23F5F2EC'/><rect x='68' y='18' width='15' height='64' fill='%23F5F2EC'/><path d='M31 24 L45 43' stroke='%23E0A94A' stroke-width='15'/></svg>" />
 <!-- ==================== SEARCH & ANALYTICS ====================
@@ -125,7 +125,7 @@ fbq('track', 'PageView');
   ],
   "telephone": "+91-99990-11395",
   "email": "hello@netloom.in",
-  "priceRange": "₹14999-₹249999",
+  "priceRange": "From ₹14,999",
   "currenciesAccepted": "INR",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -134,22 +134,19 @@ fbq('track', 'PageView');
       {
         "@type": "Offer",
         "name": "Starter website",
-        "price": "14999",
-        "priceCurrency": "INR",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "14999", "priceCurrency": "INR" },
         "itemOffered": { "@type": "Service", "name": "Starter website", "serviceType": "Website design and development" }
       },
       {
         "@type": "Offer",
         "name": "Business website",
-        "price": "24999",
-        "priceCurrency": "INR",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "24999", "priceCurrency": "INR" },
         "itemOffered": { "@type": "Service", "name": "Business website", "serviceType": "Website design and development" }
       },
       {
         "@type": "Offer",
         "name": "Premium website",
-        "price": "44999",
-        "priceCurrency": "INR",
+        "priceSpecification": { "@type": "PriceSpecification", "minPrice": "44999", "priceCurrency": "INR" },
         "itemOffered": { "@type": "Service", "name": "Premium website", "serviceType": "E-commerce website design and development" }
       },
       {
@@ -176,12 +173,12 @@ fbq('track', 'PageView');
     {
       "@type": "Question",
       "name": "Do I own the website after I pay?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, entirely. Once the project is complete and final payment clears, the domain, hosting account and all website files are yours. Nothing is held hostage, and nothing is registered in our name." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, entirely. The domain and hosting are in your name from day one. The site files are handed over when the final payment clears. Nothing is held hostage, and nothing is registered in our name." }
     },
     {
       "@type": "Question",
       "name": "What about domain and hosting costs — are they extra?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 per year and basic hosting ₹350–₹700 per month. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 per year, and hosting from nothing to about ₹700 a month: a simple site like ours often runs free, shared hosting costs ₹350–₹700. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us." }
     },
     {
       "@type": "Question",
@@ -191,7 +188,7 @@ fbq('track', 'PageView');
     {
       "@type": "Question",
       "name": "Do I need to provide photos and content?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, at a small extra charge. Real photos always outperform stock: customers trust what looks like the actual place." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, quoted before we start. Real photos always outperform stock: customers trust what looks like the actual place." }
     },
     {
       "@type": "Question",
@@ -206,7 +203,7 @@ fbq('track', 'PageView');
     {
       "@type": "Question",
       "name": "Can I update the website myself after launch?",
-      "acceptedAnswer": { "@type": "Answer", "text": "For most updates — new photos, changed hours, festival offers — just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, updates are billed at a small flat rate." }
+      "acceptedAnswer": { "@type": "Answer", "text": "For most updates — new photos, changed hours, festival offers — just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, each change is quoted before we make it, or a care plan covers them." }
     },
     {
       "@type": "Question",
@@ -239,9 +236,9 @@ window.SITE_CONFIG = {
     quick     : 'Hi Netloom, I want a website for my business.',
     templates : 'Hi Netloom, I saw your template demos on netloom.in and I would like one for my business.',
     flagship  : 'Hi Netloom, I saw the 3D flagship demo on netloom.in and I would like to know more.',
-    starter   : 'Hi Netloom, I am interested in the Starter package (Rs 14,999).',
-    business  : 'Hi Netloom, I am interested in the Business package (Rs 24,999) and the care plan.',
-    premium   : 'Hi Netloom, I am interested in the Premium package (Rs 44,999).',
+    starter   : 'Hi Netloom, I am interested in the Starter package (from Rs 14,999).',
+    business  : 'Hi Netloom, I am interested in the Business package (from Rs 24,999) and the care plan.',
+    premium   : 'Hi Netloom, I am interested in the Premium package (from Rs 44,999).',
     custom    : 'Hi Netloom, I would like a quote for a custom build.',
     pricing   : 'Hi Netloom, I looked at your pricing on netloom.in and I have a few questions.'
   },
@@ -254,7 +251,7 @@ window.SITE_CONFIG = {
                      whole site switches over - mailto links, the displayed
                      address, and the enquiry form's reply-to.
      See ZOHO_EMAIL_SETUP.md for the DNS records. */
-  email        : 'imayank.khandelwal@gmail.com',
+  email        : 'hello@netloom.in',
   workEmail    : 'hello@netloom.in',
   workEmailLive: true,
 
@@ -284,12 +281,15 @@ window.SITE_CONFIG = {
     <span>Netloom</span>
   </a>
   <ul class="nav-links" id="site-menu">
-    <li><a href="/work" data-route="work">Work</a></li>
+    <li><a href="/work" data-route="work">Templates</a></li>
     <li><a href="/services" data-route="services">Services</a></li>
     <li><a href="/pricing" data-route="pricing">Pricing</a></li>
     <li><a href="/about" data-route="about">About</a></li>
     <li><a href="/contact" data-route="contact">Contact</a></li>
+    <li class="nav-cta"><a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage</a></li>
+    <li class="nav-cta-wa"><a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a></li>
   </ul>
+  <a class="nav-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick" aria-label="WhatsApp us"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
   <button class="hamburger" aria-label="Menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
 </nav>
 
@@ -300,7 +300,7 @@ window.SITE_CONFIG = {
   <div class="container">
     <div class="sec-head">
       <h1>A small studio, on purpose.</h1>
-      <p>Netloom builds websites for independent Indian businesses: a tailor in Surat, a caf&eacute; in Pune, a clinic in Kochi. Each has a story worth telling and a Google search that does not find them yet.</p>
+      <p>Netloom builds websites for independent Indian businesses: the kind of tailor, caf&eacute; or clinic that a Google search does not find yet.</p>
     </div>
     <div class="about-grid">
       <div class="prose">
@@ -313,7 +313,7 @@ window.SITE_CONFIG = {
           <div><dt>Founder</dt><dd>Mayank Khandelwal</dd></div>
           <div><dt>Started</dt><dd>2026</dd></div>
           <div><dt>Where</dt><dd>Remote, working with businesses across India</dd></div>
-          <div><dt>Email</dt><dd><a class="link" href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry"><span data-email-display>imayank.khandelwal@gmail.com</span></a></dd></div>
+          <div><dt>Email</dt><dd><a class="link" href="mailto:hello@netloom.in" data-email-subject="Website enquiry"><span data-email-display>hello@netloom.in</span></a></dd></div>
           <div><dt>WhatsApp</dt><dd><a class="link" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick"><span data-wa-display>+91 99990 11395</span></a></dd></div>
         </dl>
       </div>
@@ -332,7 +332,7 @@ window.SITE_CONFIG = {
       <li class="term"><h3>You own everything</h3><p>Domain and hosting are registered in your name, on your card, never ours. If we part ways, your site keeps running. You are never locked in.</p></li>
       <li class="term"><h3>You talk to the builder</h3><p>No account manager, no ticket queue, no handoff to a junior. After a few quick questions on WhatsApp, the person writing your code is the person you talk to.</p></li>
       <li class="term"><h3>Judge the work, not the pitch</h3><p>Every template on this site is live and clickable. Open one on your phone, test the booking and check how fast it loads. That is the standard you will get.</p></li>
-      <li class="term"><h3>Launch pricing, stated plainly</h3><p>Netloom is young and prices accordingly. You get the founders&rsquo; attention, a direct number and launch rates, in exchange for a review and permission to show your site in our work. That is the whole arrangement.</p></li>
+      <li class="term"><h3>Young, and plain about it</h3><p>Netloom is new. You get the founders&rsquo; attention and a direct number. We will ask, never require, permission to show your site in our work.</p></li>
     </ul>
     <div class="closing-actions">
       <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
@@ -356,7 +356,7 @@ window.SITE_CONFIG = {
       <div>
         <h2>Netloom</h2>
         <ul>
-          <li><a href="/work" data-route="work">Work</a></li>
+          <li><a href="/work" data-route="work">Templates</a></li>
           <li><a href="/services" data-route="services">Services</a></li>
           <li><a href="/pricing" data-route="pricing">Pricing</a></li>
           <li><a href="/about" data-route="about">About</a></li>
@@ -380,7 +380,7 @@ window.SITE_CONFIG = {
         <h2>Talk to us</h2>
         <ul>
           <li><a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick">WhatsApp <span data-wa-display>+91 99990 11395</span></a></li>
-          <li><a href="mailto:imayank.khandelwal@gmail.com" data-email-subject="Website enquiry"><span data-email-display>imayank.khandelwal@gmail.com</span></a></li>
+          <li><a href="mailto:hello@netloom.in" data-email-subject="Website enquiry"><span data-email-display>hello@netloom.in</span></a></li>
           <li><a href="#" data-social="instagram">Instagram</a></li>
           <li><a href="#" data-social="linkedin">LinkedIn</a></li>
         </ul>
@@ -425,7 +425,7 @@ window.SITE_CONFIG = {
       </div>
       <button type="button" class="bizmodal-x" id="bizModalClose" aria-label="Close preview" data-bizmodal-close>&times;</button>
     </div>
-    <div class="bizmodal-tabs" id="bizModalTabs" role="tablist" aria-label="Choose an industry"></div>
+    <div class="bizmodal-tabs" id="bizModalTabs" role="group" aria-label="Choose an industry"></div>
     <div class="bizmodal-stage">
       <div class="bizmodal-loading show" id="bizModalLoading">Loading the template&hellip;</div>
       <iframe id="bizModalFrame" title="Live website preview" referrerpolicy="no-referrer"></iframe>
