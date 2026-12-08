@@ -67,7 +67,10 @@
   if (nav) {
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // Not onScroll() here: reading scrollY mid-parse forces a full style and
+    // layout pass that first paint then waits for (healthcare LCP 2.4s -> 1.7s
+    // at 4x CPU). A frame callback reads it inside the first frame instead.
+    requestAnimationFrame(onScroll);
   }
 
   // ── Mobile nav toggle ──
@@ -296,7 +299,7 @@
       targets.forEach((t, i) => t.link.classList.toggle('active', i === activeIdx));
     };
     window.addEventListener('scroll', spy, { passive: true });
-    spy();
+    requestAnimationFrame(spy);   // same reason as the nav state above
 
     // Smooth scroll with nav offset
     jumpLinks.forEach((a) => {
@@ -428,6 +431,21 @@
       var em = logo.querySelector('em');
       logo.textContent = biz;
       if (em) logo.appendChild(em);
+      fitName(logo);
+    }
+    function fitName(el){
+      // A prospect's name can run to 40 characters: shrink it until it sits on
+      // one line, never below 60% of the template's size (past that it wraps).
+      var fit = function(){
+        el.style.fontSize = '';
+        var fs = parseFloat(getComputedStyle(el).fontSize), min = fs * .6, r = document.createRange();
+        if (!r.getBoundingClientRect) return; // the name still swaps, just unshrunk
+        r.selectNodeContents(el);
+        while (fs > min && r.getBoundingClientRect().height > fs * 1.9){ fs *= .93; el.style.fontSize = fs + 'px'; }
+      };
+      fit();
+      if (document.fonts) document.fonts.ready.then(fit);
+      addEventListener('resize', fit);
     }
 
     document.title = biz + ' — website preview by Netloom';
@@ -574,9 +592,14 @@
       });
     }
 
+    /* The phone's address bar takes the page colour (demo.css --bg). */
+    var tc = document.querySelector('meta[name="theme-color"]');
+    function syncBar(){ if (tc) tc.setAttribute('content', current() === 'light' ? '#FBF8F3' : '#0A0F1E'); }
+
     var btns = [];
     function reflect(){
       var now = current();
+      syncBar();
       for (var i = 0; i < btns.length; i++) {
         btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-set-theme') === now));
       }
@@ -586,6 +609,7 @@
        choice, no param). Normalise it so the control has something to read and
        so a stylesheet can rely on the attribute always being present. */
     if (!VALID[root.getAttribute('data-theme')]) root.setAttribute('data-theme', 'dark');
+    syncBar();
 
     var bar = document.querySelector('.preview-bar');
     if (!bar || embedded) return;
@@ -647,5 +671,54 @@
      first impression of a studio selling restraint. If a real client site
      ever loads analytics or ad pixels, that site gets a real banner with real
      choices, built then. */
+
+  /* ── Demo phone numbers never dial anyone ─────────────────────────────
+     The templates show sample numbers, and India has no reserved fictional
+     range, so a tap on Call or WhatsApp could reach a stranger. Every such
+     tap opens this sheet instead: it says what the button does on a real
+     site and offers Netloom's own WhatsApp, which turns the tap into an
+     enquiry. Netloom's number is let through untouched. */
+  (function demoNumbers(){
+    var NETLOOM = '919999011395';
+    var NAMES = { restaurant:'Restaurant & Café', healthcare:'Clinic & Healthcare', salon:'Salon & Spa', yoga:'Yoga & Fitness' };
+    var dlg = null;
+    function number(href){
+      var m = /^tel:\+?(\d+)/i.exec(href) || /^https?:\/\/(?:wa\.me\/|api\.whatsapp\.com\/send\/?\?phone=)(\d+)/i.exec(href);
+      return m ? m[1] : null;
+    }
+    function sheet(kind){
+      if (!dlg){
+        dlg = document.createElement('dialog');
+        dlg.className = 'ntl-demo-sheet';
+        dlg.setAttribute('aria-labelledby', 'ntlSheetT');
+        dlg.innerHTML =
+          '<p class="ntl-sheet-k">This is a demo</p>' +
+          '<h2 id="ntlSheetT"></h2>' +
+          '<p class="ntl-sheet-p">The number on this template is a sample, so the button is switched off here.</p>' +
+          '<a class="ntl-sheet-go" target="_blank" rel="noopener">Ask Netloom about this site</a>' +
+          '<button type="button" class="ntl-sheet-x">Keep looking</button>';
+        document.body.appendChild(dlg);
+        dlg.querySelector('.ntl-sheet-x').addEventListener('click', function(){ dlg.close(); });
+        dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+      }
+      var biz = '';
+      try { biz = (new URLSearchParams(location.search).get('biz') || '').trim().slice(0, 40); } catch (e) {}
+      var tpl = NAMES[location.pathname.split('/')[1]] || 'website';
+      dlg.querySelector('h2').textContent = kind === 'tel'
+        ? 'On your site, this button calls your number.'
+        : 'On your site, this button opens WhatsApp to your number.';
+      dlg.querySelector('.ntl-sheet-go').href = 'https://wa.me/' + NETLOOM + '?text=' + encodeURIComponent(
+        'Hi Netloom team, I am looking at the ' + tpl + ' template' + (biz ? ' for ' + biz : '') + '.');
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var n = number(a.getAttribute('href'));
+      if (!n || n === NETLOOM) return;
+      e.preventDefault();
+      sheet(/^tel:/i.test(a.getAttribute('href')) ? 'tel' : 'wa');
+    }, true);
+  })();
 
 })();

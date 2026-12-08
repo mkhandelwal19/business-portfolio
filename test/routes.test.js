@@ -65,7 +65,36 @@ module.exports = function run(){
     const form = d.getElementById('contactForm');
     s.check(view === 'contact' ? !!form : !form,
       view + ': contact form present only on /contact/');
+
+    // The title the build writes is the title the SPA sets on the same view.
+    const built = d.title;
+    w.__netloomNavigate(view, false);
+    s.check(built === d.title && !/^[A-Z][a-z]+ — Netloom$/.test(built),
+      view + ': a descriptive title, the same in the build and the SPA (' + built + ')');
+    const meta = n => (d.querySelector('meta[name="' + n + '"],meta[property="' + n + '"]') || {}).content;
+    s.check(meta('og:description') === meta('description') && meta('twitter:description') === meta('description'),
+      view + ': social descriptions are this page\'s own');
+
+    // FAQ rich results only where the questions are on screen.
+    const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map(x => JSON.parse(x.textContent));
+    const faq = ld.find(x => x['@type'] === 'FAQPage');
+    if (view !== 'contact') s.check(!faq, view + ': no FAQPage schema');
+    else {
+      const shown = [...d.querySelectorAll('#faq summary')].map(x => x.textContent.trim());
+      s.check(faq && faq.mainEntity.length === shown.length &&
+        faq.mainEntity.every((q, i) => q.name === shown[i] && q.acceptedAnswer.text.length > 40),
+        'contact: FAQPage schema matches the ' + shown.length + ' questions on the page');
+    }
   });
+
+  {
+    const { document: d } = loadPage('index.html', { url: 'https://netloom.in/' });
+    s.check(![...d.querySelectorAll('script[type="application/ld+json"]')].some(x => /FAQPage/.test(x.textContent)),
+      'home: no FAQPage schema (the questions live on /contact/)');
+    const bare = [...d.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
+      .filter(h => /^\/(work|services|pricing|about|contact)(#|$)/.test(h));
+    s.check(bare.length === 0, 'internal route links carry the trailing slash' + (bare.length ? ' (' + bare.join(' ') + ')' : ''));
+  }
 
   return s.report(allErrors);
 };

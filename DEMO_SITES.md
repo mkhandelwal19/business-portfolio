@@ -53,7 +53,7 @@ with nothing at all.
 `healthcare/doctors.html` and `yoga/teachers.html` were deleted on
 6 September 2026, along with their 88 inbound links and all 18 portrait
 images. They presented stock portraits as specific named employees, which
-asserts a professional relationship that does not exist. See `LICENCES.md` §2.
+asserts a professional relationship that does not exist. See `outreach/asset-provenance.md` §2.
 
 If a client wants a team page, it needs real photographs of real staff who
 have agreed to appear. Build it then.
@@ -113,8 +113,8 @@ A flagship's job is to win the meeting, not to be a complete website.
 - **Stack**: vanilla HTML / CSS / JS. No framework, no bundler.
 - **Hosting**: static, GitHub Pages, `netloom.in`
 - **Photography**: `assets/photos/` — 216 WebP originals plus `xs`/`sm`/`md`
-  derivatives. **Provenance unrecorded — see `LICENCES.md` §1, open risk.**
-- **Fonts**: Playfair Display, DM Sans, JetBrains Mono via Google Fonts.
+  derivatives. **Provenance unrecorded — see `outreach/asset-provenance.md` §1, open risk.**
+- **Fonts**: Playfair Display, DM Sans, JetBrains Mono, self-hosted in `assets/demo-fonts/`.
   The flagships use Cormorant Garamond.
 - **Icons**: Font Awesome 6.5.1 via cdnjs
 - **Tests**: `npm test` — 386 assertions across 8 suites

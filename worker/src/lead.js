@@ -26,3 +26,12 @@ export async function leadRef(env, phone10) {
   }
   return 'NL-' + Array.from(bytes.slice(0, 5), x => ABC[x % ABC.length]).join('');
 }
+
+/* The form's time trap: _t is how long the page had been open when it was
+   sent, in ms. A person needs well over four seconds for this form.
+   ponytail: pages cached before 7 Dec 2026 still send a Date.now() stamp, so
+   values above 1e12 are judged the old way; delete that branch after 21 Dec 2026. */
+export function humanPace(_t, now = Date.now()) {
+  const t = Number(_t);
+  return (t > 1e12 ? now - t : t) >= 4000;
+}

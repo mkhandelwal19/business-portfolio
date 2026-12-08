@@ -135,7 +135,7 @@ These are the reason we win against shops that will say anything.
    deleted from this repo on 6 September 2026 for exactly this.
 4. **Every image's source is recorded before it enters a build.** This repo
    has 216 photographs with no recorded provenance and it is an open risk
-   written up in `LICENCES.md`. Do not create a second one on a client's site.
+   written up in `outreach/asset-provenance.md` (gitignored). Do not create a second one on a client's site.
 5. **Nothing is ever in Netloom's name.** Domain, repo, email, Razorpay,
    Supabase — all in the client's account. We may hold manager access; we
    never hold ownership. The site promises this in writing.
@@ -155,8 +155,9 @@ These are the reason we win against shops that will say anything.
 | `flagship/3d-core.js` | Shared WebGL core for the three flagships |
 | `worker/` | Cloudflare Worker — enquiry mail over Zoho SMTP |
 | `test/` | `npm test` — 386 jsdom assertions across 8 suites |
-| `LICENCES.md` | Asset provenance. Section 1 is an open risk. |
-| `NEXT_SESSION.md` | Engineering handoff: current state and traps |
+| `LICENCES.md` | Public credits: fonts, icons, three.js |
+| `outreach/asset-provenance.md` | Asset provenance, gitignored. Section 1 is an open risk. |
+| `NEXT_SESSION.md` | Engineering handoff: current state and traps (gitignored, this machine only) |
 | `DEMO_SITES.md` | Page inventory per template |
 
 ### Things that will cost you an hour

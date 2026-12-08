@@ -3,15 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin"><!-- ?biz= carries a prospect's business name: never send it on -->
 <!-- Demo store: fictional business. Must not be indexed as a real entity. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Kaarigar — Bengal handicraft, from the maker</title>
 <meta name="description" content="Kaarigar — a working demonstration store by Netloom. Real cart, real search, real checkout flow.">
+<!-- Link preview for WhatsApp and social shares: says plainly this is a Netloom demo. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Netloom">
+<meta property="og:url" content="https://netloom.in/commerce/">
+<meta property="og:title" content="Online store, live demo by Netloom">
+<meta property="og:description" content="Cart, checkout, GST invoice and owner admin across twelve pages. Open it on your phone and place a test order.">
+<meta property="og:image" content="https://netloom.in/commerce/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF8F3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/assets/demo-fonts.css">
+<link rel="stylesheet" href="/assets/demo-icons.css">
 <link rel="stylesheet" href="store.css">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23B4552F'/><path d='M28 72 V34 h10 v14 l16-14 h14 L64 52 l18 20 H68 L54 56 l-16 16 z' fill='%23FBF8F3'/></svg>">
 </head>
@@ -38,7 +47,12 @@
         </div>
       </div>
       <div class="hero-art">
-        <img src="../assets/photos/md/ecommerce-18.webp" alt="An artisan at work among finished pieces" loading="eager" decoding="async" fetchpriority="high">
+        <!-- The LCP image: AVIF is half the WebP's bytes (58 KB v 111 KB) at the same look, and on a
+             phone it shares the pipe with the fonts. -->
+        <picture>
+          <source type="image/avif" srcset="../assets/photos/md/ecommerce-18.avif">
+          <img src="../assets/photos/md/ecommerce-18.webp" alt="An artisan at work among finished pieces" loading="eager" decoding="async" fetchpriority="high">
+        </picture>
       </div>
     </div>
   </section>

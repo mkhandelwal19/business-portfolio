@@ -22,6 +22,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { lockup, FAVICON } = require('./brand');
 
 const ROOT = __dirname;
 const ORIGIN = 'https://netloom.in';
@@ -353,21 +354,8 @@ function plain (s) {
     .replace(/\s+/g, ' ').trim();
 }
 
-const LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true">'
-  + '<rect width="100" height="100" rx="22" fill="#0A0F1E"/>'
-  + '<path d="M31 24 L69 76" stroke="#E0A94A" stroke-width="15"/>'
-  + '<rect x="17" y="18" width="15" height="64" fill="#F5F2EC"/>'
-  + '<rect x="68" y="18" width="15" height="64" fill="#F5F2EC"/>'
-  + '<path d="M31 24 L45 43" stroke="#E0A94A" stroke-width="15"/>'
-  + '</svg>';
-
-const FAVICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
-  + "<rect width='100' height='100' rx='22' fill='%230A0F1E'/>"
-  + "<path d='M31 24 L69 76' stroke='%23E0A94A' stroke-width='15'/>"
-  + "<rect x='17' y='18' width='15' height='64' fill='%23F5F2EC'/>"
-  + "<rect x='68' y='18' width='15' height='64' fill='%23F5F2EC'/>"
-  + "<path d='M31 24 L45 43' stroke='%23E0A94A' stroke-width='15'/></svg>";
-
+/* Simple Icons WhatsApp glyph (CC0), the same path as #i-wa in index.html. */
+const WA_PATH = 'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z';
 function build (v) {
   const url = `${ORIGIN}/${v.slug}/`;
 
@@ -410,6 +398,7 @@ function build (v) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>${esc(v.title)} — Netloom</title>
 <meta name="description" content="${esc(v.desc)}">
 <link rel="canonical" href="${url}">
@@ -429,6 +418,7 @@ function build (v) {
 <meta name="twitter:image" content="${ORIGIN}/og-cover.png">
 
 <link rel="icon" type="image/svg+xml" href="${FAVICON}">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/vertical.css">
@@ -454,11 +444,13 @@ ${JSON.stringify(faqLd, null, 2)}
 <body>
 
 <nav class="nav">
-  <a href="/" class="logo" aria-label="Netloom home">${LOGO}<span>Netloom</span></a>
+  <a href="/" class="logo" aria-label="Netloom, home">${lockup(26)}</a>
+  <a class="nav-wa" href="https://wa.me/919999011395?text=${encodeURIComponent('Hi Netloom, I read your page on websites for ' + v.nav.toLowerCase() + ' and I would like one for my business.')}" target="_blank" rel="noopener" aria-label="WhatsApp Netloom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${WA_PATH}"/></svg></a>
   <ul>
     <li><a href="/work/">Templates</a></li>
     <li><a href="/services/">Services</a></li>
     <li><a href="/pricing/">Pricing</a></li>
+    <li><a href="/about/">About</a></li>
     <li><a href="/contact/">Contact</a></li>
   </ul>
 </nav>
@@ -469,6 +461,10 @@ ${JSON.stringify(faqLd, null, 2)}
     <p class="crumb"><a href="/">Netloom</a> · ${esc(v.nav)}</p>
     <h1>${v.h1}</h1>
     <p class="lede">${esc(v.lede)}</p>
+    <div class="btns hero-btns">
+      <a class="btn btn-primary" href="${v.demos[0].href}">${esc(v.demoCta || 'Open the live demo')} <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="/contact/">Start with my homepage</a>
+    </div>
   </section>
 
   <section>
@@ -545,7 +541,7 @@ ${v.faqs.map(f => `      <details>
       <p>You see your homepage before you pay anything. WhatsApp is fastest.</p>
       <div class="btns">
         <a class="btn btn-primary" href="/contact/">Start with my homepage</a>
-        <a class="btn btn-ghost" href="https://wa.me/919999011395" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn-ghost" href="https://wa.me/919999011395?text=${encodeURIComponent('Hi Netloom, I read your page on websites for ' + v.nav.toLowerCase() + ' and I would like one for my business.')}" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
   </section>
@@ -562,7 +558,7 @@ ${others.map(o => `      <a href="/${o.slug}/">${esc(o.nav)}</a>`).join('\n')}
 
 <footer>
   <div class="foot-nav">
-    <a href="/">Home</a><a href="/work/">Templates</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>
+    <a href="/">Home</a><a href="/work/">Templates</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
   </div>
   © <span id="y">2026</span> Netloom · Websites for local businesses across India
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>

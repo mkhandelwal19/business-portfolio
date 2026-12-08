@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 
-# NOTE: the 8 demo verticals (/restaurant/, /salon/, ...) and the concept case
-# studies each carry <meta name="robots" content="noindex,nofollow">.
+# NOTE: the demo templates (/restaurant/, /salon/, ...) carry
+# <meta name="robots" content="noindex,nofollow">, and the template explainers
+# in /projects/ carry "noindex, follow".
 # They are deliberately NOT disallowed here — a crawler must be able to fetch a
 # page to read its noindex. Blocking them would leave them indexable by link alone.
 

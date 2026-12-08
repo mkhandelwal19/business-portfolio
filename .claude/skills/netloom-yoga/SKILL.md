@@ -112,7 +112,7 @@ The studio's own story goes above them.
 The 24 reference images in `assets/photos/yoga-*.webp` **all contain
 identifiable people**, because a yoga photograph with nobody in it is a
 photograph of a floor. That makes this the highest-risk vertical for
-likeness, and `LICENCES.md` §2 at the repo root flags it as an open item.
+likeness, and `outreach/asset-provenance.md` §2 in the netloom repo flags it as an open item.
 
 Rules:
 

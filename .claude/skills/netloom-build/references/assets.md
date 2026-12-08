@@ -3,7 +3,7 @@
 **Read this before you download a single image.**
 
 This repo currently ships 216 photographs with **no recorded source**. That
-is written up as an open legal risk in `LICENCES.md` at the repo root. It
+is written up as an open legal risk in `outreach/asset-provenance.md` (gitignored). It
 happened because someone downloaded good pictures quickly and meant to write
 down where they came from later. Later never arrives. Do not create a second
 one on a client's site, where the exposure is theirs as well as ours.

@@ -74,7 +74,7 @@ Nine pages exist in each. The tier decides which ones ship.
 **Note there is no team page.** The team pages were deleted on 6 September
 2026 because they presented stock portraits as named employees. If a client
 wants one, it needs real photographs of real staff who have agreed to appear.
-Build it then, not before. See `LICENCES.md` §2 at the repo root.
+Build it then, not before. See `outreach/asset-provenance.md` §2 in the netloom repo.
 
 **Downgrading to a lower tier is a delete, and then a link sweep.** Removing
 `gallery.html` without removing the nav link, the footer link and any inline

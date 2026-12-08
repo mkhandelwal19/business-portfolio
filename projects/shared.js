@@ -88,30 +88,6 @@
       photoCards: [
         photo('yoga-hero-bg.jpg', 'center 30%')
       ]
-    },
-    'aangan-thali.html': {
-      heroVisual: photo('aangan-hero.jpg')
-    },
-    'chai-basti.html': {
-      heroVisual: photo('chai-hero.jpg')
-    },
-    'basu-clinic.html': {
-      heroVisual: photo('clinic-hero.jpg')
-    },
-    'studio-indu.html': {
-      heroVisual: photo('studio-hero.jpg')
-    },
-    'ananta-yoga.html': {
-      heroVisual: photo('ananta-hero.jpg')
-    },
-    'mondal-mishti.html': {
-      heroVisual: photo('mishti-hero.jpg')
-    },
-    'nizami-biryani.html': {
-      heroVisual: photo('biryani-hero.jpg')
-    },
-    'pearl-jewels.html': {
-      heroVisual: photo('pearl-hero.jpg')
     }
   };
 

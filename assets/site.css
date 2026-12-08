@@ -65,8 +65,10 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:32px;padding:0 var(--gutter);background:rgba(245,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 .nav.scrolled{border-bottom-color:var(--line)}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:650;font-size:20px;letter-spacing:-.025em}
-.logo-mark{width:30px;height:30px;flex:none}
+.logo{display:inline-flex;align-items:center;min-height:24px;text-decoration:none;color:#0A0F1E} /* pack navy: stems + wordmark are currentColor */
+.logo-lockup{display:block;width:auto;height:28px;flex:none}
+@media (max-width:560px){.logo-lockup{height:26px}}
+@media (max-width:340px){.logo-lockup{height:22px}}
 .nav-links{display:flex;gap:30px;list-style:none;margin-left:auto}
 .nav-links a{display:block;padding:6px 0;text-decoration:none;font-size:15.5px;font-weight:500;color:var(--ink-2);border-bottom:1.5px solid transparent}
 .nav-links a:hover{color:var(--ink)}
@@ -299,6 +301,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 32px;font-size:15px}
 footer h2{font-size:14px;font-stretch:100%;letter-spacing:0;font-weight:600;color:var(--ink);margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:8px}
 footer a{text-decoration:none;color:var(--ink-2)}
+footer li a,.who dd a{display:inline-block;padding:4px 0;margin:-4px 0} /* 27px tap target, same layout */
 footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .foot-trades{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:baseline}
 .foot-trades h2{margin:0}
@@ -352,9 +355,13 @@ body.bizmodal-open{overflow:hidden}
   .hamburger{display:block}
   .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;padding:8px var(--gutter) 20px;background:var(--paper);border-bottom:1px solid var(--line)}
   .nav-open .nav-links{display:flex}
+  /* Scrim under the open menu: shows the page is behind it, and a tap on it
+     closes the menu (site.js). Absolute, not fixed: .nav's backdrop-filter
+     makes it the containing block either way. */
+  .nav-open::after{content:"";position:absolute;z-index:-1;top:100%;left:0;right:0;height:100vh;background:rgba(20,20,20,.38)}
   .nav-links a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
   .nav-links a.is-current{border-bottom-color:var(--line);color:var(--accent)}
-  .sec-head,.hero-grid,.closing-inner,.about-grid,.contact-grid,.flagship{grid-template-columns:1fr}
+  .sec-head,.hero-grid,.closing-inner,.about-grid,.contact-grid,.flagship{grid-template-columns:minmax(0,1fr)}
   .sec-head{align-items:start}
   .hero-visual{order:2}
   .tiers{grid-template-columns:1fr}
@@ -446,7 +453,7 @@ body.bizmodal-open{overflow:hidden}
 /* Form errors, written on the page next to the field. */
 .hint{font-weight:400;color:var(--ink-3)}
 .err{margin-top:2px;font-size:14px;font-weight:500;color:#A32019}
-.form [aria-invalid="true"]{border-color:#A32019}
+.form :is(input,select,textarea)[aria-invalid="true"]{border-color:#A32019}
 .choice.is-invalid legend{color:#A32019}
 
 @media (min-width:861px){

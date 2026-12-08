@@ -73,7 +73,10 @@ module.exports = async function run() {
       if (/^(https?:|mailto:|tel:|#)/.test(h)) continue;
       const f = h.split('#')[0].split('?')[0];
       if (!f) continue;
-      if (!fs.existsSync(path.normalize(path.join(dir, f)))) broken.push(p + ' -> ' + h);
+      // Root-absolute links (/contact/) resolve from the site root, folders to their index.html.
+      let file = path.normalize(f.startsWith('/') ? path.join(ROOT, f) : path.join(dir, f));
+      if (f.endsWith('/')) file = path.join(file, 'index.html');
+      if (!fs.existsSync(file)) broken.push(p + ' -> ' + h);
     }
     for (const im of r.document.querySelectorAll('img')) {
       const src = im.getAttribute('src') || '';

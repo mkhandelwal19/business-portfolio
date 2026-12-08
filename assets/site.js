@@ -54,9 +54,10 @@ if (nav && menuButton){
     menuButton.setAttribute('aria-expanded', 'true');
     overlayOpened(shutNav);
   });
-  // A tap anywhere outside the open menu closes it.
+  // A tap anywhere outside the open menu closes it. A tap on the scrim lands
+  // on the nav itself (the scrim is its ::after), so that closes it too.
   document.addEventListener('click', function(e){
-    if (nav.classList.contains('nav-open') && !nav.contains(e.target)) closeNav();
+    if (nav.classList.contains('nav-open') && (!nav.contains(e.target) || e.target === nav)) closeNav();
   });
   window.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeNav(); });
   window.addEventListener('resize', function(){ if (window.innerWidth > 860) closeNav(); });
@@ -69,13 +70,14 @@ if (nav && menuButton){
    ============================================ */
 (function router(){
   var VIEWS = ['home','work','services','pricing','about','contact'];
+  // Kept in step with build-routes.js ROUTES by test/routes.test.js.
   var TITLES = {
     home:     'Netloom — Websites for Indian Small Businesses',
-    work:     'Templates — Netloom',
-    services: 'Services — Netloom',
-    pricing:  'Pricing — Netloom',
-    about:    'About — Netloom',
-    contact:  'Contact — Netloom'
+    work:     'Website Templates for Indian Businesses — Netloom',
+    services: 'Website Design, Online Stores and Care — Netloom',
+    pricing:  'Website Prices in India, from ₹14,999 — Netloom',
+    about:    'About Netloom, a Website Studio for Local Businesses',
+    contact:  'Contact Netloom — Start Your Website'
   };
   if (!document.getElementById('main')) return;
 
@@ -167,15 +169,6 @@ if (nav && menuButton){
     show(v, { instant:true, silent:true });
   });
 
-  // 404.html stashes the requested path so a direct link or refresh lands on
-  // the right view instead of dropping the visitor on the home page.
-  var redirected = null;
-  try { redirected = sessionStorage.getItem('netloom:route'); } catch(err){}
-  if (redirected){
-    try { sessionStorage.removeItem('netloom:route'); } catch(err){}
-    history.replaceState({ view: pathToView(redirected) }, '', redirected);
-  }
-
   var start = pathToView(location.pathname);
   // Normalise /index.html and /work/index.html to / and /work in the address bar.
   // Keep the query and hash: the Meta Pixel loads async and reads fbclid from the
@@ -209,13 +202,41 @@ document.addEventListener('click', function(e){
   try { sessionStorage.setItem('nl_pkg', a.dataset.pkg); } catch(err){}
   if (form && form.elements.package) form.elements.package.value = a.dataset.pkg;
 });
+/* "Get mine" on a template lands here as /contact/?from=<template>[&biz=<name>].
+   Note the template in the message so the team knows what was looked at; the
+   3D flagships and the store are Premium builds, so preselect that. */
+var FROM = { restaurant:'Restaurant & Café', healthcare:'Clinic & Healthcare', salon:'Salon & Spa',
+  yoga:'Yoga & Fitness', commerce:'Online Store', ecommerce:'Online Store', boutique:'Boutique',
+  jewellery:'Jewellery', realestate:'Real Estate', 'jewellery-lux':'Jewellery 3D',
+  'boutique-lux':'Boutique 3D', 'realestate-lux':'Real Estate 3D' };
+var fromTpl = '';
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var biz = (qs.get('biz') || '').trim().slice(0, 40);
+  fromTpl = qs.get('from') || '';
+  try {
+    if (biz) sessionStorage.setItem('netloom:biz', biz);
+    if (/-lux$|commerce/.test(fromTpl) && !sessionStorage.getItem('nl_pkg')) sessionStorage.setItem('nl_pkg', 'premium');
+  } catch(err){}
+  // A business name is the visitor's, not analytics': drop it from the address
+  // before the Pixel loads and reads the URL. Keep from= and fbclid=.
+  if (qs.has('biz')){
+    qs.delete('biz');
+    var q = qs.toString();
+    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  }
+})();
 if (form){
-  form.elements._t.value = String(Date.now());
+  // Started, not sent: tells ads that bring readers apart from ads that bring nobody.
+  form.addEventListener('focusin', function(){ if (window.fbq) fbq('trackCustom', 'FormStart'); }, { once:true });
   try { var p = sessionStorage.getItem('nl_pkg'); if (p) form.elements.package.value = p; } catch(err){}
-  // A name typed into the hero preview starts the message, so it is not typed twice.
+  // A name typed into the hero preview, and the template they came from, start
+  // the message, so neither is typed twice.
   try {
     var b0 = sessionStorage.getItem('netloom:biz');
-    if (b0 && !form.elements.message.value) form.elements.message.value = b0 + '. ';
+    if (!form.elements.message.value)
+      form.elements.message.value = (b0 ? b0 + '. ' : '') +
+        (FROM[fromTpl] ? 'I liked the ' + FROM[fromTpl] + ' template. ' : '');
   } catch(err){}
 }
 var WA_SVG = '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>';
@@ -278,7 +299,10 @@ function setErr(name, msg){
     (radio ? box : c.parentNode).appendChild(p);
   }
   p.textContent = msg;
-  if (radio) box.classList.add('is-invalid'); else box.setAttribute('aria-invalid', 'true');
+  // A chip group is a radiogroup, so aria-invalid is valid on it; only its
+  // legend and this message turn red (site.css), not every chip.
+  box.setAttribute('aria-invalid', 'true');
+  if (radio) box.classList.add('is-invalid');
   box.setAttribute('aria-describedby', id);
 }
 function checkField(name){
@@ -316,6 +340,10 @@ if (form) form.addEventListener('submit', async function(e){
   if (firstBad){ control(firstBad).focus(); return; }
   btn.disabled = true;
   btn.textContent = 'Sending…';
+  // Time trap: how long the page has been open, in ms. performance.now() does
+  // not depend on the visitor's clock, so a phone set a minute fast is not
+  // mistaken for a bot. The Worker wants at least 4000.
+  form.elements._t.value = String(Math.round(performance.now()));
   success.classList.remove('show');
   error.classList.remove('show');
   try {
@@ -325,15 +353,17 @@ if (form) form.addEventListener('submit', async function(e){
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
     });
     if (!res.ok) throw new Error('server error');
-    if (window.fbq) fbq('track', 'Lead');
     var out = await res.json().catch(function(){ return {}; });
-    if (out.ref){
-      var f = form.elements;
-      var txt = 'Hi Netloom, my enquiry reference is ' + out.ref + '. ' + f.name.value.trim() + ', ' + f.city.value + ' (' + f.type.value + ').';
-      success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. Next, we WhatsApp you within a few hours to book the 30-minute call. ' +
-        '<a class="wa-link" style="display:flex;justify-content:flex-start;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/' + window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(txt) + '">' +
-        WA_SVG + ' Continue on WhatsApp with this reference</a>';
-    }
+    // Only a reference proves the enquiry was mailed. The Worker answers its
+    // spam traps with a bare 200, so anything else gets the WhatsApp fallback
+    // rather than a success message for an enquiry nobody received.
+    if (!out.ref) throw new Error('no reference');
+    if (window.fbq) fbq('track', 'Lead');
+    var f = form.elements;
+    var txt = 'Hi Netloom, my enquiry reference is ' + out.ref + '. ' + f.name.value.trim() + ', ' + f.city.value + ' (' + f.type.value + ').';
+    success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. Next, we WhatsApp you within a few hours to book the 30-minute call. ' +
+      '<a class="wa-link" style="display:flex;justify-content:flex-start;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/' + window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(txt) + '">' +
+      WA_SVG + ' Continue on WhatsApp with this reference</a>';
     success.classList.add('show');
     btn.textContent = 'Sent';
     setTimeout(function(){ form.reset(); btn.disabled = false; btn.innerHTML = SEND_LABEL; }, 4000);

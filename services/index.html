@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Services — Netloom</title>
-<meta name="description" content="Website design, e-commerce, Google Business Profile and ongoing care for Indian local businesses. See how I work and what it costs." />
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<title>Website Design, Online Stores and Care — Netloom</title>
+<meta name="description" content="Website design, e-commerce, Google Business Profile and ongoing care for Indian local businesses. See how we work and what it costs." />
 
 <!-- Open Graph -->
-<meta property="og:title" content="Services — Netloom" />
-<meta property="og:description" content="See your new website before you pay a rupee. Published prices from ₹14,999, and everything registered in your name." />
+<meta property="og:title" content="Website Design, Online Stores and Care — Netloom" />
+<meta property="og:description" content="Website design, e-commerce, Google Business Profile and ongoing care for Indian local businesses. See how we work and what it costs." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_IN" />
 
@@ -17,6 +18,9 @@
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
+<!-- The CSP meta above switches off the preload scanner for the rest of the page, so the
+     body-end site.js would only be fetched when the parser reached it, and block first paint. -->
+<link rel="preload" href="/assets/site.js" as="script">
 
 <!-- Production meta -->
 <link rel="canonical" href="https://netloom.in/services/" />
@@ -29,10 +33,11 @@
 <meta property="og:url" content="https://netloom.in/services/" />
 <meta property="og:site_name" content="Netloom" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Services — Netloom" />
-<meta name="twitter:description" content="See your new website before you pay a rupee. Published prices from ₹14,999." />
+<meta name="twitter:title" content="Website Design, Online Stores and Care — Netloom" />
+<meta name="twitter:description" content="Website design, e-commerce, Google Business Profile and ongoing care for Indian local businesses. See how we work and what it costs." />
 <meta name="twitter:image" content="https://netloom.in/og-cover.png" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230A0F1E'/><path d='M31 24 L69 76' stroke='%23E0A94A' stroke-width='15'/><rect x='17' y='18' width='15' height='64' fill='%23F5F2EC'/><rect x='68' y='18' width='15' height='64' fill='%23F5F2EC'/><path d='M31 24 L45 43' stroke='%23E0A94A' stroke-width='15'/></svg>" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A0F1E'/><path d='M31 24 L69 76' stroke='%23C9A84C' stroke-width='15'/><rect x='17' y='18' width='15' height='64' fill='%23F4EFE6'/><rect x='68' y='18' width='15' height='64' fill='%23F4EFE6'/><path d='M31 24 L45 43' stroke='%23C9A84C' stroke-width='15'/></svg>" />
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <!-- ==================== SEARCH & ANALYTICS ====================
      Three values, pasted once each. Every one is inert while empty, so this
      ships safely before the accounts exist. Full steps: SEO_SETUP.md
@@ -69,17 +74,28 @@
    every WhatsApp link fires 'Contact' (site.js, applyConfig).
    Automatic advanced matching is deliberately OFF in Events Manager: turning it
    on would ship every enquirer's email and phone to Meta.
-   Meta's standard snippet, with one change: fbevents.js is inserted after the
-   first frame paints, not during parsing. A trace on 5 Dec 2026 (throttled
-   phone profile) showed it running ~1 s of script in the middle of parsing,
-   ahead of the first paint. The fbq stub still exists at once and queues
-   every call, so no event is lost; they send when the script lands. */
+   Meta's standard stub, but fbevents.js (~1 s of script on a throttled phone,
+   7 Dec 2026 lab) loads only once the page is usable: on the first tap,
+   scroll or key, or when the browser is idle after load (3 s at most). An ad
+   click (?fbclid=) loads it at once and also writes the _fbc click cookie
+   first, so attribution survives a route change before the script lands.
+   The stub queues every call meanwhile, so no event is lost. It loads only
+   on netloom.in itself: previews and localhost send nothing. autoConfig off
+   stops Meta auto-collecting button clicks and page metadata. */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];requestAnimationFrame(function(){
-setTimeout(function(){s.parentNode.insertBefore(t,s)},0)})}(window,
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+if(location.hostname!=='netloom.in')return;
+var done=0,go=function(){if(done++)return;t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)},
+c=new URLSearchParams(location.search).get('fbclid');
+if(c){b.cookie='_fbc=fb.1.'+Date.now()+'.'+encodeURIComponent(c)+';path=/;max-age=7776000;SameSite=Lax';go();return}
+['pointerdown','touchstart','keydown','scroll'].forEach(function(x){
+f.addEventListener(x,go,{once:!0,passive:!0,capture:!0})});
+f.addEventListener('load',function(){f.requestIdleCallback?
+f.requestIdleCallback(go,{timeout:3000}):setTimeout(go,3000)})}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '915791838024588');
 fbq('init', '915791838024588');
 fbq('track', 'PageView');
 </script>
@@ -160,60 +176,6 @@ fbq('track', 'PageView');
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "When do I pay?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nothing for the first call or for your homepage. If you want us to go ahead, half the price starts the rest of the build and the other half is due before the site goes live. UPI or bank transfer, with an invoice." }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I own the website after I pay?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, entirely. The domain and hosting are in your name from day one. The site files are handed over when the final payment clears. Nothing is held hostage, and nothing is registered in our name." }
-    },
-    {
-      "@type": "Question",
-      "name": "What about domain and hosting costs — are they extra?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Our prices cover design and development only. Domain registration runs roughly ₹800–₹1,200 per year, and hosting from nothing to about ₹700 a month: a simple site like ours often runs free, shared hosting costs ₹350–₹700. We set it all up, recommend the right provider for your budget, and walk you through renewals so you are never dependent on us." }
-    },
-    {
-      "@type": "Question",
-      "name": "How many rounds of changes do I get?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Two full rounds, agreed in writing before the first one starts. A third round, or a structural change such as new pages or a rethought layout, is quoted before we do it, so nothing is charged by surprise." }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to provide photos and content?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — your photos, your words, your story. Most owners already have good photos on their phone, and we will tell you exactly which ones work. We can write the copy for you if needed, quoted before we start. Real photos always outperform stock: customers trust what looks like the actual place." }
-    },
-    {
-      "@type": "Question",
-      "name": "What if I am not happy with the result?",
-      "acceptedAnswer": { "@type": "Answer", "text": "If the design is still not right after the two rounds of changes, we refund everything you have paid. It is written into the agreement before any work starts, so you never have to argue for it." }
-    },
-    {
-      "@type": "Question",
-      "name": "Will my website rank on Google?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Every site ships with on-page SEO as standard — titles, descriptions, schema markup and image alt text — and from the Business pack up we set up your Google Business Profile so you appear on Maps. Organic rankings typically take 4–12 weeks depending on city and competition. We will tell you plainly what to expect in your niche rather than over-promise." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I update the website myself after launch?",
-      "acceptedAnswer": { "@type": "Answer", "text": "For most updates — new photos, changed hours, festival offers — just send them on WhatsApp. It is faster than any CMS. If you want full editorial control, we can build on a simple CMS instead. During the support period all changes are free; after that, each change is quoted before we make it, or a care plan covers them." }
-    },
-    {
-      "@type": "Question",
-      "name": "Which cities do you work in?",
-      "acceptedAnswer": { "@type": "Answer", "text": "All of them. Netloom works remotely with businesses anywhere in India — Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad, Jaipur and the smaller towns just the same. The first call is on Google Meet or WhatsApp video; everything after that runs through screen shares and chat. Nothing about the price changes with your postcode." }
-    }
-  ]
-}
-</script>
-
 <script>
 /* ============================================================
    SITE CONFIG  —  ⚠️  EDIT THESE LINES, NOTHING ELSE.
@@ -269,7 +231,7 @@ window.SITE_CONFIG = {
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 4.5h18A1.5 1.5 0 0 1 22.5 6v12a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 18V6A1.5 1.5 0 0 1 3 4.5zm.5 2.6V17.5h17V7.1l-7.9 5.6a1 1 0 0 1-1.2 0L3.5 7.1zm1.3-.6L12 11.6l7.2-5.1H4.8z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 1.5a7.5 7.5 0 0 0-7.5 7.5c0 5.6 7.5 13.5 7.5 13.5s7.5-7.9 7.5-13.5A7.5 7.5 0 0 0 12 1.5zm0 10.25A2.75 2.75 0 1 1 12 6.25a2.75 2.75 0 0 1 0 5.5z"/></symbol>
-  <symbol id="i-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0A0F1E"/><path d="M31 24 L69 76" stroke="#E0A94A" stroke-width="15"/><rect x="17" y="18" width="15" height="64" fill="#F5F2EC"/><rect x="68" y="18" width="15" height="64" fill="#F5F2EC"/><path d="M31 24 L45 43" stroke="#E0A94A" stroke-width="15"/></symbol>
+  <symbol id="i-lockup" viewBox="62 63.5 619 89"><g transform="translate(40.000 40.000) scale(1.360000)"><path d="M31 24 L69 76" stroke="#C9A84C" stroke-width="15" fill="none"/><rect x="17" y="18" width="15" height="64" fill="currentColor"/><rect x="68" y="18" width="15" height="64" fill="currentColor"/><path d="M31 24 L45 43" stroke="#C9A84C" stroke-width="15" fill="none"/></g><path fill="currentColor" transform="translate(224.000 146.300) scale(0.050000 -0.050000)" d="M140 0V1440H416L1042 480V1440H1318V0H1042L416 960V0Z"/><path fill="currentColor" transform="translate(303.300 146.300) scale(0.050000 -0.050000)" d="M642 -30Q476 -30 349.5 41.5Q223 113 151.5 238.5Q80 364 80 526Q80 703 150.0 834.0Q220 965 343.0 1037.5Q466 1110 626 1110Q796 1110 915.0 1030.0Q1034 950 1091.0 805.0Q1148 660 1131 464H862V564Q862 729 809.5 801.5Q757 874 638 874Q499 874 433.5 789.5Q368 705 368 540Q368 389 433.5 306.5Q499 224 626 224Q706 224 763.0 259.0Q820 294 850 360L1122 282Q1061 134 929.5 52.0Q798 -30 642 -30ZM284 464V666H1000V464Z"/><path fill="currentColor" transform="translate(366.000 146.300) scale(0.050000 -0.050000)" d="M788 0Q676 -21 568.5 -18.5Q461 -16 376.5 19.5Q292 55 248 134Q208 208 206.0 284.5Q204 361 204 458V1380H476V474Q476 411 477.5 360.5Q479 310 498 280Q534 223 613.0 218.0Q692 213 788 226ZM20 870V1080H788V870Z"/><path fill="currentColor" transform="translate(406.384 146.300) scale(0.050000 -0.050000)" d="M160 0V1470H432V0Z"/><path fill="currentColor" transform="translate(435.684 146.300) scale(0.050000 -0.050000)" d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z"/><path fill="currentColor" transform="translate(498.384 146.300) scale(0.050000 -0.050000)" d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z"/><path fill="currentColor" transform="translate(561.083 146.300) scale(0.050000 -0.050000)" d="M1440 0V638Q1440 745 1389.5 804.5Q1339 864 1250 864Q1193 864 1151.0 837.5Q1109 811 1085.5 763.5Q1062 716 1062 654L948 730Q948 841 1000.5 926.0Q1053 1011 1141.5 1058.5Q1230 1106 1338 1106Q1523 1106 1617.5 996.5Q1712 887 1712 710V0ZM138 0V1080H378V722H412V0ZM790 0V638Q790 745 739.5 804.5Q689 864 600 864Q515 864 463.5 805.5Q412 747 412 654L298 734Q298 840 351.0 924.0Q404 1008 493.5 1057.0Q583 1106 694 1106Q821 1106 902.5 1052.0Q984 998 1023.0 908.0Q1062 818 1062 710V0Z"/><path fill="#C9A84C" transform="translate(657.083 146.300) scale(0.050000 -0.050000)" d="M184 0V272H456V0Z"/></symbol>
 </svg>
 
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -277,16 +239,15 @@ window.SITE_CONFIG = {
 <!-- ==================== NAV ==================== -->
 <nav class="nav" id="nav" aria-label="Main">
   <a href="/" class="logo" data-route="home" aria-label="Netloom, home">
-    <svg class="logo-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-    <span>Netloom</span>
+    <svg class="logo-lockup" viewBox="0 0 619 89" width="195" height="28" aria-hidden="true" focusable="false"><use href="#i-lockup"/></svg>
   </a>
   <ul class="nav-links" id="site-menu">
-    <li><a href="/work" data-route="work">Templates</a></li>
-    <li><a href="/services" data-route="services">Services</a></li>
-    <li><a href="/pricing" data-route="pricing">Pricing</a></li>
-    <li><a href="/about" data-route="about">About</a></li>
-    <li><a href="/contact" data-route="contact">Contact</a></li>
-    <li class="nav-cta"><a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage</a></li>
+    <li><a href="/work/" data-route="work">Templates</a></li>
+    <li><a href="/services/" data-route="services">Services</a></li>
+    <li><a href="/pricing/" data-route="pricing">Pricing</a></li>
+    <li><a href="/about/" data-route="about">About</a></li>
+    <li><a href="/contact/" data-route="contact">Contact</a></li>
+    <li class="nav-cta"><a href="/contact/" data-route="contact" class="btn btn-primary">Start with my homepage</a></li>
     <li class="nav-cta-wa"><a href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a></li>
   </ul>
   <a class="nav-wa" href="https://wa.me/919999011395" target="_blank" rel="noopener" data-wa-msg="quick" aria-label="WhatsApp us"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -344,8 +305,8 @@ window.SITE_CONFIG = {
     <div>
       <p>We build your homepage first. If it is not right, you owe nothing.</p>
       <div class="closing-actions">
-        <a href="/contact" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
-        <a href="/pricing" data-route="pricing" class="btn btn-ghost">See the prices</a>
+        <a href="/contact/" data-route="contact" class="btn btn-primary">Start with my homepage <span aria-hidden="true">&rarr;</span></a>
+        <a href="/pricing/" data-route="pricing" class="btn btn-ghost">See the prices</a>
       </div>
     </div>
   </div>
@@ -359,19 +320,18 @@ window.SITE_CONFIG = {
     <div class="foot">
       <div>
         <a href="/" data-route="home" class="logo" aria-label="Netloom, home">
-          <svg class="logo-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-          <span>Netloom</span>
+          <svg class="logo-lockup" viewBox="0 0 619 89" width="195" height="28" aria-hidden="true" focusable="false"><use href="#i-lockup"/></svg>
         </a>
         <p>Websites for Indian shops, clinics and restaurants. Founded by Mayank Khandelwal, working remotely across India.</p>
       </div>
       <div>
         <h2>Netloom</h2>
         <ul>
-          <li><a href="/work" data-route="work">Templates</a></li>
-          <li><a href="/services" data-route="services">Services</a></li>
-          <li><a href="/pricing" data-route="pricing">Pricing</a></li>
-          <li><a href="/about" data-route="about">About</a></li>
-          <li><a href="/contact" data-route="contact">Contact</a></li>
+          <li><a href="/work/" data-route="work">Templates</a></li>
+          <li><a href="/services/" data-route="services">Services</a></li>
+          <li><a href="/pricing/" data-route="pricing">Pricing</a></li>
+          <li><a href="/about/" data-route="about">About</a></li>
+          <li><a href="/contact/" data-route="contact">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -445,7 +405,7 @@ window.SITE_CONFIG = {
       <div class="bizmodal-note">A real template, running live. We build yours with your own photos and prices, and you see it before you pay.</div>
       <div class="bizmodal-actions">
         <a class="btn btn-ghost" id="bizModalOpen" target="_blank" rel="noopener">Open full <span aria-hidden="true">&#8599;</span></a>
-        <a class="btn btn-primary" href="/contact" data-route="contact" data-bizmodal-close>Start with my homepage</a>
+        <a class="btn btn-primary" href="/contact/" data-route="contact" data-bizmodal-close>Start with my homepage</a>
       </div>
     </div>
   </div>

@@ -129,7 +129,7 @@ clinic.
 **Practitioner photographs must be the actual practitioners.** A stock
 portrait under "Dr. A. Sen, Senior Consultant" asserts a professional
 identity that does not exist. Five pages were deleted from this repo for
-exactly this — see `LICENCES.md` §2. If a doctor will not be photographed,
+exactly this — see `outreach/asset-provenance.md` §2 in the netloom repo. If a doctor will not be photographed,
 run the bio without a photo. It looks fine.
 
 What to shoot:

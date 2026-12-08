@@ -29,7 +29,7 @@ import {
 
 import { handleOrder, handleVerify, handleWebhook } from './commerce.js';
 import { handleWa } from './wa.js';
-import { leadRef, score } from './lead.js';
+import { leadRef, score, humanPace } from './lead.js';
 import { DurableObject } from 'cloudflare:workers';
 
 /* The WhatsApp bot's state (see wa.js), behind the get/put/delete calls wa.js
@@ -284,11 +284,12 @@ export default {
       timeline: oneLine(esc(f.timeline))
     };
 
-    /* Time trap. The page stamps _t when it loads; a person needs well over
-       four seconds to answer this form. Missing or too fast means a script, and
-       like the honeypot it gets a quiet 200 so it has nothing to adapt to. */
-    const age = Date.now() - Number(f._t);
-    if (!(age >= 4000)) return json({ ok: true }, 200, head);
+    /* Time trap. _t is how long the page had been open when the form was sent,
+       in ms (performance.now(), so the visitor's clock cannot skew it); a person
+       needs well over four seconds to answer this form. Missing or too fast
+       means a script, and like the honeypot it gets a quiet 200 (no ref), so it
+       has nothing to adapt to; the page shows its WhatsApp fallback for that. */
+    if (!humanPace(f._t)) return json({ ok: true }, 200, head);
 
     if (!d.name || !d.email || !d.city || !d.package || !d.type || !d.message || !d.phone) {
       return json({ error: 'missing required fields' }, 422, head);

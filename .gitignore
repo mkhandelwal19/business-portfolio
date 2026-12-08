@@ -56,3 +56,10 @@ outreach/nextgen-product-plan.md
 
 # Impeccable critique snapshots are internal review notes; this repo is public.
 .impeccable/critique/
+
+# Internal handoff notes and the asset provenance tracker (open risks). Public credits are LICENCES.md.
+NEXT_SESSION.md
+outreach/asset-provenance.md
+
+# Pages artifact, built by build-site.js in CI.
+_site/

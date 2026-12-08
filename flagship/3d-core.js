@@ -49,7 +49,11 @@
 window.Netloom3D = (function () {
   'use strict';
 
-  var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.147.0/three.min.js';
+  /* Self-hosted (7 Dec 2026) so a template makes no third-party requests.
+     Byte-identical to cdnjs three.js 0.147.0 three.min.js (MIT), sha384
+     vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C. */
+  var THREE_SRC = '/flagship/three.min.js';
+  var THREE_KB = 150;   /* gzipped, as the opt-in button says */
 
   /* ── The load gate ─────────────────────────────────────────────────────────
      three.js is ~600 KB, which is real money on an Indian mobile data plan.
@@ -141,15 +145,78 @@ window.Netloom3D = (function () {
      page: a flagship that half-loads should look like a flagship that chose
      not to load. */
   function boot(onReady, onSkip) {
-    if (!shouldLoad()) { if (onSkip) onSkip('gated'); return; }
+    if (!webglOK()) { if (onSkip) onSkip('gated'); return; }
     if (window.THREE) { safely(onReady, onSkip); return; }
+    /* Save-Data or 2G: ask, with the size, instead of quietly withholding a
+       model the visitor would never learn exists. */
+    if (thinPipe()) { optIn(function () { load(onReady, onSkip); }); if (onSkip) onSkip('gated'); return; }
+    /* Otherwise the page and its poster come first; the 600 KB library loads
+       once the page has finished loading and the browser is idle (at most
+       two seconds later), or at once if the visitor reaches for the model. */
+    whenReady(function () { load(onReady, onSkip); });
+  }
 
+  function whenReady(fn) {
+    var done = false, EV = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+    function go() {
+      if (done) return;
+      done = true;
+      EV.forEach(function (e) { window.removeEventListener(e, go, true); });
+      fn();
+    }
+    EV.forEach(function (e) { window.addEventListener(e, go, { capture: true, passive: true }); });
+    function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(go, { timeout: 2000 }); }
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+  }
+
+  /* The stage the first hidden canvas sits in: where a status chip or the
+     opt-in button goes. Every flagship stage is position:relative. */
+  function firstStage() {
+    var c = document.querySelector('canvas[hidden]');
+    return c && c.parentNode;
+  }
+  function chip(text, cls) {
+    var stage = firstStage();
+    if (!stage) return null;
+    chipStyles();
+    var el = document.createElement(cls === 'n3d-optin' ? 'button' : 'span');
+    el.className = 'n3d-chip ' + (cls || '');
+    if (el.tagName === 'BUTTON') el.type = 'button';
+    el.textContent = text;
+    stage.appendChild(el);
+    return el;
+  }
+  function optIn(go) {
+    var b = chip('Load the 3D view (~' + THREE_KB + ' KB)', 'n3d-optin');
+    if (b) b.addEventListener('click', function () { b.remove(); go(); });
+  }
+
+  function load(onReady, onSkip) {
+    var status = chip('3D · loading');
+    function clear() { if (status) status.remove(); }
     var s = document.createElement('script');
     s.src = THREE_SRC;
     s.async = true;
-    s.onerror = function () { if (onSkip) onSkip('cdn'); };
-    s.onload = function () { safely(onReady, onSkip); };
+    s.onerror = function () { clear(); if (onSkip) onSkip('cdn'); };
+    s.onload = function () { clear(); safely(onReady, onSkip); };
     document.head.appendChild(s);
+  }
+
+  /* Chip and button styles, injected once so the three pages need no edit.
+     Colours come from each page's own --gold/--muted where it has them. */
+  var chipCSS = false;
+  function chipStyles() {
+    if (chipCSS) return;
+    chipCSS = true;
+    var css = '.n3d-chip{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:3;' +
+      'font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;' +
+      'color:var(--muted,#9a9184);white-space:nowrap;pointer-events:none}' +
+      '.n3d-optin{pointer-events:auto;cursor:pointer;padding:12px 18px;border-radius:99px;' +
+      'border:1px solid currentColor;background:rgba(0,0,0,.35);color:var(--gold,#d9b65f);letter-spacing:.12em}' +
+      '.n3d-optin:focus-visible{outline:2px solid var(--gold,#d9b65f);outline-offset:3px}';
+    var st = document.createElement('style');
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
   }
 
   function safely(onReady, onSkip) {
@@ -901,7 +968,21 @@ window.Netloom3D = (function () {
     // Must come off [hidden] before the first resize(): a display:none canvas
     // measures 0x0 and the renderer would come up one pixel square.
     canvas.hidden = false;
-    if (fallbackEl) fallbackEl.style.display = 'none';
+    /* The ornament is the poster: both sit in the same box, so the model
+       crossfades in over it with no jump, then the ornament is removed. */
+    var still = reducedMotion();
+    canvas.style.opacity = still ? '1' : '0';
+    if (!still) {
+      canvas.style.transition = 'opacity .6s ease';
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        canvas.style.opacity = '1';
+        if (fallbackEl) {
+          fallbackEl.style.transition = 'opacity .6s ease';
+          fallbackEl.style.opacity = '0';
+          setTimeout(function () { fallbackEl.style.display = 'none'; }, 650);
+        }
+      }); });
+    } else if (fallbackEl) fallbackEl.style.display = 'none';
 
     var renderer = new T.WebGLRenderer({
       canvas: canvas, antialias: tier() > 0, alpha: true, powerPreference: 'high-performance'

@@ -21,28 +21,28 @@ const ROUTES = [
   {
     view: 'work',
     label: 'Templates',
-    title: 'Templates — Netloom',
+    title: 'Website Templates for Indian Businesses — Netloom',
     desc: 'Eight industry website templates you can open and test right now — restaurants, clinics, salons, boutiques, yoga, jewellery, online stores and real estate.'
   },
   {
     view: 'about',
-    title: 'About — Netloom',
+    title: 'About Netloom, a Website Studio for Local Businesses',
     desc: 'Netloom is Mayank Khandelwal’s studio, building websites for local businesses across India — Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune and beyond. No payment until you have seen your homepage.'
   },
   {
     view: 'services',
-    title: 'Services — Netloom',
-    desc: 'Website design, e-commerce, Google Business Profile and ongoing care for Indian local businesses. See how I work and what it costs.'
+    title: 'Website Design, Online Stores and Care — Netloom',
+    desc: 'Website design, e-commerce, Google Business Profile and ongoing care for Indian local businesses. See how we work and what it costs.'
   },
   {
     view: 'pricing',
-    title: 'Pricing — Netloom',
+    title: 'Website Prices in India, from ₹14,999 — Netloom',
     desc: 'Published starting prices: Starter from ₹14,999, Business from ₹24,999, Premium from ₹44,999, custom builds from ₹99,999. Your price is fixed in writing before work starts, with a full refund if the design is not right.'
   },
   {
     view: 'contact',
-    title: 'Contact — Netloom',
-    desc: 'Tell me about your shop and I will reply within a few hours. WhatsApp is fastest.'
+    title: 'Contact Netloom — Start Your Website',
+    desc: 'Tell us about your business and we reply within a few hours, with the first call free. WhatsApp is fastest.'
   }
 ];
 
@@ -102,6 +102,23 @@ function keepOnlyView (html, view) {
   return html.slice(0, openAt + OPEN.length) + '\n' + kept + '\n' + html.slice(closeAt);
 }
 
+/* FAQPage JSON-LD built from the visible #faq, so the schema cannot drift
+   from the answers on the page (a hand-kept copy in <head> already had). */
+function faqJsonLd (html) {
+  const at = html.indexOf('<section id="faq"');
+  const end = html.indexOf('</section>', at);
+  const text = s => s.replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&ndash;/g, '–').replace(/&rarr;/g, '→').replace(/&amp;/g, '&')
+    .replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+  const qa = at < 0 ? [] : [...html.slice(at, end).matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(m => ({ '@type': 'Question', name: text(m[1]), acceptedAnswer: { '@type': 'Answer', text: text(m[2]) } }));
+  if (!qa.length) throw new Error('No questions in <section id="faq"> — did the markup change?');
+  return '<script type="application/ld+json">\n' +
+    JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa }, null, 2) +
+    '\n</script>\n';
+}
+
 function buildRoute (src, route) {
   let out = src;
   const title = escapeAttr(route.title);
@@ -128,6 +145,14 @@ function buildRoute (src, route) {
     `<meta name="twitter:title" content="${title}" />`
   );
   out = out.replace(
+    /<meta property="og:description" content="[^"]*" \/>/,
+    `<meta property="og:description" content="${desc}" />`
+  );
+  out = out.replace(
+    /<meta name="twitter:description" content="[^"]*" \/>/,
+    `<meta name="twitter:description" content="${desc}" />`
+  );
+  out = out.replace(
     /<link rel="canonical" href="https:\/\/netloom\.in\/" \/>/,
     `<link rel="canonical" href="${url}" />`
   );
@@ -135,6 +160,9 @@ function buildRoute (src, route) {
     /<meta property="og:url" content="https:\/\/netloom\.in\/" \/>/,
     `<meta property="og:url" content="${url}" />`
   );
+
+  // FAQ rich results belong where the questions are shown, and that is /contact/.
+  if (route.view === 'contact') out = out.replace('</head>', faqJsonLd(out) + '</head>');
 
   // ── Keep only this route's view, then make it the active one ──
   out = keepOnlyView(out, route.view);

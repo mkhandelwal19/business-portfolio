@@ -50,11 +50,9 @@ body::after{
   background:rgba(10,15,30,0.78); backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line-soft);
 }
-.pnav a.logo{
-  font-family:var(--f-serif); font-size:20px; font-weight:600;
-  display:inline-flex; gap:10px; align-items:center;
-}
-.pnav a.logo em{color:var(--gold); font-style:normal}
+.pnav a.logo{display:inline-flex; align-items:center; min-height:24px; color:#F4EFE6} /* pack ivory on dark */
+.pnav a.logo svg{display:block; width:auto; height:24px}
+@media (max-width:340px){ .pnav a.logo svg{height:20px} }
 .pnav .back{
   font-family:var(--f-mono); font-size:11px; letter-spacing:0.2em;
   text-transform:uppercase; color:var(--ivory-dim);
@@ -83,7 +81,7 @@ body::after{
 .p-hero-inner{position:relative; z-index:2}
 .p-tag{
   display:inline-flex; align-items:center; gap:10px;
-  font-family:var(--f-mono); font-size:10px; letter-spacing:0.24em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:0.24em;
   text-transform:uppercase; color:var(--gold);
   padding:7px 14px; border:1px solid var(--line); border-radius:999px;
   background:rgba(10,15,30,0.4); margin-bottom:24px;
@@ -106,6 +104,7 @@ body::after{
 .p-meta-item{font-family:var(--f-mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase}
 .p-meta-item .k{color:var(--muted); display:block; margin-bottom:4px}
 .p-meta-item .v{color:var(--ivory)}
+.p-meta-item .v a,.p-foot a{display:inline-block; padding:4px 0; margin:-4px 0} /* 23px+ tap target, same layout */
 .p-ctas{display:inline-flex; gap:12px; flex-wrap:wrap}
 .btn{
   font-family:var(--f-sans); font-size:14px; font-weight:500;
@@ -152,6 +151,7 @@ body::after{
 .features{
   display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
 }
+.features-note{margin-top:24px; max-width:62ch; font-size:15px; line-height:1.6; color:var(--ivory-dim)}
 .feature{
   padding:32px 28px; border:1px solid var(--line-soft); border-radius:16px;
   background:linear-gradient(180deg, rgba(20,28,52,0.5), transparent);
@@ -178,7 +178,7 @@ body::after{
 }
 .gshot-label{
   position:absolute; bottom:12px; left:12px; right:12px; z-index:2;
-  font-family:var(--f-mono); font-size:10px; letter-spacing:0.18em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:0.18em;
   text-transform:uppercase; color:var(--ivory-dim);
   padding:8px 12px; background:rgba(10,15,30,0.7); backdrop-filter:blur(8px);
   border:1px solid var(--line-soft); border-radius:8px;
@@ -321,7 +321,7 @@ body::after{
 [data-layout="center"] .p-hero .p-visual{justify-self:center; margin-top:40px}
 [data-layout="center"] .p-meta{justify-content:center}
 [data-layout="center"] .p-ctas{justify-content:center}
-[data-layout="editorial"] .p-hero h1{font-size:clamp(48px,7vw,96px); letter-spacing:-0.02em}
+[data-layout="editorial"] .p-hero h1{font-size:clamp(40px,min(6vw,8.5vh),80px); letter-spacing:-0.02em} /* height-aware: CTA stays above the fold on 768px-tall laptops */
 [data-layout="editorial"] .results{grid-template-columns:1fr 1fr}
 [data-layout="wide"] .features{grid-template-columns:repeat(2,1fr); gap:32px}
 [data-layout="wide"] .feature{padding:44px 36px}
@@ -344,7 +344,7 @@ body::after{
   position:absolute; padding:10px 14px;
   background:rgba(10,15,30,0.85); backdrop-filter:blur(12px);
   border:1px solid var(--line); border-radius:12px;
-  font-family:var(--f-mono); font-size:10px; letter-spacing:0.18em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:0.18em;
   text-transform:uppercase; color:var(--gold);
   display:inline-flex; align-items:center; gap:8px;
   animation:floatY 4s ease-in-out infinite;
@@ -387,7 +387,7 @@ body::after{
   overflow:hidden; position:relative;
 }
 .demo-head{
-  padding:14px 18px; font-family:var(--f-mono); font-size:10px;
+  padding:14px 18px; font-family:var(--f-mono); font-size:11px;
   letter-spacing:0.22em; text-transform:uppercase; color:var(--gold);
   border-bottom:1px solid var(--line-soft);
   display:flex; align-items:center; gap:10px;
@@ -400,7 +400,7 @@ body::after{
 .ui-chip{
   display:inline-flex; align-items:center; gap:6px; padding:6px 12px;
   border:1px solid var(--line); border-radius:999px;
-  font-family:var(--f-mono); font-size:10px; letter-spacing:0.18em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:0.18em;
   text-transform:uppercase; color:var(--gold);
 }
 .ui-chip.solid{background:var(--gold); color:var(--bg); border-color:var(--gold)}
@@ -425,7 +425,7 @@ body::after{
   justify-content:flex-end; padding:12px; position:relative; overflow:hidden;
 }
 .ui-tile .n{font-size:12px; font-weight:500; z-index:1}
-.ui-tile .p{font-family:var(--f-mono); font-size:10px; color:var(--gold); z-index:1}
+.ui-tile .p{font-family:var(--f-mono); font-size:11px; color:var(--gold); z-index:1}
 .ui-tile svg{position:absolute; inset:0; width:100%; height:100%}
 
 /* Calendar grid */
@@ -444,7 +444,7 @@ body::after{
   padding:12px 16px; border:1px solid var(--line-soft); border-radius:10px;
   background:rgba(20,28,52,0.3); display:flex; justify-content:space-between; align-items:center;
 }
-.stat-pill .k{font-family:var(--f-mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ivory-dim)}
+.stat-pill .k{font-family:var(--f-mono); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ivory-dim)}
 .stat-pill .v{font-family:var(--f-serif); font-size:18px; color:var(--gold)}
 
 /* Swatch row */
@@ -602,7 +602,7 @@ body::after{
   position:absolute; left:20px; bottom:20px;
   padding:10px 16px; background:rgba(10,15,30,0.85);
   backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:10px;
-  font-family:var(--f-mono); font-size:10px; letter-spacing:0.2em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:0.2em;
   text-transform:uppercase; color:var(--gold); z-index:2;
   display:flex; align-items:center; gap:8px;
 }
@@ -629,7 +629,7 @@ body::after{
   position:absolute; padding:10px 14px;
   background:rgba(10,15,30,0.85); backdrop-filter:blur(12px);
   border:1px solid var(--line); border-radius:12px;
-  font-family:var(--f-mono); font-size:10px; letter-spacing:0.18em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:0.18em;
   text-transform:uppercase; color:var(--gold);
   display:inline-flex; align-items:center; gap:8px;
   animation:floatY 4s ease-in-out infinite;

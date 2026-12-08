@@ -61,8 +61,13 @@ module.exports = function run() {
      UMD build on cdnjs. r150+ warns and r160 dropped UMD entirely, so an
      unpinned URL breaks all three flagships at once, in production, with no
      local symptom. */
-  s.check(/three\.js\/0\.147\.0\/three\.min\.js/.test(core),
-    'three.js is pinned to the 0.147.0 UMD build');
+  // Self-hosted since 7 Dec 2026: the file must stay byte-identical to cdnjs 0.147.0.
+  const threeFile = path.join(ROOT, 'flagship', 'three.min.js');
+  const threeHash = fs.existsSync(threeFile) &&
+    require('crypto').createHash('sha384').update(fs.readFileSync(threeFile)).digest('base64');
+  s.check(/THREE_SRC = '\/flagship\/three\.min\.js'/.test(core) &&
+    threeHash === 'vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C',
+    'three.js is self-hosted and byte-identical to the pinned 0.147.0 UMD build');
   const pinnedInPages = FLAGSHIPS.filter(f =>
     /three\.js\/0\.147\.0/.test(fs.readFileSync(path.join(ROOT, f.dir, 'index.html'), 'utf8')));
   s.check(pinnedInPages.length === 0,

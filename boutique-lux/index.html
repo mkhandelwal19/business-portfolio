@@ -3,15 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin"><!-- ?biz= carries a prospect's business name: never send it on -->
 <!-- Demo site: fictional boutique. Must not be indexed as a real entity. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Sutra — Handloom, Kolkata</title>
 <meta name="description" content="Sutra — a flagship 3D handloom experience. See how a weave actually falls before you buy six yards of it.">
+<!-- Link preview for WhatsApp and social shares: says plainly this is a Netloom demo. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Netloom">
+<meta property="og:url" content="https://netloom.in/boutique-lux/">
+<meta property="og:title" content="Boutique in 3D, live demo by Netloom">
+<meta property="og:description" content="Fabric and drape rendered in real time. Open it on your phone and watch the saree move.">
+<meta property="og:image" content="https://netloom.in/boutique-lux/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D0A0C">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..600&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/assets/demo-fonts.css">
+<link rel="stylesheet" href="/assets/demo-icons.css">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230D0A0C'/><path d='M22 30 Q50 52 78 30' fill='none' stroke='%23C4675A' stroke-width='6' stroke-linecap='round'/><path d='M22 50 Q50 72 78 50' fill='none' stroke='%23C4675A' stroke-width='6' stroke-linecap='round' opacity='.7'/><path d='M22 70 Q50 92 78 70' fill='none' stroke='%23C4675A' stroke-width='6' stroke-linecap='round' opacity='.4'/></svg>">
 
 <style>
@@ -72,26 +81,29 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
   display:flex; align-items:center; gap:12px; padding:0 16px;
   background:rgba(8,6,7,.94); backdrop-filter:blur(14px) saturate(140%);
   border-bottom:1px solid var(--line);
-  font-family:var(--f-mono); font-size:10px; letter-spacing:.1em; color:var(--muted);
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; color:var(--muted);
 }
 .pb-badge{
   display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:99px;
   background:rgba(196,103,90,.14); border:1px solid var(--line); color:var(--madder-soft);
-  font-size:9px; letter-spacing:.14em; text-transform:uppercase;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
 }
 .pb-tagline a{ color:var(--madder-soft) }
+.pb-lockup{ display:inline-block; vertical-align:-1px; width:auto; height:11px; color:#F4EFE6 }
 .pb-spacer{ flex:1 }
 .pb-cta{
   display:inline-flex; align-items:center; gap:7px; height:25px; padding:0 13px;
   border-radius:99px; background:var(--madder); color:var(--cream);
-  font-size:10px; font-weight:700; letter-spacing:.06em; white-space:nowrap;
+  font-size:11px; font-weight:700; letter-spacing:.06em; white-space:nowrap;
 }
 .pb-biz{
-  display:inline-flex; padding:3px 9px; border-radius:99px;
+  display:inline-block; min-width:0; padding:3px 9px; border-radius:99px;
   background:rgba(196,103,90,.14); border:1px solid var(--line); color:var(--madder-soft);
-  font-size:9px; letter-spacing:.12em; text-transform:uppercase;
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  white-space:nowrap; max-width:34vw; overflow:hidden; text-overflow:ellipsis;
 }
 @media(max-width:640px){ .pb-tagline{ display:none } }
+@media(max-width:760px){ .pb-biz{ display:none } } /* the nav logo already shows the business name */
 
 /* ── Nav ── */
 .nav{
@@ -107,6 +119,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 .nav-logo{ font-family:var(--f-display); font-size:27px; letter-spacing:.02em }
 .nav-logo em{ color:var(--madder); font-style:normal }
 .nav-links{ display:flex; align-items:center; gap:30px; list-style:none }
+.nav-links a:where(:not(.nav-cta)){ display:inline-block; padding:4px 0; margin:-4px 0 }
 .nav-links a{ font-size:13px; color:var(--cream-dim); transition:color .3s }
 .nav-links a:hover{ color:var(--madder-soft) }
 .nav-cta{
@@ -129,7 +142,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
   }
   .nav-links.open{ max-height:70vh }
   .nav-links li{ padding:0 22px }
-  .nav-links a{ display:block; padding:16px 0; border-bottom:1px solid var(--line-soft) }
+  .nav-links a{ display:block; padding:16px 0; margin:0; border-bottom:1px solid var(--line-soft) }
   .nav-cta{ margin:14px 0; text-align:center; display:block }
 }
 
@@ -144,7 +157,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
   .hero{ grid-template-columns:1fr; min-height:auto; padding:calc(var(--nav-h) + var(--preview-h) + 26px) 22px 50px; gap:8px }
 }
 .eyebrow{
-  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.24em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.24em;
   text-transform:uppercase; color:var(--madder-soft);
 }
 .hero h1{ font-size:clamp(46px,7.2vw,92px); letter-spacing:-.02em; margin:20px 0 0 }
@@ -163,7 +176,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 .btn-ghost:hover{ border-color:var(--madder); color:var(--madder-soft) }
 .hero-meta{
   display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:44px;
-  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.15em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.15em;
   text-transform:uppercase; color:var(--muted);
 }
 .hero-meta .dot{ width:3px; height:3px; border-radius:50%; background:var(--madder-deep) }
@@ -183,7 +196,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 }
 .stage-hint{
   position:absolute; bottom:3%; left:50%; transform:translateX(-50%);
-  font-family:var(--f-mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
   color:var(--muted); white-space:nowrap; pointer-events:none;
   display:flex; align-items:center; gap:8px; opacity:0; transition:opacity .6s;
 }
@@ -198,7 +211,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 @media (prefers-reduced-motion: reduce){ .strip-track{ animation:none } }
 @keyframes slide{ to{ transform:translateX(-50%) } }
 .strip-item{
-  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.2em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.2em;
   text-transform:uppercase; color:var(--muted); display:inline-flex; align-items:center; gap:11px;
 }
 .strip-item i{ color:var(--madder-deep); font-size:11px }
@@ -226,7 +239,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 .look-fallback svg{ width:100%; height:auto; max-height:100% }
 .look-badge{
   position:absolute; top:14px; left:14px; z-index:3;
-  font-family:var(--f-mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
   padding:7px 13px; border-radius:99px; background:rgba(13,10,12,.82);
   border:1px solid var(--line); color:var(--madder-soft); backdrop-filter:blur(8px);
 }
@@ -251,7 +264,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
   border-radius:12px; overflow:hidden; margin-top:18px;
 }
 .weave{ background:var(--ink-2); padding:18px 16px }
-.weave-k{ font-family:var(--f-mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted) }
+.weave-k{ font-family:var(--f-mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted) }
 .weave-v{ font-family:var(--f-display); font-size:19px; color:var(--cream); margin-top:6px; line-height:1.15 }
 
 /* ── Split ── */
@@ -270,6 +283,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 .trust{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-soft); border-block:1px solid var(--line-soft) }
 @media(max-width:760px){ .trust{ grid-template-columns:repeat(2,1fr) } }
 .trust div{ background:var(--ink); padding:34px 26px; text-align:center }
+.trust div div{ padding:0 }
 .trust .n{ font-family:var(--f-display); font-size:34px; color:var(--madder-soft); line-height:1 }
 .trust .l{ font-size:12.5px; color:var(--muted); margin-top:8px }
 
@@ -277,7 +291,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 .enquire{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start }
 @media(max-width:940px){ .enquire{ grid-template-columns:1fr; gap:34px } }
 .field{ display:flex; flex-direction:column; gap:7px; margin-bottom:16px }
-.field label{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted) }
+.field label{ font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted) }
 .field input,.field select,.field textarea{
   background:var(--ink-2); border:1px solid var(--line-soft); border-radius:10px;
   padding:14px 16px; color:var(--cream); font-family:var(--f-sans); font-size:15px;
@@ -305,7 +319,8 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 @media(max-width:940px){ .footer{ padding:52px 22px 28px } }
 .footer-inner{ max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:44px }
 @media(max-width:860px){ .footer-inner{ grid-template-columns:1fr; gap:30px } }
-.footer h4{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:16px }
+.footer h4{ font-family:var(--f-mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:16px }
+.footer li a{ display:inline-block; padding:4px 0; margin:-4px 0 }
 .footer ul{ list-style:none; display:flex; flex-direction:column; gap:10px }
 .footer a{ color:var(--cream-dim); font-size:14px; transition:color .3s }
 .footer a:hover{ color:var(--madder-soft) }
@@ -321,6 +336,13 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 /* ── Reveal ── */
 .rv{ opacity:0; transform:translateY(20px); transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1) }
 .rv.in{ opacity:1; transform:none }
+/* The hero copy enters on its own, in CSS, so it paints with the first frame
+   instead of waiting for the scripts at the end of the page. */
+@keyframes rvIn{ from{ opacity:0; transform:translateY(20px) } }
+.hero .rv{ opacity:1; transform:none; transition:none; animation:rvIn .8s cubic-bezier(.2,.7,.3,1) both }
+.hero .rv:nth-child(2){ animation-delay:.08s } .hero .rv:nth-child(3){ animation-delay:.16s }
+.hero .rv:nth-child(4){ animation-delay:.24s } .hero .rv:nth-child(5){ animation-delay:.32s }
+@media (prefers-reduced-motion:reduce){ .hero .rv{ animation:none } }
 .rv[data-d="1"]{ transition-delay:.08s } .rv[data-d="2"]{ transition-delay:.16s }
 .rv[data-d="3"]{ transition-delay:.24s } .rv[data-d="4"]{ transition-delay:.32s }
 @media (prefers-reduced-motion: reduce){ .rv{ opacity:1; transform:none; transition:none } }
@@ -356,7 +378,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 }
 .gal-cap{
   position:absolute; left:14px; bottom:12px; z-index:2;
-  font-family:var(--f-mono); font-size:9px; letter-spacing:.16em;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.16em;
   text-transform:uppercase; color:#fff; opacity:.88;
 }
 @media(max-width:860px){
@@ -375,9 +397,9 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 
 <div class="preview-bar">
   <span class="pb-badge">Flagship demo</span>
-  <span class="pb-tagline">Built by <a href="../index.html">Netloom</a></span>
+  <span class="pb-tagline">Built by <a href="../index.html" aria-label="Netloom"><svg class="pb-lockup" viewBox="62 63.5 619 89" width="76" height="11" aria-hidden="true" focusable="false"><use href="/assets/brand/lockup.svg#lockup"/></svg></a></span>
   <span class="pb-spacer"></span>
-  <a class="pb-cta" href="../index.html#contact"><i class="fa-solid fa-bolt" style="font-size:9px"></i> Get mine</a>
+  <a class="pb-cta" href="/contact/?from=boutique-lux" target="_top"><i class="fa-solid fa-bolt" style="font-size:9px"></i> Get mine</a>
 </div>
 
 <nav class="nav" id="nav">
@@ -558,7 +580,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
 
 <!-- ══════════ ENQUIRE ══════════ -->
 <!-- ══════════ GALLERY ══════════ -->
-<section class="section" id="gallery" style="padding-top:0">
+<section class="section" id="gallery">
   <div class="section-head rv">
     <div class="eyebrow">The lookbook</div>
     <h2>Six yards, <em>worn</em>.</h2>
@@ -671,7 +693,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
         <li><a href="../index.html">Netloom</a></li>
         <li><a href="../jewellery-lux/index.html">Jewellery flagship</a></li>
         <li><a href="../realestate-lux/index.html">Property flagship</a></li>
-        <li><a href="../index.html#contact">Get one like this</a></li>
+        <li><a href="/contact/?from=boutique-lux" target="_top">Get one like this</a></li>
       </ul>
     </div>
   </div>
@@ -681,7 +703,7 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/919999011395?text=Hi%20Netloom%20%E2%80%94%20I%20saw%20the%20Sutra%20handloom%20flagship" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a class="wa" href="https://wa.me/919999011395?text=Hi%20Netloom%2C%20I%20saw%20the%20boutique%203D%20demo%20%28Sutra%29%20on%20netloom.in%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 
@@ -842,11 +864,35 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
       if (pb) pb.remove();
     }
     if (!biz) return;
+    // WhatsApp and Get mine carry the name, so nobody types it twice.
+    document.querySelectorAll('a.wa[href*="wa.me"]').forEach(function(a){
+      var parts = a.href.split('?text=');
+      var t = decodeURIComponent(parts[1] || '').replace(/ and would like to know more\.$/, ' and would like one for ' + biz + '.');
+      a.href = parts[0] + '?text=' + encodeURIComponent(t);
+    });
+    document.querySelectorAll('a[href^="/contact/?from="]').forEach(function(a){
+      a.setAttribute('href', a.getAttribute('href') + '&biz=' + encodeURIComponent(biz));
+    });
     var el = document.getElementById('navLogo');
     if (el){
       var em = el.querySelector('em');
       el.textContent = biz;
       if (em) el.appendChild(em);
+      fitName(el);
+    }
+    function fitName(el){
+      // A prospect's name can run to 40 characters: shrink it until it sits on
+      // one line, never below 60% of the template's size (past that it wraps).
+      var fit = function(){
+        el.style.fontSize = '';
+        var fs = parseFloat(getComputedStyle(el).fontSize), min = fs * .6, r = document.createRange();
+        if (!r.getBoundingClientRect) return; // the name still swaps, just unshrunk
+        r.selectNodeContents(el);
+        while (fs > min && r.getBoundingClientRect().height > fs * 1.9){ fs *= .93; el.style.fontSize = fs + 'px'; }
+      };
+      fit();
+      if (document.fonts) document.fonts.ready.then(fit);
+      addEventListener('resize', fit);
     }
     document.title = biz + ' — boutique preview by Netloom';
     var tag = document.querySelector('.pb-tagline');

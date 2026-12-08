@@ -80,10 +80,10 @@
         (EMBED ? '' :
         '<div class="preview-bar">' +
           '<span class="pb-badge">Premium demo</span>' +
-          '<span class="pb-tagline">Built by <a href="../index.html">Netloom</a></span>' +
+          '<span class="pb-tagline">Built by <a href="../index.html" aria-label="Netloom"><svg class="pb-lockup" viewBox="62 63.5 619 89" width="76" height="11" aria-hidden="true" focusable="false"><use href="/assets/brand/lockup.svg#lockup"/></svg></a></span>' +
           (BIZ ? '<span class="pb-badge" id="pbBiz"></span>' : '') +
           '<span class="pb-spacer"></span>' +
-          '<a class="pb-cta" href="../index.html#contact">' +
+          '<a class="pb-cta" href="/contact/?from=commerce" target="_top">' +
             '<i class="fa-solid fa-bolt" style="font-size:9px"></i> Get mine</a>' +
         '</div>'));
 
@@ -147,7 +147,7 @@
             '<li><a href="../index.html">Netloom</a></li>' +
             '<li><a href="../index.html#pricing">What this tier costs</a></li>' +
             '<li><a href="../jewellery-lux/index.html">3D flagship</a></li>' +
-            '<li><a href="../index.html#contact">Get one like this</a></li>' +
+            '<li><a href="/contact/?from=commerce" target="_top">Get one like this</a></li>' +
           '</ul></div>' +
         '</div>' +
         '<div class="foot-bottom">' +
@@ -165,8 +165,27 @@
        markup into the page. */
     var pill = document.getElementById('pbBiz');
     if (pill) pill.textContent = 'Previewing as ' + BIZ;
-    if (BIZ) document.title = BIZ + ' — store preview by Netloom';
+    if (BIZ) {
+      document.title = BIZ + ' — store preview by Netloom';
+      var brand = document.querySelector('.head .brand');
+      if (brand) fitName(brand);
+    }
     keepBiz();
+  }
+
+  /* A prospect's name can run to 40 characters: shrink it until it sits on
+     one line, never below 60% of the store's size (past that it wraps). */
+  function fitName(el) {
+    var fit = function () {
+      el.style.fontSize = '';
+      var fs = parseFloat(getComputedStyle(el).fontSize), min = fs * .6, r = document.createRange();
+      if (!r.getBoundingClientRect) return; // the name still swaps, just unshrunk
+      r.selectNodeContents(el);
+      while (fs > min && r.getBoundingClientRect().height > fs * 1.9) { fs *= .93; el.style.fontSize = fs + 'px'; }
+    };
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    addEventListener('resize', fit);
   }
 
   /* Toast, shared by every page that changes the cart. */

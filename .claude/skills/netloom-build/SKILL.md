@@ -109,7 +109,7 @@ image. The summary:
 3. **Record the source URL of every file in the site's `LICENCES.md` as you
    download it.** Not afterwards. This repo has 216 photographs with no
    recorded provenance and it is an open legal risk written up in
-   `LICENCES.md` at the repo root — do not create a second one.
+   `outreach/asset-provenance.md` here — do not create a second one.
 4. **Never present a stock face as a named person.** "Dr. Sen, Senior
    Consultant" over a stock portrait asserts a relationship that does not
    exist. Five pages were deleted from this repo for exactly that.
