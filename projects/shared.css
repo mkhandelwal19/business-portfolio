@@ -52,14 +52,22 @@ body::after{
 }
 .pnav a.logo{display:inline-flex; align-items:center; min-height:24px; color:#F4EFE6} /* pack ivory on dark */
 .pnav a.logo svg{display:block; width:auto; height:24px}
-@media (max-width:340px){ .pnav a.logo svg{height:20px} }
 .pnav .back{
   font-family:var(--f-mono); font-size:11px; letter-spacing:0.2em;
   text-transform:uppercase; color:var(--ivory-dim);
   display:inline-flex; align-items:center; gap:10px; padding:8px 14px;
   border:1px solid var(--line-soft); border-radius:999px; transition:all .3s;
+  white-space:nowrap; flex:none;
 }
 .pnav .back:hover{color:var(--gold); border-color:var(--gold)}
+/* The pill draws 35px tall; the tap area is 44. */
+.pnav .back{position:relative}
+.pnav .back::after{content:""; position:absolute; left:0; right:0; top:50%; height:44px; transform:translateY(-50%)}
+/* Phones: logo and back pill on one row down to 320. After .back, so they win. */
+@media (max-width:400px){ .pnav .back{letter-spacing:.1em; padding:8px 12px; gap:8px} }
+@media (max-width:380px){ .pnav a.logo svg{height:20px} }
+@media (max-width:352px){ .pnav .back i{display:none} }
+@media (max-width:340px){ .pnav .back{letter-spacing:.05em; padding:8px 10px} }
 
 /* HERO */
 .p-hero{
@@ -737,6 +745,7 @@ body::after{
 /* RESPONSIVE */
 @media (max-width:980px){
   .pnav{padding:14px 20px}
+  .pnav.scrolled{padding:10px 20px} /* the 40px desktop value outranked the line above */
   .p-hero{grid-template-columns:1fr; gap:48px; padding:110px 20px 60px; min-height:auto}
   .p-visual{justify-self:center; max-width:380px; transform:none; aspect-ratio:auto; min-height:300px;}
   .hero-art{ transform:none; }
@@ -769,3 +778,4 @@ body::after{
 .concept-bar strong{ color:#C9A84C }
 .concept-bar a{ color:#C9A84C; text-decoration:underline; text-underline-offset:2px }
 @media (max-width:600px){ .concept-bar{ font-size:12px; padding:10px 16px } }
+

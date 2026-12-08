@@ -67,9 +67,20 @@ module.exports = async function run() {
 
   // ── FormStart and the biz parameter ──
   {
+    // Note the address at the moment the Pixel's script is added: an ad click
+    // loads it at once, so the business name must already be gone by then.
+    let atPixel = null;
     const { window: w, document: d } = loadPage('index.html',
-      { url: 'https://netloom.in/contact/?from=restaurant&biz=Sharma%20Sweets&fbclid=AbC' });
+      { url: 'https://netloom.in/contact/?from=restaurant&biz=Sharma%20Sweets&fbclid=AbC',
+        stub: win => {
+          const ins = win.Node.prototype.insertBefore;
+          win.Node.prototype.insertBefore = function (n, ref) {
+            if (atPixel === null && /connect\.facebook\.net/.test(n.src || '')) atPixel = win.location.search;
+            return ins.call(this, n, ref);
+          };
+        } });
     s.check(w.location.search === '?from=restaurant&fbclid=AbC', 'biz is dropped from the address; from and fbclid stay');
+    s.check(atPixel === '?from=restaurant&fbclid=AbC', 'and it is gone before the Pixel loads (' + atPixel + ')');
     s.check(/^Sharma Sweets\. I liked the Restaurant/.test(d.getElementById('contactForm').elements.message.value),
       'and the business name still starts the message');
     const events = [];

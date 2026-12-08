@@ -13,6 +13,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { withCsp } = require('./csp');
 
 const ROOT  = __dirname;
 const SRC   = path.join(ROOT, 'index.html');
@@ -161,6 +162,11 @@ function buildRoute (src, route) {
     `<meta property="og:url" content="${url}" />`
   );
 
+  // The hero image preload serves the home page only.
+  const homeOnly = /<!-- HOME ONLY:[\s\S]*?-->\n<link [^>]*>\n/;
+  if (!homeOnly.test(out)) throw new Error('No HOME ONLY preload block in the head. Did the markup change?');
+  out = out.replace(homeOnly, '');
+
   // FAQ rich results belong where the questions are shown, and that is /contact/.
   if (route.view === 'contact') out = out.replace('</head>', faqJsonLd(out) + '</head>');
 
@@ -194,7 +200,13 @@ function main () {
     console.error('index.html not found at ' + SRC);
     process.exit(1);
   }
-  const src = fs.readFileSync(SRC, 'utf8');
+  // index.html is hand-edited, so its script hashes are refreshed here first.
+  const read = fs.readFileSync(SRC, 'utf8');
+  const src  = withCsp(read);
+  if (src !== read) {
+    fs.writeFileSync(SRC, src, 'utf8');
+    console.log('  ✓ index.html: Content-Security-Policy script hashes refreshed');
+  }
 
   if (!src.includes(`<title>${HOME_TITLE}</title>`)) {
     console.error('index.html title has changed — update HOME_TITLE in build-routes.js.');
@@ -206,7 +218,7 @@ function main () {
     const dir  = path.join(ROOT, route.view);
     const file = path.join(dir, 'index.html');
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(file, buildRoute(src, route), 'utf8');
+    fs.writeFileSync(file, withCsp(buildRoute(src, route)), 'utf8');
     console.log(`  ✓ /${route.view}/index.html`);
     written++;
   });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-SlBhbWZ35ARI6WHdVIPq1yTFsI38IACnaaen47WE4WU=' 'sha256-XaDYwvf5vQSyur+PrnQtdN1Pf4FpKjdr4HcLk73yFos=' 'sha256-ot14ga7Uaou8MLW4gVYLascMF7NWFlaOqaprsh32Jxg=' https://static.cloudflareinsights.com https://connect.facebook.net">
 <title>About Netloom, a Website Studio for Local Businesses</title>
 <meta name="description" content="Netloom is Mayank Khandelwal’s studio, building websites for local businesses across India — Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune and beyond. No payment until you have seen your homepage." />
 
@@ -82,6 +82,13 @@
    The stub queues every call meanwhile, so no event is lost. It loads only
    on netloom.in itself: previews and localhost send nothing. autoConfig off
    stops Meta auto-collecting button clicks and page metadata. */
+/* First, ?biz= (a name typed into the hero preview) is the visitor's, not
+   Meta's: keep it for the contact form (site.js), then drop it from the
+   address before an ad click can load the Pixel and read the URL. */
+(function(q){var b=(q.get('biz')||'').trim().slice(0,40);if(!q.has('biz'))return;
+try{if(b)sessionStorage.setItem('netloom:biz',b)}catch(x){}
+q.delete('biz');q=q.toString();
+history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)})(new URLSearchParams(location.search));
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
@@ -326,11 +333,11 @@ window.SITE_CONFIG = {
       <div>
         <h2>Live templates</h2>
         <ul>
+          <li><a href="/commerce/index.html" data-demo="/commerce/index.html">Online store</a></li>
           <li><a href="/restaurant/index.html" data-demo="/restaurant/index.html">Restaurant</a></li>
           <li><a href="/healthcare/index.html" data-demo="/healthcare/index.html">Clinic</a></li>
           <li><a href="/salon/index.html" data-demo="/salon/index.html">Salon</a></li>
           <li><a href="/yoga/index.html" data-demo="/yoga/index.html">Yoga</a></li>
-          <li><a href="/commerce/index.html" data-demo="/commerce/index.html">Online store</a></li>
           <li><a href="/jewellery-lux/index.html" data-demo="/jewellery-lux/index.html">Jewellery, 3D</a></li>
           <li><a href="/boutique-lux/index.html" data-demo="/boutique-lux/index.html">Boutique, 3D</a></li>
           <li><a href="/realestate-lux/index.html" data-demo="/realestate-lux/index.html">Real estate, 3D</a></li>
@@ -354,6 +361,7 @@ window.SITE_CONFIG = {
       </ul>
       <h2>Websites by trade</h2>
       <ul>
+        <li><a href="/ecommerce-website-development/">Online stores</a></li>
         <li><a href="/website-design-for-restaurants/">Restaurants &amp; cafes</a></li>
         <li><a href="/website-design-for-clinics/">Clinics &amp; dentists</a></li>
         <li><a href="/website-design-for-salons/">Salons &amp; spas</a></li>
@@ -361,7 +369,6 @@ window.SITE_CONFIG = {
         <li><a href="/website-design-for-boutiques/">Boutiques &amp; labels</a></li>
         <li><a href="/website-design-for-jewellers/">Jewellers</a></li>
         <li><a href="/website-design-for-real-estate/">Real estate</a></li>
-        <li><a href="/ecommerce-website-development/">Online stores</a></li>
       </ul>
     </div>
     <div class="foot-bottom">

@@ -185,9 +185,10 @@ p{ color:var(--cream-dim) }
     flex-direction:column; gap:0; align-items:stretch;
     background:rgba(11,9,6,.98); backdrop-filter:blur(20px);
     border-bottom:1px solid var(--line);
-    max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.2,.7,.3,1);
+    max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.2,.7,.3,1), visibility 0s .4s;
+    visibility:hidden; /* closed, its links leave the tab order too */
   }
-  .nav-links.open{ max-height:80vh }
+  .nav-links.open{ max-height:80vh; visibility:visible; transition:max-height .4s cubic-bezier(.2,.7,.3,1) }
   .nav-links li{ border-bottom:1px solid var(--line-soft) }
   .nav-links a{ display:block; padding:16px 22px; font-size:15px }
   .nav-cta{ margin:16px 22px; text-align:center }

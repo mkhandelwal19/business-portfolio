@@ -17,6 +17,7 @@
 const fs   = require('fs');
 const path = require('path');
 const { lockup, FAVICON } = require('./brand');
+const { withCsp } = require('./csp');
 
 const ROOT = __dirname;
 const ORIGIN = 'https://netloom.in';
@@ -95,14 +96,14 @@ const GUIDES = [
     ],
 
     related: [
+      ['/ecommerce-website-development/', 'Online stores'],
       ['/website-design-for-restaurants/', 'Restaurants & cafes'],
       ['/website-design-for-clinics/', 'Clinics & dentists'],
       ['/website-design-for-salons/', 'Salons & spas'],
       ['/website-design-for-yoga-studios/', 'Yoga & fitness'],
       ['/website-design-for-boutiques/', 'Boutiques & labels'],
       ['/website-design-for-jewellers/', 'Jewellers'],
-      ['/website-design-for-real-estate/', 'Real estate'],
-      ['/ecommerce-website-development/', 'Online stores']
+      ['/website-design-for-real-estate/', 'Real estate']
     ]
   }
 ];
@@ -347,7 +348,7 @@ function main () {
   GUIDES.forEach(g => {
     const dir = path.join(ROOT, g.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), build(g), 'utf8');
+    fs.writeFileSync(path.join(dir, 'index.html'), withCsp(build(g)), 'utf8');
     console.log(`  ✓ /${g.slug}/`);
   });
   console.log(`\n${GUIDES.length} guide generated.`);

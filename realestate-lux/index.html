@@ -137,9 +137,10 @@ h1,h2,h3,h4{ font-family:var(--f-display); font-weight:400; line-height:1.08 }
     flex-direction:column; gap:0; align-items:stretch;
     background:rgba(11,14,19,.98); backdrop-filter:blur(20px);
     border-bottom:1px solid var(--line-soft);
-    max-height:0; overflow:hidden; transition:max-height .4s;
+    max-height:0; overflow:hidden; transition:max-height .4s, visibility 0s .4s;
+    visibility:hidden; /* closed, its links leave the tab order too */
   }
-  .nav-links.open{ max-height:70vh }
+  .nav-links.open{ max-height:70vh; visibility:visible; transition:max-height .4s }
   .nav-links li{ padding:0 22px }
   .nav-links a{ display:block; padding:16px 0; margin:0; border-bottom:1px solid var(--line-soft) }
   .nav-cta{ margin:14px 0; text-align:center; display:block }

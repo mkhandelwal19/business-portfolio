@@ -98,6 +98,40 @@ module.exports = function run() {
   s.check(odd.length === 0 && absent.length === 0, 'Starter 14,999 / Business 24,999 / Premium 44,999 / Custom 99,999 agree across ' +
     SOURCES.length + ' sources' + (odd.length || absent.length ? ' (' + odd.concat(absent).slice(0, 6).join(', ') + ')' : ''));
 
+  // ── Content-Security-Policy: current hashes, and nothing inline it would block ──
+  {
+    const { policy, META } = require('../csp');
+    const want = html.filter(f => /^(index\.html|(work|services|pricing|about|contact|website-design-for-[a-z-]+|ecommerce-website-development|website-cost-in-india)\/index\.html)$/.test(f));
+    const missing = [], stale = [], inline = [];
+    for (const f of want) {
+      const src = read(f), m = src.match(META);
+      if (!m) { missing.push(f); continue; }
+      if (!m[0].includes('content="' + policy(src) + '"')) stale.push(f);
+      const markup = src.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+      if (/<[a-z][^>]*\son[a-z]+\s*=|href="javascript:/i.test(markup)) inline.push(f);
+    }
+    s.check(want.length >= 15 && !missing.length, want.length + ' studio, trade and guide pages carry a script-src policy' +
+      (missing.length ? ' (missing: ' + missing.join(', ') + ')' : ''));
+    s.check(!stale.length, 'each policy hashes exactly the inline scripts on its page (npm run build refreshes them)' +
+      (stale.length ? ' — STALE: ' + stale.join(', ') : ''));
+    s.check(!inline.length, 'no inline event handlers or javascript: links, which the policy would block' +
+      (inline.length ? ' (' + inline.join(', ') + ')' : ''));
+  }
+
+  // ── the hero image preload is the home page's alone ──
+  const PRELOAD = /<link rel="preload" as="image"[^>]*commerce-m\.avif/;
+  s.check(PRELOAD.test(read('index.html')) &&
+    ['work', 'services', 'pricing', 'about', 'contact'].every(r => !PRELOAD.test(read(r + '/index.html'))),
+    'the hero image preload is on the home page and on no route page');
+
+  // ── one nav breakpoint: the CSS that shows the menu button and the JS that closes the menu agree ──
+  {
+    const css = read('assets/site.css'), js = read('assets/site.js');
+    const cssAt = (css.match(/@media \(max-width:(\d+)px\)\{[^@]*?\.hamburger\{display:block\}/) || [])[1];
+    const jsAt  = (js.match(/innerWidth > (\d+)\) closeNav\(\)/) || [])[1];
+    s.check(cssAt && cssAt === jsAt, 'nav breakpoint: CSS shows the menu button at ' + cssAt + 'px and below; site.js closes the menu above ' + jsAt);
+  }
+
   // ── byte budgets (uncompressed, on disk; about 15% over 7 Dec 2026) ──
   const KB = f => fs.statSync(path.join(ROOT, f)).size / 1024;
   const sum = (dir, re) => fs.readdirSync(path.join(ROOT, dir)).filter(x => re.test(x)).reduce((a, x) => a + KB(dir + '/' + x), 0);

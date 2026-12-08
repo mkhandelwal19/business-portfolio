@@ -898,8 +898,10 @@ window.Netloom3D = (function () {
      it by setting --n3-* on any ancestor; the defaults are deliberately neutral
      so a page that sets nothing still looks intentional. */
   var CTL_CSS =
-    '.n3-ctl{position:absolute;right:12px;bottom:12px;z-index:5;display:flex;' +
-    'flex-direction:column;gap:6px;opacity:0;transform:translateY(6px);' +
+    /* Top right: the bottom edge belongs to each page's centred hint and
+       caption bars, and on a phone the column used to cover their last word. */
+    '.n3-ctl{position:absolute;right:12px;top:12px;z-index:5;display:flex;' +
+    'flex-direction:column;gap:6px;opacity:0;transform:translateY(-6px);' +
     'transition:opacity .45s ease,transform .45s ease}' +
     '.n3-ctl.n3-on{opacity:1;transform:none}' +
     '.n3-btn{width:34px;height:34px;padding:0;display:grid;place-items:center;' +
@@ -922,7 +924,10 @@ window.Netloom3D = (function () {
     'color:var(--n3-ink,rgba(255,255,255,.72));' +
     'opacity:0;transition:opacity .3s}' +
     '.n3-zoom.n3-on{opacity:1}' +
-    '@media(max-width:640px){.n3-btn{width:40px;height:40px}.n3-btn svg{width:17px;height:17px}}' +
+    '@media(max-width:640px){.n3-btn{width:40px;height:40px}.n3-btn svg{width:17px;height:17px}' +
+    /* On a phone the first screen ends inside the hero stage, where the
+       floating WhatsApp button sits bottom right. Its top left is empty. */
+    '#heroStage .n3-ctl{right:auto;left:12px}}' +
     '@media(prefers-reduced-motion:reduce){.n3-ctl,.n3-btn,.n3-zoom{transition:none}}';
 
   var _cssDone = false;

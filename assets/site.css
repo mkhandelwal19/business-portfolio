@@ -63,7 +63,7 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .link:hover{color:var(--accent-2)}
 
 /* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:32px;padding:0 var(--gutter);background:rgba(245,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:32px;padding:0 max(var(--gutter),calc((100% - var(--maxw))/2 + var(--gutter)));background:rgba(245,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 .nav.scrolled{border-bottom-color:var(--line)}
 .logo{display:inline-flex;align-items:center;min-height:24px;text-decoration:none;color:#0A0F1E} /* pack navy: stems + wordmark are currentColor */
 .logo-lockup{display:block;width:auto;height:28px;flex:none}
@@ -118,6 +118,15 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .phone-screen{border-radius:34px;overflow:hidden;aspect-ratio:390/720;background:#0E0E0E}
 .phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top}
 .phone-cap{text-align:center;margin-top:16px;font-size:14.5px;color:var(--ink-3)}
+/* Side by side, the phone and its caption fit the first screen of a short
+   laptop (1366x768 shows ~730px): pinned to the top of the hero, and sized
+   from the height left over (nav, hero padding and the caption take ~285px;
+   the screen is 1.846 times as tall as it is wide). */
+@media (min-width:861px){
+  .hero-visual{align-self:start}
+  .phone{width:min(100%,318px,max(240px,calc((100vh - 285px) * .5417 + 20px)));
+         width:min(100%,318px,max(240px,calc((100svh - 285px) * .5417 + 20px)))}
+}
 
 /* ---------- the demo showcase: the one dark band ---------- */
 .demos{background:var(--night);color:var(--on-night-2)}
@@ -350,7 +359,9 @@ body.bizmodal-open{overflow:hidden}
   .custom .tier-actions .btn{width:auto}
   .foot{grid-template-columns:1fr 1fr}
 }
-@media (max-width:860px){
+/* The full nav needs ~870px of page width. 960 keeps a margin for a 17px
+   Windows scrollbar and for a translated page, whose labels run longer. */
+@media (max-width:960px){
   :root{--nav-h:60px}
   .hamburger{display:block}
   .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;padding:8px var(--gutter) 20px;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -361,6 +372,8 @@ body.bizmodal-open{overflow:hidden}
   .nav-open::after{content:"";position:absolute;z-index:-1;top:100%;left:0;right:0;height:100vh;background:rgba(20,20,20,.38)}
   .nav-links a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
   .nav-links a.is-current{border-bottom-color:var(--line);color:var(--accent)}
+}
+@media (max-width:860px){
   .sec-head,.hero-grid,.closing-inner,.about-grid,.contact-grid,.flagship{grid-template-columns:minmax(0,1fr)}
   .sec-head{align-items:start}
   .hero-visual{order:2}
@@ -396,8 +409,11 @@ body.bizmodal-open{overflow:hidden}
   .bizmodal-head{padding:12px 16px;gap:10px}
   .bizmodal-head h3{font-size:17px}
   .bizmodal-panel{border-radius:0;height:100%}
-  .bizmodal-actions{width:100%}
-  .bizmodal-actions .btn{flex:1}
+  /* Both buttons share a row while they fit; on a narrow phone they stack,
+     the primary on top, instead of the row clipping "Start with my homepage". */
+  .bizmodal-actions{width:100%;flex-wrap:wrap}
+  .bizmodal-actions .btn{flex:1 1 auto}
+  .bizmodal-actions .btn-primary{order:-1}
 }
 
 /* ---------- round 2 of the panel review (5 Dec 2026) ---------- */
@@ -465,7 +481,7 @@ body.bizmodal-open{overflow:hidden}
   .paytrack{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
   .terms-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 }
-@media (max-width:860px){
+@media (max-width:960px){
   .nav-wa{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;color:var(--wa)}
   .nav-wa .ico{width:26px;height:26px}
   .hamburger{margin-left:0}
@@ -475,8 +491,10 @@ body.bizmodal-open{overflow:hidden}
   .nav-cta-wa{display:block}
   .nav-links .nav-cta-wa a{display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:0;font-size:16px;font-weight:600;color:var(--ink)}
   .nav-cta-wa .ico{color:var(--wa)}
-  /* The header carries WhatsApp on phones; a floating button only covered text. */
+  /* The header carries WhatsApp once the menu folds; a floating button only covered text. */
   .wa-float{display:none}
+}
+@media (max-width:860px){
   .terms-4{grid-template-columns:1fr;gap:0}
   .statement-head{grid-template-columns:1fr}
 }

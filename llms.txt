@@ -49,6 +49,7 @@ Every fact below is published on netloom.in. Netloom does not publish testimonia
 
 ## Live templates (open on a phone)
 
+- [Online store](https://netloom.in/commerce/)
 - [Restaurant](https://netloom.in/restaurant/)
 - [Clinic](https://netloom.in/healthcare/)
 - [Salon](https://netloom.in/salon/)
@@ -56,7 +57,6 @@ Every fact below is published on netloom.in. Netloom does not publish testimonia
 - [Boutique](https://netloom.in/boutique-lux/)
 - [Jeweller](https://netloom.in/jewellery-lux/)
 - [Real estate](https://netloom.in/realestate-lux/)
-- [Online store](https://netloom.in/commerce/)
 
 ## Site
 

@@ -38,7 +38,17 @@ strong{color:var(--ink);font-weight:600}
   .nav-wa{margin-left:auto}
   .nav ul{order:3;flex:1 0 calc(100% + 2 * var(--gutter));margin:0 calc(-1 * var(--gutter));padding:2px var(--gutter) 4px;flex-wrap:nowrap;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:15px;white-space:nowrap}
   .nav ul::-webkit-scrollbar{display:none}
+  /* Full 44px tap targets. The row's own height replaces the bar's bottom
+     padding, so the sticky bar grows by a few pixels, not by 15. No negative
+     margins here: the scrolling row would clip them. */
+  .nav{row-gap:0;padding-bottom:0}
+  .nav ul{padding-block:0}
+  .nav ul a{display:flex;align-items:center;min-height:44px;padding:0;margin:0}
 }
+/* All five links on one row with nothing scrolled out of view: at 360 the
+   sideways row hid Contact. The scroll above stays as the fallback. */
+@media (max-width:400px){.nav ul{justify-content:space-between;gap:0 8px;font-size:14px}}
+@media (max-width:352px){.nav ul{padding-inline:12px}}
 
 /* ---------- shell ---------- */
 .wrap{max-width:920px;margin:0 auto;padding-inline:var(--gutter)}

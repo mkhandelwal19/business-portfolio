@@ -60,7 +60,7 @@ if (nav && menuButton){
     if (nav.classList.contains('nav-open') && (!nav.contains(e.target) || e.target === nav)) closeNav();
   });
   window.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeNav(); });
-  window.addEventListener('resize', function(){ if (window.innerWidth > 860) closeNav(); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 960) closeNav(); });
 }
 
 /* ============================================
@@ -204,27 +204,18 @@ document.addEventListener('click', function(e){
 });
 /* "Get mine" on a template lands here as /contact/?from=<template>[&biz=<name>].
    Note the template in the message so the team knows what was looked at; the
-   3D flagships and the store are Premium builds, so preselect that. */
+   3D flagships and the store are Premium builds, so preselect that. The head
+   script has already moved biz into sessionStorage and out of the address. */
 var FROM = { restaurant:'Restaurant & Café', healthcare:'Clinic & Healthcare', salon:'Salon & Spa',
   yoga:'Yoga & Fitness', commerce:'Online Store', ecommerce:'Online Store', boutique:'Boutique',
   jewellery:'Jewellery', realestate:'Real Estate', 'jewellery-lux':'Jewellery 3D',
   'boutique-lux':'Boutique 3D', 'realestate-lux':'Real Estate 3D' };
 var fromTpl = '';
 (function(){
-  var qs = new URLSearchParams(location.search);
-  var biz = (qs.get('biz') || '').trim().slice(0, 40);
-  fromTpl = qs.get('from') || '';
+  fromTpl = new URLSearchParams(location.search).get('from') || '';
   try {
-    if (biz) sessionStorage.setItem('netloom:biz', biz);
     if (/-lux$|commerce/.test(fromTpl) && !sessionStorage.getItem('nl_pkg')) sessionStorage.setItem('nl_pkg', 'premium');
   } catch(err){}
-  // A business name is the visitor's, not analytics': drop it from the address
-  // before the Pixel loads and reads the URL. Keep from= and fbclid=.
-  if (qs.has('biz')){
-    qs.delete('biz');
-    var q = qs.toString();
-    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
-  }
 })();
 if (form){
   // Started, not sent: tells ads that bring readers apart from ads that bring nobody.
@@ -644,7 +635,7 @@ if (form) form.addEventListener('submit', async function(e){
     for (var i = 0; i < INDUSTRIES.length; i++){
       if (INDUSTRIES[i].re.test(name)) return INDUSTRIES[i].key;
     }
-    return 'restaurant';
+    return 'ecommerce';
   }
 
   var current = null, bizName = '', lastFocus = null;
@@ -678,7 +669,8 @@ if (form) form.addEventListener('submit', async function(e){
     openEl.href = openEl.href.replace(/&theme=(light|dark)/, '') + themeQ(current);
   });
 
-  INDUSTRIES.forEach(function(ind){
+  // The store leads the tabs, as it leads the homepage; matching order above is unchanged.
+  INDUSTRIES.slice().sort(function(x, y){ return (y.key === 'ecommerce') - (x.key === 'ecommerce'); }).forEach(function(ind){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'bizmodal-tab';

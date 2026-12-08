@@ -22,6 +22,8 @@ module.exports = function run(){
     s.check(btn && btn.tagName === 'BUTTON' && btn.type === 'submit', 'Preview is a real submit button');
     s.check(modal && modal.hidden === true, 'modal starts hidden');
     s.check(d.getElementById('bizModalTabs').children.length === 8, 'eight industry tabs built');
+    s.check(/Online Store/.test(d.getElementById('bizModalTabs').children[0].textContent),
+      'the store leads the tabs, as it leads the homepage');
 
     input.value = 'Sharma Salon';
     input.dispatchEvent(new w.Event('input', { bubbles:true }));
@@ -69,7 +71,9 @@ module.exports = function run(){
      ['Saha Properties','realestate','realestate-lux'],
      ['Praana Yoga','yoga','yoga'],
      ['Riyaaz Boutique','boutique','boutique-lux'],
-     ['Kolkata Craft Store','ecommerce','commerce']]
+     ['Kolkata Craft Store','ecommerce','commerce'],
+     // A name that says nothing about the trade opens the store, the flagship.
+     ['Ravi Kumar','ecommerce','commerce']]
       .forEach(([name, want, dir]) => {
         modal.hidden = true; d.body.classList.remove('bizmodal-open');
         w.__netloomOpenPreview(name);

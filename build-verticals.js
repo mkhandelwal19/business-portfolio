@@ -23,6 +23,7 @@
 const fs   = require('fs');
 const path = require('path');
 const { lockup, FAVICON } = require('./brand');
+const { withCsp } = require('./csp');
 
 const ROOT = __dirname;
 const ORIGIN = 'https://netloom.in';
@@ -391,7 +392,9 @@ function build (v) {
     }))
   };
 
-  const others = VERTICALS.filter(o => o.slug !== v.slug);
+  // Online stores lead, as the store leads the homepage.
+  const others = VERTICALS.filter(o => o.slug !== v.slug)
+    .sort((a, b) => (b.slug === 'ecommerce-website-development') - (a.slug === 'ecommerce-website-development'));
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -581,7 +584,7 @@ function main () {
   VERTICALS.forEach(v => {
     const dir = path.join(ROOT, v.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), build(v), 'utf8');
+    fs.writeFileSync(path.join(dir, 'index.html'), withCsp(build(v)), 'utf8');
     console.log(`  ✓ /${v.slug}/`);
   });
 
