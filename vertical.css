@@ -12,7 +12,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px} /* the sticky bar: 61px, 93px on phones (below) */
 body{background:var(--paper);color:var(--ink-2);font:400 17px/1.65 var(--f-sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -42,6 +42,7 @@ strong{color:var(--ink);font-weight:600}
      padding, so the sticky bar grows by a few pixels, not by 15. No negative
      margins here: the scrolling row would clip them. */
   .nav{row-gap:0;padding-bottom:0}
+  html{scroll-padding-top:104px}
   .nav ul{padding-block:0}
   .nav ul a{display:flex;align-items:center;min-height:44px;padding:0;margin:0}
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-SlBhbWZ35ARI6WHdVIPq1yTFsI38IACnaaen47WE4WU=' 'sha256-XaDYwvf5vQSyur+PrnQtdN1Pf4FpKjdr4HcLk73yFos=' 'sha256-ot14ga7Uaou8MLW4gVYLascMF7NWFlaOqaprsh32Jxg=' https://static.cloudflareinsights.com https://connect.facebook.net">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-u2zGmN0MmbnJs7MAPZnz0NNLlcR/KabfgS8a7spQQMs=' 'sha256-SlBhbWZ35ARI6WHdVIPq1yTFsI38IACnaaen47WE4WU=' 'sha256-yh+HP+xjOCgPo1e6j06n/wSHVDE7id9uepzYGduyBWk=' 'sha256-ot14ga7Uaou8MLW4gVYLascMF7NWFlaOqaprsh32Jxg=' https://static.cloudflareinsights.com https://connect.facebook.net">
 <title>Website Prices in India, from ₹14,999 — Netloom</title>
 <meta name="description" content="Published starting prices: Starter from ₹14,999, Business from ₹24,999, Premium from ₹44,999, custom builds from ₹99,999. Your price is fixed in writing before work starts, with a full refund if the design is not right." />
 
@@ -55,6 +55,15 @@
 <!-- <meta name="google-site-verification" content="PASTE_GOOGLE_TOKEN_HERE" /> -->
 <!-- <meta name="msvalidate.01" content="PASTE_BING_TOKEN_HERE" /> -->
 <script>
+/* ?biz= (a name typed into the hero preview) is the visitor's, not analytics':
+   keep it for the contact form (site.js), then drop it from the address
+   before the visit counter or the Pixel below is even added. */
+(function(q){var b=(q.get('biz')||'').trim().slice(0,40);if(!q.has('biz'))return;
+try{if(b)sessionStorage.setItem('netloom:biz',b)}catch(x){}
+q.delete('biz');q=q.toString();
+history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)})(new URLSearchParams(location.search));
+</script>
+<script>
 /* Own script element: a throw here must not reach the main script. */
 (function () {
   var TOKEN = '21490c8441f148d092cc15ebe8d7c48e'; /* Cloudflare Web Analytics. Public by design, not a secret. */
@@ -82,13 +91,6 @@
    The stub queues every call meanwhile, so no event is lost. It loads only
    on netloom.in itself: previews and localhost send nothing. autoConfig off
    stops Meta auto-collecting button clicks and page metadata. */
-/* First, ?biz= (a name typed into the hero preview) is the visitor's, not
-   Meta's: keep it for the contact form (site.js), then drop it from the
-   address before an ad click can load the Pixel and read the URL. */
-(function(q){var b=(q.get('biz')||'').trim().slice(0,40);if(!q.has('biz'))return;
-try{if(b)sessionStorage.setItem('netloom:biz',b)}catch(x){}
-q.delete('biz');q=q.toString();
-history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)})(new URLSearchParams(location.search));
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];

@@ -138,7 +138,7 @@ module.exports = function run() {
   const BUDGET = [
     ['index.html', KB('index.html'), 85],
     ['largest route page', Math.max(...['work', 'services', 'pricing', 'about', 'contact'].map(r => KB(r + '/index.html'))), 45],
-    ['largest trade page', Math.max(...html.filter(f => /^website-design-for-|^ecommerce-website-dev/.test(f)).map(KB)), 19],
+    ['largest trade page', Math.max(...html.filter(f => /^website-design-for-|^ecommerce-website-dev/.test(f)).map(KB)), 20],   // 19 -> 20 KB: script-src hashes, 8 Dec 2026
     ['assets/site.css', KB('assets/site.css'), 36],
     ['assets/site.js', KB('assets/site.js'), 42],
     ['studio fonts', sum('assets/fonts', /\.woff2$/), 105],

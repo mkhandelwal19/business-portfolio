@@ -57,7 +57,7 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .btn-primary{background:var(--accent);color:var(--paper)}
 .btn-primary:hover{background:var(--accent-2)}
 .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+@media (hover:hover){.btn-ghost:hover{background:var(--ink);color:var(--paper)}} /* a tap on Android would leave it filled */
 .btn[disabled]{opacity:.6;cursor:progress}
 .link{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .link:hover{color:var(--accent-2)}
@@ -149,7 +149,7 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .demo:hover .demo-open{text-decoration:underline;text-underline-offset:4px}
 .demos-foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:36px;font-size:15.5px}
 .demos .btn-ghost{border-color:var(--on-night);color:var(--on-night)}
-.demos .btn-ghost:hover{background:var(--on-night);color:var(--night)}
+@media (hover:hover){.demos .btn-ghost:hover{background:var(--on-night);color:var(--night)}}
 .demos .link{color:var(--on-night)}
 /* Indigo on near-black measures 1.6:1; the ring needs 3:1 against the band. */
 .demos :focus-visible{outline-color:var(--on-night)}

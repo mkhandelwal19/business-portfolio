@@ -163,7 +163,8 @@ function buildRoute (src, route) {
   );
 
   // The hero image preload serves the home page only.
-  const homeOnly = /<!-- HOME ONLY:[\s\S]*?-->\n<link [^>]*>\n/;
+  // \r?: a Windows checkout (core.autocrlf) gives index.html CRLF line endings.
+  const homeOnly = /<!-- HOME ONLY:[\s\S]*?-->\r?\n<link [^>]*>\r?\n/;
   if (!homeOnly.test(out)) throw new Error('No HOME ONLY preload block in the head. Did the markup change?');
   out = out.replace(homeOnly, '');
 
