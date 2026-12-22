@@ -116,14 +116,11 @@ function header(env, eyebrow) {
   return '' +
   '<tr><td style="background-color:' + BRAND.navy + ';padding:26px 32px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
-      '<td width="40" style="vertical-align:middle">' +
-        '<img src="' + env.LOGO_URL + '" width="40" height="40" alt="Netloom" ' +
-             'style="display:block;border:0;border-radius:9px;width:40px;height:40px">' +
-      '</td>' +
-      '<td style="vertical-align:middle;padding-left:13px">' +
-        '<span style="font-family:' + FONT + ';font-size:19px;font-weight:700;' +
-              'letter-spacing:-.3px;color:' + BRAND.ivory + '">Netloom' +
-          '<span style="color:' + BRAND.gold + '">.</span></span>' +
+      /* The logo pack's horizontal-navy lockup (its README: the default for email
+         headers), as a raster because email strips SVG. Never retype the wordmark. */
+      '<td style="vertical-align:middle">' +
+        '<img src="' + env.SITE_URL + '/assets/email-lockup.png" width="240" height="36" alt="Netloom" ' +
+             'style="display:block;border:0;width:240px;height:36px">' +
       '</td>' +
       (eyebrow
         ? '<td align="right" style="vertical-align:middle">' +
@@ -147,9 +144,8 @@ function footer(env, note) {
       '<td style="vertical-align:top;padding-left:12px;font-family:' + FONT + ';' +
                  'font-size:12px;line-height:19px;color:' + BRAND.inkSoft + '">' +
         '<strong style="color:' + BRAND.ink + ';font-size:13px">Netloom</strong>' +
-        '<span style="color:' + BRAND.gold + '">.</span>' +
         ' &nbsp;Websites for Indian local businesses<br>' +
-        'Kolkata, India &nbsp;·&nbsp; ' +
+        'India &nbsp;·&nbsp; ' +
         '<a href="' + env.SITE_URL + '" style="color:' + BRAND.inkSoft + ';text-decoration:underline">netloom.in</a>' +
         ' &nbsp;·&nbsp; ' +
         '<a href="mailto:' + env.MAIL_TO + '" style="color:' + BRAND.inkSoft + ';text-decoration:underline">' +
@@ -383,7 +379,7 @@ function ackText(env, d) {
     '',
     '--',
     'Netloom - Websites for Indian local businesses',
-    'Kolkata, India | ' + env.SITE_URL + ' | ' + env.MAIL_TO,
+    'India | ' + env.SITE_URL + ' | ' + env.MAIL_TO,
     'You are receiving this because you submitted the enquiry form on netloom.in.'
   ].join('\n');
 }

@@ -143,6 +143,24 @@
         ],
         "createdAt": "2026-12-05T11:51:59.157Z",
         "reason": "Claude, 5 Dec 2026, measured at 1366 and 390: route pages are generated copies of home's components (see the home entry). Trade/guide tinted panels (.insight .compliance .answer .cta) keep >=18px text inset on phones; .truth/.trap and ruled sections are open lists with a top rule only, no side edge or fill"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "og-cover.html"
+        ],
+        "createdAt": "2026-12-22T11:44:14.966Z",
+        "reason": "redesign brief §6.1 (plan doc): this hero H1 is the panel-chosen promise; the 1200x630 share card mirrors the live hero, not a viewport"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "og-cover.html"
+        ],
+        "createdAt": "2026-12-22T11:44:19.915Z",
+        "reason": "redesign brief §6.1: paper #F5F1EA is the site's deliberate palette (live since 8 Dec 2026); the share card must match the site"
       }
     ]
   }

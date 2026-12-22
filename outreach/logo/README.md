@@ -22,6 +22,8 @@ PNGs are 4× renders (horizontal ≈ 4100 px wide, marks 2048 px). SVGs are true
 vectors with the wordmark outlined — no font needed — for print and signage.
 
 Rules: never recolour the thread, never set the wordmark in another face, and
-keep clear space of at least the mark's width around the lockup. Do not put
+keep clear space of at least the mark's width around the lockup. The one
+exception is a site's navigation bar, where the bar's own padding is the clear
+space (netloom.in's header at phone widths). Do not put
 the ivory version on a light background or the navy version on a dark one —
 there is a transparent file for each.

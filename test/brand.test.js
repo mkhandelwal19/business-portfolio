@@ -29,8 +29,8 @@ module.exports = function run() {
   const html = served();
   const light = ['index.html', '404.html', 'privacy/index.html', 'work/index.html', 'services/index.html', 'pricing/index.html',
     'about/index.html', 'contact/index.html', ...html.filter(f => /^website-|^ecommerce-website-dev/.test(f))];
-  const bad = light.filter(f => !read(f).includes(INNER));
-  s.check(bad.length === 0, light.length + ' light pages carry the lockup byte for byte' + (bad.length ? ': ' + bad.join(', ') : ''));
+  const bad = light.filter(f => read(f).split(INNER).length !== 2);
+  s.check(bad.length === 0, light.length + ' light pages carry the lockup byte for byte, exactly once' + (bad.length ? ': ' + bad.join(', ') : ''));
   s.check(read('index.html').includes('<symbol id="i-lockup" viewBox="' + VIEWBOX + '">' + INNER + '</symbol>') &&
     (read('index.html').match(/<use href="#i-lockup"\/>/g) || []).length === 2 &&
     read('index.html').split(INNER).length === 2,

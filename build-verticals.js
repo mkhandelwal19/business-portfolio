@@ -414,11 +414,11 @@ function build (v) {
 <meta property="og:title" content="${esc(v.title)} — Netloom">
 <meta property="og:description" content="${esc(v.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${ORIGIN}/og-cover.png">
+<meta property="og:image" content="${ORIGIN}/og-cover.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(v.title)} — Netloom">
 <meta name="twitter:description" content="${esc(v.desc)}">
-<meta name="twitter:image" content="${ORIGIN}/og-cover.png">
+<meta name="twitter:image" content="${ORIGIN}/og-cover.png?v=2">
 
 <link rel="icon" type="image/svg+xml" href="${FAVICON}">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">

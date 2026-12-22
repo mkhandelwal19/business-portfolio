@@ -28,6 +28,10 @@ module.exports = function run(){
     'embed=1: internal links carry embed=1 and the theme');
 
   r = demo('');
+  const hrefs = [...r.document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
+  const armed = r.document.querySelectorAll('a[data-sample]');
+  s.check(armed.length > 0 && !hrefs.some(h => /(tel:\+?|wa\.me\/)\d/.test(h) && !/919999011395/.test(h)),
+    'sample numbers are out of every link (' + armed.length + ' armed), so a long-press cannot dial them');
   s.check(!!r.document.querySelector('.preview-bar'), 'no params: preview bar untouched');
   s.check(!r.document.documentElement.classList.contains('is-embedded'), 'no params: is-embedded not set');
 

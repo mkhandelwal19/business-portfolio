@@ -316,6 +316,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 .foot-trades h2{margin:0}
 .foot-trades ul{display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;font-size:14px;color:var(--ink-3)}
+.foot-bottom a{text-decoration:underline;text-underline-offset:3px} /* inline in text: colour alone is not enough (WCAG 1.4.1) */
 
 /* ---------- WhatsApp: one button, never in the first screen ---------- */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(20,20,20,.5);visibility:hidden;opacity:0}

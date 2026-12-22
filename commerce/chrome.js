@@ -185,7 +185,8 @@
     };
     fit();
     if (document.fonts) document.fonts.ready.then(fit);
-    addEventListener('resize', fit);
+    var w = innerWidth;
+    addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; fit(); } });
   }
 
   /* Toast, shared by every page that changes the cart. */

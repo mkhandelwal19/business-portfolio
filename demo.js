@@ -445,7 +445,8 @@
       };
       fit();
       if (document.fonts) document.fonts.ready.then(fit);
-      addEventListener('resize', fit);
+      var w = innerWidth;
+      addEventListener('resize', function(){ if (innerWidth !== w) { w = innerWidth; fit(); } });
     }
 
     document.title = biz + ' — website preview by Netloom';
@@ -711,13 +712,22 @@
         'Hi Netloom team, I am looking at the ' + tpl + ' template' + (biz ? ' for ' + biz : '') + '.');
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     }
+    /* Take the sample number out of the link itself, so a long-press "open in
+       new tab", a middle click or "copy link" cannot reach it either: the
+       click handler below is then the only way through. */
+    function arm(a){
+      var n = number(a.getAttribute('href'));
+      if (!n || n === NETLOOM) return null;
+      a.setAttribute('data-sample', /^tel:/i.test(a.getAttribute('href')) ? 'tel' : 'wa');
+      a.setAttribute('href', '#sample-number');
+      return a;
+    }
+    document.querySelectorAll('a[href]').forEach(arm);
     document.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a[href]');
-      if (!a) return;
-      var n = number(a.getAttribute('href'));
-      if (!n || n === NETLOOM) return;
+      if (!a || !(a.hasAttribute('data-sample') || arm(a))) return;
       e.preventDefault();
-      sheet(/^tel:/i.test(a.getAttribute('href')) ? 'tel' : 'wa');
+      sheet(a.getAttribute('data-sample'));
     }, true);
   })();
 
