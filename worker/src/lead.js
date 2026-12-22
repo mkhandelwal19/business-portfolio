@@ -28,10 +28,10 @@ export async function leadRef(env, phone10) {
 }
 
 /* The form's time trap: _t is how long the page had been open when it was
-   sent, in ms. A person needs well over four seconds for this form.
-   ponytail: pages cached before 7 Dec 2026 still send a Date.now() stamp, so
-   values above 1e12 are judged the old way; delete that branch after 21 Dec 2026. */
-export function humanPace(_t, now = Date.now()) {
+   sent, in ms. A person needs well over four seconds for this form. A clock
+   stamp (the pre-7 Dec 2026 page format) or anything past ~11 days is not a
+   time on page, so it fails too. */
+export function humanPace(_t) {
   const t = Number(_t);
-  return (t > 1e12 ? now - t : t) >= 4000;
+  return t >= 4000 && t < 1e9;
 }

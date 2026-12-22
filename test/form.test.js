@@ -47,11 +47,9 @@ module.exports = async function run() {
 
   // ── the Worker's time trap ──
   const { humanPace } = await import('../worker/src/lead.js');
-  const now = 1765000000000;
   s.check(!humanPace(undefined) && !humanPace('') && !humanPace('abc'), 'a missing or junk _t is a script');
   s.check(!humanPace(2500) && humanPace(4000) && humanPace(95000), 'time-on-page: under 4 s is a script, 4 s and up a person');
-  s.check(humanPace(now - 9000, now) && !humanPace(now - 1000, now),
-    'an epoch stamp from a page cached before the change is still judged the old way');
+  s.check(!humanPace(Date.now() - 9000), 'a clock stamp is not a time on page, so it fails');
 
   // ── the page ──
   const good = await send({ ok: true, ref: 'NL-7K2Q' });
