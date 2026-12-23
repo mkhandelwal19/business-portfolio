@@ -129,31 +129,18 @@ document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}
     <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start" class="booking-wrapper">
 
       <div class="reveal">
-        <div class="cal">
+        <div class="cal" data-closed="1">
           <div class="cal-header">
-            <div class="cal-title">May 2026</div>
+            <div class="cal-title"></div>
             <div class="cal-nav-btns">
-              <button aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
-              <button aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              <button type="button" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
           </div>
-          <div class="cal-grid">
-            <div class="cal-label">M</div><div class="cal-label">T</div><div class="cal-label">W</div>
-            <div class="cal-label">T</div><div class="cal-label">F</div><div class="cal-label">S</div><div class="cal-label">S</div>
-            <div class="cal-date off"></div><div class="cal-date off"></div><div class="cal-date off"></div>
-            <div class="cal-date off">1</div><div class="cal-date dot">2</div><div class="cal-date dot">3</div><div class="cal-date off">4</div>
-            <div class="cal-date off">5</div><div class="cal-date dot">6</div><div class="cal-date dot">7</div>
-            <div class="cal-date dot">8</div><div class="cal-date dot">9</div><div class="cal-date dot sel">10</div><div class="cal-date off">11</div>
-            <div class="cal-date off">12</div><div class="cal-date dot">13</div><div class="cal-date dot">14</div>
-            <div class="cal-date dot">15</div><div class="cal-date dot">16</div><div class="cal-date dot">17</div><div class="cal-date off">18</div>
-            <div class="cal-date off">19</div><div class="cal-date dot">20</div><div class="cal-date dot">21</div>
-            <div class="cal-date dot">22</div><div class="cal-date dot">23</div><div class="cal-date dot">24</div><div class="cal-date off">25</div>
-            <div class="cal-date off">26</div><div class="cal-date dot">27</div><div class="cal-date dot">28</div>
-            <div class="cal-date dot">29</div><div class="cal-date dot">30</div><div class="cal-date dot">31</div>
-          </div>
+          <div class="cal-grid"><div class="cal-label">M</div><div class="cal-label">T</div><div class="cal-label">W</div><div class="cal-label">T</div><div class="cal-label">F</div><div class="cal-label">S</div><div class="cal-label">S</div></div>
 
           <div style="margin-top:20px">
-            <div style="font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px">Available Slots — 10 May</div>
+            <div style="font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px">Available Slots — <span data-cal-day></span></div>
             <div class="time-slots">
               <div class="time-slot">12:00</div>
               <div class="time-slot">12:30</div>
@@ -189,7 +176,7 @@ document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}
             <div class="form-row">
               <div class="form-group">
                 <label>Date</label>
-                <input type="text" value="10 May 2026">
+                <input type="text" data-cal-day readonly>
               </div>
               <div class="form-group">
                 <label>Preferred Time</label>

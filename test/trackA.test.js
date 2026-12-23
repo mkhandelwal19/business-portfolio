@@ -145,5 +145,28 @@ module.exports = function run() {
                 (r.errors.length ? ' — ' + r.errors[0] : ''));
   });
 
+  // The booking calendars, opened at 3 pm on Sunday 31 January 2027: tomorrow is
+  // another month, and a Monday, which is when two of these four are shut.
+  [['restaurant/booking.html', '2'], ['salon/booking.html', '2'],
+   ['healthcare/appointments.html', '1'], ['yoga/booking.html', '1']].forEach(([page, first]) => {
+    const { window: w, document: d, errors } = loadPage(page, {
+      inline: { '<script src="../demo.js"></script>': 'demo.js' },
+      stub(w) { const D = w.Date; w.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(2027, 0, 31, 15); } }; }
+    });
+    const title = () => d.querySelector('.cal-title').textContent;
+    const [prev, next] = d.querySelectorAll('.cal-nav-btns button');
+    const shown = () => [...d.querySelectorAll('[data-cal-day]')].every(e => / Feb$/.test(e.value || e.textContent));
+    s.check(!errors.length && title() === 'February 2027' && d.querySelector('.cal-date.sel').textContent === first && shown(),
+      page + ': opens on the next open day, in the right month' + (errors[0] ? ' — ' + errors[0] : ''));
+    const open = [...d.querySelectorAll('.cal-date:not(:disabled)')];
+    open[open.length - 1].click();
+    s.check(d.querySelectorAll('.cal-date.sel').length === 1 && d.querySelector('.cal-date.sel').textContent === open[open.length - 1].textContent && shown(),
+      page + ': picking a day moves the choice');
+    prev.click();
+    s.check(title() === 'January 2027' && prev.disabled && !d.querySelector('.cal-date:not(:disabled)'), page + ': days gone cannot be booked');
+    next.click(); next.click();
+    s.check(title() === 'March 2027' && d.querySelectorAll('.cal-date').length === 31, page + ': the next month is a whole month');
+  });
+
   return Promise.resolve(s.report(r.errors));
 };

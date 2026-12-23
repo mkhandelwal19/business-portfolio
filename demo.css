@@ -715,10 +715,12 @@ body::after {
   background:none; color:var(--text); cursor:pointer; font-size:12px;
   display:flex; align-items:center; justify-content:center; transition:all .3s;
 }
+.cal-nav-btns button:disabled { opacity:.35; cursor:default }
 .cal-nav-btns button:hover { border-color:var(--accent); color:var(--accent-ink) }
 .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:16px }
 .cal-label { text-align:center; font-size:11px; color:var(--text-3); font-weight:600; padding:6px 0 }
 .cal-date { text-align:center; padding:8px 4px; border-radius:8px; font-size:13px; cursor:pointer; transition:all .2s }
+button.cal-date { background:none; border:0; font-family:inherit; color:inherit }
 .cal-date:hover { background:var(--accent-dim); color:var(--accent-ink) }
 .cal-date.sel { background:var(--accent); color:var(--on-accent); font-weight:700 }
 .cal-date.off { opacity:.28; cursor:not-allowed }

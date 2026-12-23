@@ -89,10 +89,10 @@ function packageLabel(key, region) {
   return k === 'unsure' ? 'Not sure yet' : PACKAGES[k] ? PACKAGES[k] + ' — from ' + market(region).prices[k] : key;
 }
 /* What the acknowledgement may promise. The India form says "within a few
-   hours, every day"; /us/ and /uae/ say "within one working day". */
+   hours, Mon-Sat, 10am-7pm"; /us/ and /uae/ say "within one working day". */
 const abroad = d => !!market(d.region).market;
 const REPLY = d => abroad(d) ? 'within one working day'
-                             : 'usually within a few hours and always the same day';
+                             : 'within a few working hours (Mon–Sat, 10am–7pm)';
 
 function istStamp() {
   const d = new Date(Date.now() + 5.5 * 3600 * 1000);
@@ -290,7 +290,7 @@ function ackHtml(env, d) {
   const wa = 'https://wa.me/' + env.WA_NUMBER + '?text=' +
              encodeURIComponent('Hi Netloom, I just sent an enquiry through netloom.in.');
   return '<!doctype html><html><body style="margin:0;padding:0;background-color:' + BRAND.wash + '">' +
-    preheader('Your enquiry has reached the Netloom team. We will reply ' + (abroad(d) ? 'within one working day.' : 'today.')) +
+    preheader('Your enquiry has reached the Netloom team. We will reply ' + REPLY(d) + '.') +
     shell(env,
       header(env, null) +
       '<tr><td style="padding:32px 32px 0">' +
@@ -307,7 +307,7 @@ function ackHtml(env, d) {
                     'text-transform:uppercase;color:' + BRAND.inkSoft + ';margin-bottom:14px">What happens next</div>' +
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
           step(1, 'We read your enquiry properly',
-                  (abroad(d) ? 'Along' : 'Today. Along') + ' with a look at your business and what is already online for it.') +
+                  'Along with a look at your business and what is already online for it.') +
           step(2, 'You get a real reply',
                   'Our initial thinking, an honest view on the package you picked, and a question or two.') +
           step(3, 'You see your homepage before you pay',
@@ -358,7 +358,7 @@ function ackText(env, d) {
     'WHAT HAPPENS NEXT',
     '',
     '  1. We read your enquiry properly',
-    '     ' + (abroad(d) ? 'Along' : 'Today. Along') + ' with a look at your business and what is already online.',
+    '     Along with a look at your business and what is already online.',
     '',
     '  2. You get a real reply',
     '     Our initial thinking, an honest view on the package you picked, and a',

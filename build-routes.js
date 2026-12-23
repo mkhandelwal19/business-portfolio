@@ -43,7 +43,7 @@ const ROUTES = [
   {
     view: 'contact',
     title: 'Contact Netloom — Start Your Website',
-    desc: 'Tell us about your business and we reply within a few hours, with the first call free. WhatsApp is fastest.'
+    desc: 'Tell us about your business and we reply within a few working hours, with the first call free. WhatsApp is fastest.'
   }
 ];
 

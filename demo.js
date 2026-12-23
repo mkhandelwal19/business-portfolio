@@ -140,17 +140,50 @@
     });
   });
 
-  // ── Calendar / time-slot demo (decorative) ──
-  document.querySelectorAll('.cal-date:not(.off)').forEach((d) => {
-    d.addEventListener('click', () => {
-      d.closest('.cal-grid').querySelectorAll('.cal-date').forEach((x) => x.classList.remove('sel'));
-      d.classList.add('sel');
-    });
+  // ── Booking calendar ──
+  // Drawn from today's date, so a demo never shows a month that has gone.
+  // data-closed lists the weekdays it is shut (0 = Sunday).
+  document.querySelectorAll('.cal[data-closed]').forEach((cal) => {
+    const grid = cal.querySelector('.cal-grid');
+    const [prev, next] = cal.querySelectorAll('.cal-nav-btns button');
+    const say = (d, o) => d.toLocaleDateString('en-GB', o);
+    const now = new Date();
+    const off = (d) => d <= now || cal.dataset.closed.includes(d.getDay());
+    let pick = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    while (off(pick)) pick = new Date(pick.getFullYear(), pick.getMonth(), pick.getDate() + 1);
+    let y = pick.getFullYear(), m = pick.getMonth();
+    const draw = () => {
+      cal.querySelector('.cal-title').textContent = say(new Date(y, m), { month: 'long', year: 'numeric' });
+      prev.disabled = new Date(y, m) <= now;
+      grid.querySelectorAll('.cal-date').forEach((x) => x.remove());
+      for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) {
+        const d = new Date(y, m, n), b = document.createElement('button'), on = +d === +pick;
+        b.type = 'button';
+        b.textContent = n;
+        b.disabled = off(d);
+        b.className = 'cal-date ' + (b.disabled ? 'off' : 'dot') + (on ? ' sel' : '');
+        b.setAttribute('aria-label', say(d, { weekday: 'long', day: 'numeric', month: 'long' }));
+        b.setAttribute('aria-pressed', on);
+        if (n === 1) b.style.gridColumnStart = (d.getDay() + 6) % 7 + 1;
+        b.addEventListener('click', () => { pick = d; draw(); grid.querySelector('.sel').focus(); });
+        grid.append(b);
+      }
+      document.querySelectorAll('[data-cal-day]').forEach((el) => {
+        el[el.tagName === 'INPUT' ? 'value' : 'textContent'] =
+          say(pick, { weekday: 'short', day: 'numeric', month: 'short' });
+      });
+    };
+    const turn = (by) => () => { const d = new Date(y, m + by); y = d.getFullYear(); m = d.getMonth(); draw(); };
+    prev.addEventListener('click', turn(-1));
+    next.addEventListener('click', turn(1));
+    draw();
   });
   document.querySelectorAll('.time-slot:not(.full)').forEach((s) => {
     s.addEventListener('click', () => {
       s.closest('.time-slots').querySelectorAll('.time-slot').forEach((x) => x.classList.remove('sel'));
       s.classList.add('sel');
+      const time = document.querySelector('[data-cal-time]');
+      if (time) time.textContent = s.textContent.split(' · ')[0];
     });
   });
 

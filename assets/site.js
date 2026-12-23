@@ -368,7 +368,7 @@ if (form) form.addEventListener('submit', async function(e){
     if (window.fbq) fbq('track', 'Lead');
     var f = form.elements;
     var txt = 'Hi Netloom, my enquiry reference is ' + out.ref + '. ' + f.name.value.trim() + ', ' + f.city.value + ' (' + f.type.value + ').';
-    success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. ' + (REGION.next || 'Next, we WhatsApp you within a few hours to book the 30-minute call.') + ' ' +
+    success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. ' + (REGION.next || 'Next, we WhatsApp you within a few working hours (Mon–Sat, 10am–7pm) to book the 30-minute call.') + ' ' +
       '<a class="wa-link" style="display:flex;justify-content:flex-start;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/' + window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(txt) + '">' +
       WA_SVG + ' Continue on WhatsApp with this reference</a>';
     success.classList.add('show');

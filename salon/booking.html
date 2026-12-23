@@ -156,49 +156,40 @@ document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}
             <span style="margin-left:auto;color:var(--accent);font-size:0.85rem">from ₹18,000</span>
           </label>
         </div>
-        <div class="eyebrow" style="margin-bottom:16px">Select Date — May 2026</div>
-        <div class="cal">
-          <div class="cal-head">
-            <span><i class="fa-solid fa-chevron-left"></i></span>
-            <strong>May 2026</strong>
-            <span><i class="fa-solid fa-chevron-right"></i></span>
+        <div class="eyebrow" style="margin-bottom:16px">Select Date</div>
+        <div class="cal" data-closed="1">
+          <div class="cal-header">
+            <div class="cal-title"></div>
+            <div class="cal-nav-btns">
+              <button type="button" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
           </div>
-          <div class="cal-grid">
-            <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
-            <div class="cal-day empty"></div><div class="cal-day closed">1</div><div class="cal-day avail">2</div><div class="cal-day avail">3</div>
-            <div class="cal-day avail">4</div><div class="cal-day avail sel">5</div><div class="cal-day avail">6</div>
-            <div class="cal-day avail">7</div><div class="cal-day closed">8</div><div class="cal-day avail">9</div><div class="cal-day avail">10</div>
-            <div class="cal-day avail">11</div><div class="cal-day avail">12</div><div class="cal-day avail">13</div>
-            <div class="cal-day avail">14</div><div class="cal-day closed">15</div><div class="cal-day avail">16</div><div class="cal-day avail">17</div>
-            <div class="cal-day avail">18</div><div class="cal-day avail">19</div><div class="cal-day avail">20</div>
-            <div class="cal-day avail">21</div><div class="cal-day closed">22</div><div class="cal-day avail">23</div><div class="cal-day avail">24</div>
-            <div class="cal-day avail">25</div><div class="cal-day avail">26</div><div class="cal-day avail">27</div>
-            <div class="cal-day avail">28</div><div class="cal-day closed">29</div><div class="cal-day avail">30</div><div class="cal-day avail">31</div>
-          </div>
+          <div class="cal-grid"><div class="cal-label">M</div><div class="cal-label">T</div><div class="cal-label">W</div><div class="cal-label">T</div><div class="cal-label">F</div><div class="cal-label">S</div><div class="cal-label">S</div></div>
           <div style="display:flex;gap:16px;margin-top:12px;font-size:0.75rem;color:var(--fg-4)">
             <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>Available</span>
             <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--line);display:inline-block"></span>Closed (Mon)</span>
           </div>
         </div>
-        <div class="eyebrow" style="margin:28px 0 14px">Available Slots</div>
+        <div class="eyebrow" style="margin:28px 0 14px"><span>Available Slots — <span data-cal-day></span></span></div>
         <div class="time-slots">
-          <div class="time-slot booked">10:00 AM</div>
+          <div class="time-slot full">10:00 AM</div>
           <div class="time-slot">10:30 AM</div>
           <div class="time-slot sel">11:00 AM</div>
-          <div class="time-slot booked">11:30 AM</div>
+          <div class="time-slot full">11:30 AM</div>
           <div class="time-slot">12:00 PM</div>
           <div class="time-slot">12:30 PM</div>
-          <div class="time-slot booked">1:00 PM</div>
+          <div class="time-slot full">1:00 PM</div>
           <div class="time-slot">2:00 PM</div>
           <div class="time-slot">2:30 PM</div>
-          <div class="time-slot booked">3:00 PM</div>
+          <div class="time-slot full">3:00 PM</div>
           <div class="time-slot">3:30 PM</div>
           <div class="time-slot">4:00 PM</div>
-          <div class="time-slot booked">4:30 PM</div>
+          <div class="time-slot full">4:30 PM</div>
           <div class="time-slot">5:00 PM</div>
           <div class="time-slot">5:30 PM</div>
           <div class="time-slot">6:00 PM</div>
-          <div class="time-slot booked">6:30 PM</div>
+          <div class="time-slot full">6:30 PM</div>
           <div class="time-slot">7:00 PM</div>
         </div>
       </div>
@@ -225,8 +216,8 @@ document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}
               <div style="font-weight:600;margin-bottom:8px;color:var(--fg-1)">Booking Summary</div>
               <div style="color:var(--fg-3);line-height:1.8">
                 <div>Service: <span style="color:var(--fg-2)">Haircut & Blow-dry</span></div>
-                <div>Date: <span style="color:var(--fg-2)">Monday, 5 May 2026</span></div>
-                <div>Time: <span style="color:var(--fg-2)">11:00 AM</span></div>
+                <div>Date: <span data-cal-day style="color:var(--fg-2)"></span></div>
+                <div>Time: <span data-cal-time style="color:var(--fg-2)">11:00 AM</span></div>
                 <div>Price: <span style="color:var(--accent)">from ₹800</span></div>
               </div>
             </div>
