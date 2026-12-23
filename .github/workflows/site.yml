@@ -64,5 +64,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub can list a new artifact a few seconds late, and deploy-pages looks
+      # once and fails ("No artifacts named github-pages"). Three deploys lost to it.
+      - run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@v4
