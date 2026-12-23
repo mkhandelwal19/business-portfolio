@@ -150,6 +150,7 @@ These are the reason we win against shops that will say anything.
 |---|---|
 | `index.html` | The whole marketing site — a client-routed SPA with 5 views, all CSS, one inline script |
 | `build-routes.js` | Regenerates `/work` `/about` `/services` `/pricing` `/contact` from `index.html`. **Run after every `index.html` edit.** |
+| `build-regions.js` | Generates `/us/`, `/uae/` and their six sample sites from `regions.data.js`. Prices, budgets and phone rules there must match `worker/src/lead.js` (`test/regions.test.js` checks). |
 | `demo.css` / `demo.js` | Shared by the four standard demos = 36 pages |
 | `commerce/` | The store. `README.md` there is the authoritative technical doc. |
 | `flagship/3d-core.js` | Shared WebGL core for the three flagships |
