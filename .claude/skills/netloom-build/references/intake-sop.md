@@ -139,7 +139,7 @@ Read `assets.md` before this section.
 | 48 | Confirm the tier and the price back to them, out loud. | *"So that's the Business pack, ₹24,999 one time, and the ₹1,999 a month care plan is optional — you can start it any time."* No surprises later. |
 | 49 | Any deadline? A festival, an opening, a season? | Puja and wedding season are real deadlines in this market. Say yes or no honestly; do not agree to a date you will miss. |
 | 50 | Who signs off? Is there a spouse/partner/business partner who will have opinions? | **Get them on the review call.** A silent second decision-maker appearing in round three is how two-round projects become five-round projects. |
-| 51 | How do you want to pay? | UPI or bank transfer. 50% to start, 50% before go-live. Invoice with GST. |
+| 51 | How do you want to pay? | UPI or bank transfer. 50% to start, 50% before go-live. Invoice without GST: Netloom is not GST-registered (Udyam: exempt). Never add GST to a quote. |
 
 ---
 
