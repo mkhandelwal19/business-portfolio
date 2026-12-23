@@ -57,12 +57,12 @@ module.exports = function run() {
     (missing.length ? ' (missing: ' + missing.join(', ') + ')' : '') + (wrong.length ? ' (should not list: ' + wrong.join(', ') + ')' : ''));
 
   // ── third parties: what loads, and where it is allowed to ──
-  const STUDIO = /^(index\.html|work|services|pricing|about|contact)$/;
-  const OWN = /^(index\.html|work|services|pricing|about|contact|privacy|website-design-for-.+|ecommerce-website-development|website-cost-in-india|404\.html)$/;
+  const STUDIO = /^(index\.html|work|services|pricing|about|contact|us|uae)$/;
+  const OWN = /^(index\.html|work|services|pricing|about|contact|us|uae|privacy|website-design-for-.+|ecommerce-website-development|website-cost-in-india|404\.html)$/;
   const ALLOWED = {
     'connect.facebook.net': STUDIO,                      // Meta Pixel, studio pages only
     'static.cloudflareinsights.com': OWN,                // cookieless visit counter
-    'maps.google.com': /^(restaurant|healthcare|salon|yoga)$/,   // map embeds on demo contact pages
+    'maps.google.com': /^(restaurant|healthcare|salon|yoga|us|uae)$/,   // map embeds on demo contact pages
     'checkout.razorpay.com': /^commerce$/                // payment sheet, store demo checkout
   };
   const loads = [];
@@ -87,12 +87,12 @@ module.exports = function run() {
   const PACKAGES = ['14,999', '24,999', '44,999', '99,999'];
   const SOURCES = ['index.html', 'pricing/index.html', 'website-design-for-restaurants/index.html',
     'ecommerce-website-development/index.html', 'website-cost-in-india/index.html', 'llms.txt',
-    'worker/src/templates.js', 'worker/src/wa.js'];
+    'worker/src/lead.js'];
   const odd = [], absent = [];
   for (const f of SOURCES) {
     const t = read(f).replace(/&#8377;/g, '₹').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     for (const m of t.matchAll(/from ₹ ?(\d{2},\d{3})\b/g)) if (!PACKAGES.includes(m[1])) odd.push(f + ': from ₹' + m[1]);
-    const need = f === 'website-cost-in-india/index.html' || f === 'worker/src/wa.js' ? PACKAGES.slice(0, 3) : PACKAGES;
+    const need = f === 'website-cost-in-india/index.html' ? PACKAGES.slice(0, 3) : PACKAGES;
     for (const p of need) if (!t.includes('₹' + p) && !t.includes('Rs ' + p)) absent.push(f + ' lacks ₹' + p);
   }
   s.check(odd.length === 0 && absent.length === 0, 'Starter 14,999 / Business 24,999 / Premium 44,999 / Custom 99,999 agree across ' +
@@ -101,7 +101,7 @@ module.exports = function run() {
   // ── Content-Security-Policy: current hashes, and nothing inline it would block ──
   {
     const { policy, META } = require('../csp');
-    const want = html.filter(f => /^(index\.html|(work|services|pricing|about|contact|website-design-for-[a-z-]+|ecommerce-website-development|website-cost-in-india)\/index\.html)$/.test(f));
+    const want = html.filter(f => /^(index\.html|(work|services|pricing|about|contact|us|uae|website-design-for-[a-z-]+|ecommerce-website-development|website-cost-in-india)\/index\.html)$/.test(f));
     const missing = [], stale = [], inline = [];
     for (const f of want) {
       const src = read(f), m = src.match(META);
@@ -138,6 +138,7 @@ module.exports = function run() {
   const BUDGET = [
     ['index.html', KB('index.html'), 85],
     ['largest route page', Math.max(...['work', 'services', 'pricing', 'about', 'contact'].map(r => KB(r + '/index.html'))), 45],
+    ['us and uae pages', Math.max(KB('us/index.html'), KB('uae/index.html')), 55],
     ['largest trade page', Math.max(...html.filter(f => /^website-design-for-|^ecommerce-website-dev/.test(f)).map(KB)), 20],   // 19 -> 20 KB: script-src hashes, 8 Dec 2026
     ['assets/site.css', KB('assets/site.css'), 36],
     ['assets/site.js', KB('assets/site.js'), 42],

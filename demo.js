@@ -682,6 +682,7 @@
   (function demoNumbers(){
     var NETLOOM = '919999011395';
     var NAMES = { restaurant:'Restaurant & Café', healthcare:'Clinic & Healthcare', salon:'Salon & Spa', yoga:'Yoga & Fitness' };
+    var abroad = /^\/(us|uae)\/([a-z]+)\//.exec(location.pathname);   // the regional samples
     var dlg = null;
     function number(href){
       var m = /^tel:\+?(\d+)/i.exec(href) || /^https?:\/\/(?:wa\.me\/|api\.whatsapp\.com\/send\/?\?phone=)(\d+)/i.exec(href);
@@ -695,7 +696,7 @@
         dlg.innerHTML =
           '<p class="ntl-sheet-k">This is a demo</p>' +
           '<h2 id="ntlSheetT"></h2>' +
-          '<p class="ntl-sheet-p">The number on this template is a sample, so the button is switched off here.</p>' +
+          '<p class="ntl-sheet-p"></p>' +
           '<a class="ntl-sheet-go" target="_blank" rel="noopener">Ask Netloom about this site</a>' +
           '<button type="button" class="ntl-sheet-x">Keep looking</button>';
         document.body.appendChild(dlg);
@@ -705,11 +706,16 @@
       var biz = '';
       try { biz = (new URLSearchParams(location.search).get('biz') || '').trim().slice(0, 40); } catch (e) {}
       var tpl = NAMES[location.pathname.split('/')[1]] || 'website';
-      dlg.querySelector('h2').textContent = kind === 'tel'
-        ? 'On your site, this button calls your number.'
-        : 'On your site, this button opens WhatsApp to your number.';
+      dlg.querySelector('h2').textContent = {
+        tel: 'On your site, this button calls your number.',
+        form: 'On your site, this form lands in your inbox.'
+      }[kind] || 'On your site, this button opens WhatsApp to your number.';
+      dlg.querySelector('.ntl-sheet-p').textContent = kind === 'form'
+        ? 'This is a sample business, so nothing was sent.'
+        : 'The number on this template is a sample, so the button is switched off here.';
       dlg.querySelector('.ntl-sheet-go').href = 'https://wa.me/' + NETLOOM + '?text=' + encodeURIComponent(
         'Hi Netloom team, I am looking at the ' + tpl + ' template' + (biz ? ' for ' + biz : '') + '.');
+      if (abroad) dlg.querySelector('.ntl-sheet-go').href = '/' + abroad[1] + '/?from=' + abroad[2] + (biz ? '&biz=' + encodeURIComponent(biz) : '');
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     }
     /* Take the sample number out of the link itself, so a long-press "open in
@@ -724,6 +730,7 @@
     }
     document.querySelectorAll('a[href]').forEach(arm);
     document.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('[data-demo-send]')) return sheet('form');
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || !(a.hasAttribute('data-sample') || arm(a))) return;
       e.preventDefault();

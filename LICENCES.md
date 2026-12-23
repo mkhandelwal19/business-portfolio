@@ -39,6 +39,22 @@ Each file keeps its copyright notice and licence link inside it.
 Demo contact pages embed Google Maps under the Google Maps Platform terms.
 Google's attribution on the map is left as Google shows it.
 
+## Photographs on the US and UAE samples
+
+`assets/photos/abroad/`, resized and re-encoded. All are CC0 1.0, from Wikimedia
+Commons; CC0 asks for no credit, and the photographers are named anyway.
+
+- `us-table.webp`: [Brunching with Friends (Unsplash)](https://commons.wikimedia.org/wiki/File:Brunching_with_Friends_%28Unsplash%29.jpg), Ali Inay
+- `us-pancakes.webp`: [Pancakes with Berries (Unsplash)](https://commons.wikimedia.org/wiki/File:Pancakes_with_Berries_%28Unsplash%29.jpg), Herson Rodriguez
+- `us-burger.webp`: [Burger, Fries, and Juice (Unsplash)](https://commons.wikimedia.org/wiki/File:Burger,_Fries,_and_Juice_%28Unsplash%29.jpg), Javier Molina
+- `us-salad.webp`: [Fresh Salad (Unsplash)](https://commons.wikimedia.org/wiki/File:Fresh_Salad_%28Unsplash%29.jpg), fireskystudios.com
+- `us-kitchen.webp`: [Baking a Pie (Unsplash)](https://commons.wikimedia.org/wiki/File:Baking_a_Pie_%28Unsplash%29.jpg), Andy Chilton
+- `ae-table.webp`: [Shakshuka (Unsplash)](https://commons.wikimedia.org/wiki/File:Shakshuka_%28Unsplash%29.jpg), Jarosław Ceborski
+- `ae-grill.webp`: [BBQ Skewers (Unsplash)](https://commons.wikimedia.org/wiki/File:BBQ_Skewers_%28Unsplash%29.jpg), Jessie Beck
+- `ae-bread.webp`: [Bread on the Table (Unsplash)](https://commons.wikimedia.org/wiki/File:Bread_on_the_Table_%28Unsplash%29.jpg), Brooke Cagle
+- `ae-tea.webp`: [Copper tea kettles (Unsplash)](https://commons.wikimedia.org/wiki/File:Copper_tea_kettles_%28Unsplash%29.jpg), Athena Lam
+- `ae-room.webp`: [Restaurant at dusk (Unsplash)](https://commons.wikimedia.org/wiki/File:Restaurant_at_dusk_%28Unsplash%29.jpg), Patryk Sobczak
+
 ## Demo content
 
 The businesses on the demo templates are invented: their names, staff,

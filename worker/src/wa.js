@@ -25,7 +25,7 @@
    Secrets: WA_TOKEN, WA_APP_SECRET, WA_VERIFY_TOKEN, REF_SECRET.
    Vars: WA_PHONE_ID, ADMIN_WA, GRAPH_VERSION, WA_ALERT_TEMPLATE. */
 
-import { leadRef, score } from './lead.js';
+import { REGIONS, regionOf, leadRef, score } from './lead.js';
 
 const DAY = 86400;
 const WINDOW_MS = 23.5 * 3600 * 1000;
@@ -39,11 +39,14 @@ const TYPES = [
   ['fitness', 'Yoga / gym / coaching'], ['d2c', 'Online store / D2C'],
   ['retail', 'Shop / retail'], ['other', 'Something else']
 ];
-const NEEDS = [
-  ['new', 'First website', 'Starter from ₹14,999 · Business from ₹24,999'],
-  ['redesign', 'Redo my current site', 'From ₹14,999 · keep your domain'],
-  ['store', 'Online store', 'Premium from ₹44,999 · up to 50 products'],
-  ['custom', 'Something custom', 'From ₹99,999 · bigger stores, integrations']
+/* Prices in the customer's own currency, read off their country code. The
+   store takes payments through Razorpay, so outside India it is quoted, not
+   priced, until another gateway is built and tested. */
+const NEEDS = ({ prices: p, market }) => [
+  ['new', 'First website', `Starter from ${p.starter} · Business from ${p.business}`],
+  ['redesign', 'Redo my current site', `From ${p.starter} · keep your domain`],
+  ['store', 'Online store', market ? 'Quoted on a call, before you pay anything' : `Premium from ${p.premium} · up to 50 products`],
+  ['custom', 'Something custom', `From ${p.custom} · bigger ${market ? 'builds' : 'stores'}, integrations`]
 ];
 /* The need options show the prices, so there is no budget question: the
    package picked stands in for a budget when the lead is graded (lead.js bands). */
@@ -67,32 +70,37 @@ const list = (body, button, rows) => ({
 const pre = (step, rows) => rows.map(([id, ...rest]) => [step + ':' + id, ...rest]);
 
 const ASK = {
-  intent: first => buttons(
-    `Hi${first ? ' ' + first : ''} 👋 Welcome to *Netloom*. We build websites and online stores ` +
-    `for Indian businesses, with published prices from ₹14,999.\n\nA few quick taps so our team can reply with a ` +
-    `real answer. What brings you here?`,
+  intent: (first, R) => buttons(
+    `Hi${first ? ' ' + first : ''} 👋 Welcome to *Netloom*. ` + (R.market
+      ? `We are a studio in India building websites for small businesses, from ${R.prices.starter}. You see your homepage before you pay.`
+      : `We build websites and online stores for Indian businesses, with published prices from ${R.prices.starter}.`) +
+    `\n\nA few quick taps so our team can reply with a real answer. What brings you here?`,
     [['intent:owner', 'My business website'], ['intent:client', 'Existing client'], ['intent:other', 'Vendor / job / other']]),
   type: () => list('Great! What kind of business is it?', 'Business type', pre('type', TYPES)),
-  need: () => list('What do you need?', 'Choose one', pre('need', NEEDS)),
+  need: (first, R) => list('What do you need?', 'Choose one', pre('need', NEEDS(R))),
   timeline: () => buttons('When would you like to start?', pre('timeline', TIMES)),
-  name: () => text('Last one ✍️ Type your *business name and city* in one message.\n\nExample: Sharma Sweets, Jaipur')
+  name: (first, R) => text('Last one ✍️ Type your *business name and city* in one message.\n\nExample: ' + R.shop)
 };
 const NEXT = { intent: 'type', type: 'need', need: 'timeline', timeline: 'name' };
 
+/* The hours are India's, so abroad they say so, and the promise is the one the
+   market's page makes. */
+const hours = R => R.market ? '(Mon–Sat, 10am–7pm India time)' : '(Mon–Sat, 10am–7pm)';
+const soon = R => (R.market ? 'within one working day ' : 'within a few hours ') + hours(R);
 const COPY = {
   vendor: 'Thanks for reaching out! This number is only for clients who want a website. ' +
     'For partnerships or jobs, please email hello@netloom.in 🙏\n\nTapped that by mistake? Type *menu*.',
   client: 'Got it 👍 The Netloom team will reply here shortly.',
   retry: 'Please tap one of the options 👇',
   parked: 'No problem. Whenever you are ready, type *menu* to start again.',
-  held: first => `Thanks${first ? ', ' + first : ''} 🙏 The Netloom team has your message and will reply here ` +
-    'soon (Mon–Sat, 10am–7pm).\n\nStarting a new enquiry? Type *menu*.',
-  done: (first, ref, tier) => `Thank you${first ? ', ' + first : ''}! 🙏 Your reference is *${ref}*.\n\n` +
-    'The Netloom team will reply here within a few hours (Mon–Sat, 10am–7pm).\n\n' +
-    'Meanwhile:\n• Live demos: netloom.in/work\n• Prices: netloom.in/pricing' +
+  held: (first, R) => `Thanks${first ? ', ' + first : ''} 🙏 The Netloom team has your message and will reply here ` +
+    'soon ' + hours(R) + '.\n\nStarting a new enquiry? Type *menu*.',
+  done: (first, ref, tier, R) => `Thank you${first ? ', ' + first : ''}! 🙏 Your reference is *${ref}*.\n\n` +
+    'The Netloom team will reply here ' + soon(R) + '.\n\nMeanwhile:\n' +
+    (R.market ? '• Samples and prices: ' + R.page : '• Live demos: netloom.in/work\n• Prices: netloom.in/pricing') +
     (tier === 'C' ? '\n\nNo rush at all. Reply here whenever you are ready.' : ''),
-  webref: (first, ref) => `Thanks${first ? ', ' + first : ''}! 🙏 We have your enquiry *${ref}*. ` +
-    'The Netloom team will reply here within a few hours (Mon–Sat, 10am–7pm).',
+  webref: (first, ref, R) => `Thanks${first ? ', ' + first : ''}! 🙏 We have your enquiry *${ref}*. ` +
+    'The Netloom team will reply here ' + soon(R) + '.',
   help: 'Netloom bot · owner commands\n• Swipe-reply to a lead\'s message to answer them\n' +
     '• Swipe-reply */done* to close that chat\n• */leads* lists open chats\n' +
     '• */test* to try the bot as a customer, */owner* to come back'
@@ -234,12 +242,13 @@ async function onAdmin(env, m, adminName) {
 
 /* ── customer side ──────────────────────────────────────────────────────── */
 async function handOff(env, from, st, notify, headline) {
-  const a = st.a, first = (st.name || '').split(' ')[0];
+  const a = st.a, first = (st.name || '').split(' ')[0], region = regionOf(from), R = REGIONS[region];
   const card = [
     headline + (st.ref ? ' · ' + st.ref : ''),
     (st.name || 'No name') + ' (+' + from + ')',
     a.biz,
-    a.type && 'Type: ' + label(TYPES, a.type) + ' · Need: ' + label(NEEDS, a.need),
+    R.market && 'Market: ' + R.market,
+    a.type && 'Type: ' + label(TYPES, a.type) + ' · Need: ' + label(NEEDS(R), a.need),
     a.timeline && 'Start: ' + label(TIMES, a.timeline),
     a.pkg && 'Asked about: ' + a.pkg,
     'Source: ' + (st.src || 'Direct'),
@@ -250,8 +259,8 @@ async function handOff(env, from, st, notify, headline) {
   open[from] = { n: st.name, r: st.ref, b: a.biz, t: Date.now() };
   await env.WA_KV.put('open', JSON.stringify(open));
   await toAdmin(env, { c: from, body: card, who: first });
-  const lead = { kind: headline.replace(/^\S+\s/, ''), tier: st.tier, ref: st.ref, name: st.name, phone: from,
-    biz: a.biz, type: a.type && label(TYPES, a.type), need: a.need && label(NEEDS, a.need),
+  const lead = { kind: headline.replace(/^\S+\s/, ''), tier: st.tier, ref: st.ref, name: st.name, phone: from, region,
+    biz: a.biz, type: a.type && label(TYPES, a.type), need: a.need && label(NEEDS(R), a.need),
     start: a.timeline && label(TIMES, a.timeline), pkg: a.pkg, src: st.src || 'Direct' };
   if (notify) await notify('[' + (st.tier || '-') + '] WhatsApp lead ' + (st.ref || '') + ' — ' + (st.name || from), card, lead)
     .then(sent => console.log('wa email:', sent && sent.length ? 'sent ' + st.ref : 'NOT sent ' + st.ref))
@@ -274,17 +283,17 @@ async function step(env, from, st, m, notify) {
   const r = m.interactive && (m.interactive.button_reply || m.interactive.list_reply);
   const id = (r && r.id) || (m.button && m.button.payload) || '';
   const t = m.type === 'text' ? m.text.body.trim() : '';
-  const first = (st.name || '').split(' ')[0];
+  const first = (st.name || '').split(' ')[0], R = REGIONS[regionOf(from)];
 
   /* "menu" starts over from a parked chat, or from one already with the team. */
   if ((st.step === 'closed' || st.step === 'human') && /^(menu|start|restart)$/i.test(t)) {
     st.step = 'intent'; st.a = {}; st.n = 0;
-    return reply(ASK.intent(first));
+    return reply(ASK.intent(first, R));
   }
   if (st.step === 'closed') return;
   if (st.step === 'human') {
     /* Back after a quiet spell: a word from the bot instead of silence. */
-    if (Date.now() - (st.seen || 0) > HOLD_MS) await reply(text(COPY.held(first)));
+    if (Date.now() - (st.seen || 0) > HOLD_MS) await reply(text(COPY.held(first, R)));
     return forward(env, from, st, m);
   }
 
@@ -292,7 +301,7 @@ async function step(env, from, st, m, notify) {
     const ref = (t.match(/\bNL-[A-Z0-9]{5}\b/i) || [])[0];
     if (ref && env.REF_SECRET && ref.toUpperCase() === await leadRef(env, from.slice(-10))) {
       st.step = 'human'; st.ref = ref.toUpperCase(); st.src = st.src || 'Website form';
-      await reply(text(COPY.webref(first, st.ref)));
+      await reply(text(COPY.webref(first, st.ref, R)));
       return handOff(env, from, st, notify, '🌐 Website lead (details in email)');
     }
     /* "Business package", not the "business" in "a website for my business". */
@@ -300,7 +309,7 @@ async function step(env, from, st, m, notify) {
       (/\bcustom (build|website|site|quote)\b/i.test(t) ? 'custom' : '');
     if (pkg) st.a.pkg = pkg.toLowerCase();
     st.step = 'intent';
-    return reply(ASK.intent(first));
+    return reply(ASK.intent(first, R));
   }
 
   if (st.step === 'name' && !id) {
@@ -309,7 +318,7 @@ async function step(env, from, st, m, notify) {
     st.tier = score({ budget: BAND[st.a.need], timeline: st.a.timeline, intent: 'owner', message: t });
     st.ref = await leadRef(env, from.slice(-10));
     st.step = 'human';
-    await reply(text(COPY.done(first, st.ref, st.tier)));
+    await reply(text(COPY.done(first, st.ref, st.tier, R)));
     return handOff(env, from, st, notify, { A: '🟢 A-lead', B: '🟡 B-lead', C: '⚪ C-lead' }[st.tier]);
   }
 
@@ -325,7 +334,7 @@ async function step(env, from, st, m, notify) {
     return handOff(env, from, st, notify, '🔁 Existing client');
   }
   st.step = NEXT[st.step];
-  return reply(ASK[st.step](first));
+  return reply(ASK[st.step](first, R));
 }
 
 /* Three wrong answers in a row and the conversation is parked. A bot or a
@@ -334,7 +343,7 @@ async function retry(env, from, st, reply) {
   st.n = (st.n || 0) + 1;
   if (st.n >= 3) { st.step = 'closed'; return reply(text(COPY.parked)); }
   if (st.step !== 'name') await reply(text(COPY.retry));
-  return reply(ASK[st.step]((st.name || '').split(' ')[0]));
+  return reply(ASK[st.step]((st.name || '').split(' ')[0], REGIONS[regionOf(from)]));
 }
 
 async function onMessage(env, m, profileName, notify) {

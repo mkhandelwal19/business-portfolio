@@ -29,7 +29,7 @@ import {
 
 import { handleOrder, handleVerify, handleWebhook } from './commerce.js';
 import { handleWa } from './wa.js';
-import { leadRef, score, humanPace } from './lead.js';
+import { REGIONS, mobile, leadRef, score, humanPace } from './lead.js';
 import { DurableObject } from 'cloudflare:workers';
 
 /* The WhatsApp bot's state (see wa.js), behind the get/put/delete calls wa.js
@@ -181,7 +181,6 @@ const ONE_OF = {
   budget:   ['10-25', '25-50', '50-150', '150+'],      // 'lt10' is refused
   timeline: ['now', 'soon', 'exploring']
 };
-const MOBILE = /^(?:\+?91)?[6-9]\d{9}$/;
 
 /* ── request handling ────────────────────────────────────────────────────── */
 
@@ -281,7 +280,8 @@ export default {
       intent:   oneLine(esc(f.intent)),
       need:     oneLine(esc(f.need)),
       budget:   oneLine(esc(f.budget)),
-      timeline: oneLine(esc(f.timeline))
+      timeline: oneLine(esc(f.timeline)),
+      region:   oneLine(esc(f.region)) || 'in'         // the /us/ and /uae/ forms send theirs
     };
 
     /* Time trap. _t is how long the page had been open when the form was sent,
@@ -297,8 +297,9 @@ export default {
     for (const k of Object.keys(ONE_OF)) {
       if (!ONE_OF[k].includes(d[k])) return json({ error: 'not a fit', field: k }, 422, head);
     }
-    const phone10 = d.phone.replace(/[\s-]/g, '');
-    if (!MOBILE.test(phone10)) return json({ error: 'invalid phone' }, 422, head);
+    if (!Object.hasOwn(REGIONS, d.region)) return json({ error: 'unknown region' }, 422, head);
+    const wa = mobile(d.region, d.phone);
+    if (!wa) return json({ error: 'invalid phone' }, 422, head);
     /* Link-stuffed messages are the classic SEO-spam shape. Real briefs carry
        at most an Instagram page and a current site. */
     const links = (d.message.match(/https?:\/\/|www\./gi) || []).length;
@@ -306,7 +307,7 @@ export default {
       return json({ error: 'message rejected' }, 422, head);
     }
     d.tier = score(d);
-    d.ref = await leadRef(env, phone10.slice(-10));
+    d.ref = await leadRef(env, wa.slice(-10));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
       return json({ error: 'invalid email' }, 422, head);
     }
@@ -316,7 +317,7 @@ export default {
       from:     env.MAIL_FROM,
       to:       env.MAIL_TO,
       replyTo:  d.email,
-      subject:  '[' + d.tier + '] Netloom enquiry ' + d.ref + ' — ' + d.name + ', ' + d.city + ' (' + d.package + ')',
+      subject:  '[' + d.tier + (REGIONS[d.region].market ? ' · ' + REGIONS[d.region].market : '') + '] Netloom enquiry ' + d.ref + ' — ' + d.name + ', ' + d.city + ' (' + d.package + ')',
       text:     enquiryText(d),
       html:     enquiryHtml(env, d)
     });

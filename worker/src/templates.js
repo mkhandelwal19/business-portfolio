@@ -4,6 +4,8 @@
    out with the Word engine, and most clients strip <style> blocks.
 */
 
+import { REGIONS } from './lead.js';
+
 /* ── brand ───────────────────────────────────────────────────────────────── */
 
 const BRAND = {
@@ -73,24 +75,24 @@ function firstName(full) {
   return first;
 }
 
-const PACKAGES = {
-  starter:  'Starter — from ₹14,999',
-  business: 'Business — from ₹24,999',
-  premium:  'Premium — from ₹44,999',
-  custom:   'Custom build — from ₹99,999',
-  unsure:   'Not sure yet'
-};
+const PACKAGES = { starter: 'Starter', business: 'Business', premium: 'Premium', custom: 'Custom build' };
 /* Qualification answers, as the form's radio values. */
 const LABELS = {
   intent:   { owner: 'Own business', behalf: 'For a client / employer', vendor: 'Vendor / job' },
   need:     { new: 'First website', redesign: 'Redo current site', store: 'Online store', custom: 'Something custom' },
-  budget:   { lt10: 'Under ₹10k', '10-25': '₹10k–₹25k', '25-50': '₹25k–₹50k', '50-150': '₹50k–₹1.5L', '150+': '₹1.5L+' },
   timeline: { now: 'This month', soon: '1–3 months', exploring: 'Just comparing' }
 };
 function label(kind, v) { return (LABELS[kind] && LABELS[kind][v]) || v || '—'; }
-function packageLabel(key) {
-  return PACKAGES[String(key).toLowerCase()] || key;
+const market = region => REGIONS[region] || REGIONS.in;
+function packageLabel(key, region) {
+  const k = String(key).toLowerCase();
+  return k === 'unsure' ? 'Not sure yet' : PACKAGES[k] ? PACKAGES[k] + ' — from ' + market(region).prices[k] : key;
 }
+/* What the acknowledgement may promise. The India form says "within a few
+   hours, every day"; /us/ and /uae/ say "within one working day". */
+const abroad = d => !!market(d.region).market;
+const REPLY = d => abroad(d) ? 'within one working day'
+                             : 'usually within a few hours and always the same day';
 
 function istStamp() {
   const d = new Date(Date.now() + 5.5 * 3600 * 1000);
@@ -133,7 +135,7 @@ function header(env, eyebrow) {
   '<tr><td style="height:3px;background-color:' + BRAND.gold + ';font-size:0;line-height:0">&nbsp;</td></tr>';
 }
 
-function footer(env, note) {
+function footer(env, note, who) {
   return '' +
   '<tr><td style="background-color:' + BRAND.wash + ';padding:26px 32px;border-top:1px solid ' + BRAND.rule + '">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
@@ -144,7 +146,7 @@ function footer(env, note) {
       '<td style="vertical-align:top;padding-left:12px;font-family:' + FONT + ';' +
                  'font-size:12px;line-height:19px;color:' + BRAND.inkSoft + '">' +
         '<strong style="color:' + BRAND.ink + ';font-size:13px">Netloom</strong>' +
-        ' &nbsp;Websites for Indian local businesses<br>' +
+        ' &nbsp;' + (who || 'Websites for Indian local businesses') + '<br>' +
         'India &nbsp;·&nbsp; ' +
         '<a href="' + env.SITE_URL + '" style="color:' + BRAND.inkSoft + ';text-decoration:underline">netloom.in</a>' +
         ' &nbsp;·&nbsp; ' +
@@ -201,24 +203,25 @@ function button(href, label, dark) {
 function enquiryHtml(env, d) {
   const who = firstName(d.name);
   return '<!doctype html><html><body style="margin:0;padding:0;background-color:' + BRAND.wash + '">' +
-    preheader(d.name + ' · ' + d.city + ' · ' + packageLabel(d.package)) +
+    preheader(d.name + ' · ' + d.city + ' · ' + packageLabel(d.package, d.region)) +
     shell(env,
       header(env, 'New enquiry') +
       '<tr><td style="padding:30px 32px 6px">' +
         '<h1 style="margin:0 0 4px;font-family:' + FONT + ';font-size:23px;line-height:30px;' +
                    'font-weight:700;letter-spacing:-.3px;color:' + BRAND.ink + '">' + h(d.name) + '</h1>' +
         '<p style="margin:0;font-family:' + FONT + ';font-size:14px;color:' + BRAND.inkSoft + '">' +
-          h(d.city) + ' &nbsp;·&nbsp; ' + h(packageLabel(d.package)) + '</p>' +
+          h(d.city) + ' &nbsp;·&nbsp; ' + h(packageLabel(d.package, d.region)) + '</p>' +
       '</td></tr>' +
       '<tr><td style="padding:18px 32px 0">' +
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
           row('Email', d.email, 'mailto:' + d.email) +
           row('Phone', d.phone || '—', d.phone ? 'tel:' + String(d.phone).replace(/[^0-9+]/g, '') : null) +
           row('City', d.city) +
+          (abroad(d) ? row('Market', market(d.region).market) : '') +
           row('Business', d.type) +
-          row('Package', packageLabel(d.package)) +
+          row('Package', packageLabel(d.package, d.region)) +
           row('Needs', label('need', d.need)) +
-          row('Budget', label('budget', d.budget)) +
+          row('Budget', market(d.region).budget[d.budget] || '—') +
           row('Starting', label('timeline', d.timeline)) +
           row('Writing as', label('intent', d.intent)) +
           row('Lead', 'Tier ' + d.tier + ' · ' + d.ref) +
@@ -249,11 +252,11 @@ function enquiryText(d) {
     'Name       ' + d.name,
     'Email      ' + d.email,
     'Phone      ' + (d.phone || '—'),
-    'City       ' + d.city,
+    'City       ' + d.city + (abroad(d) ? ' (' + market(d.region).market + ')' : ''),
     'Business   ' + d.type,
-    'Package    ' + packageLabel(d.package),
+    'Package    ' + packageLabel(d.package, d.region),
     'Needs      ' + label('need', d.need),
-    'Budget     ' + label('budget', d.budget),
+    'Budget     ' + (market(d.region).budget[d.budget] || '—'),
     'Starting   ' + label('timeline', d.timeline),
     'Writing as ' + label('intent', d.intent),
     'Lead       Tier ' + d.tier + ' · ' + d.ref,
@@ -287,7 +290,7 @@ function ackHtml(env, d) {
   const wa = 'https://wa.me/' + env.WA_NUMBER + '?text=' +
              encodeURIComponent('Hi Netloom, I just sent an enquiry through netloom.in.');
   return '<!doctype html><html><body style="margin:0;padding:0;background-color:' + BRAND.wash + '">' +
-    preheader('Your enquiry has reached the Netloom team. We will reply today.') +
+    preheader('Your enquiry has reached the Netloom team. We will reply ' + (abroad(d) ? 'within one working day.' : 'today.')) +
     shell(env,
       header(env, null) +
       '<tr><td style="padding:32px 32px 0">' +
@@ -296,8 +299,7 @@ function ackHtml(env, d) {
           'Thanks for getting in touch, ' + h(who) + '.</h1>' +
         '<p style="margin:0 0 14px;font-family:' + FONT + ';font-size:16px;line-height:26px;color:' + BRAND.ink + '">' +
           'Your enquiry has reached the Netloom team directly &mdash; not a queue, not a ticketing system. ' +
-          'We read every one ourselves and will reply, usually within a few hours ' +
-          'and always the same day.' +
+          'We read every one ourselves and will reply ' + REPLY(d) + '.' +
         '</p>' +
       '</td></tr>' +
       '<tr><td style="padding:12px 32px 0">' +
@@ -305,7 +307,7 @@ function ackHtml(env, d) {
                     'text-transform:uppercase;color:' + BRAND.inkSoft + ';margin-bottom:14px">What happens next</div>' +
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
           step(1, 'We read your enquiry properly',
-                  'Today. Along with a look at your business and what is already online for it.') +
+                  (abroad(d) ? 'Along' : 'Today. Along') + ' with a look at your business and what is already online for it.') +
           step(2, 'You get a real reply',
                   'Our initial thinking, an honest view on the package you picked, and a question or two.') +
           step(3, 'You see your homepage before you pay',
@@ -322,7 +324,7 @@ function ackHtml(env, d) {
                    'style="font-family:' + FONT + ';font-size:14px;line-height:24px;color:' + BRAND.ink + '">' +
               '<tr><td width="90" style="color:' + BRAND.inkSoft + '">City</td><td>' + h(d.city) + '</td></tr>' +
               '<tr><td style="color:' + BRAND.inkSoft + '">Business</td><td>' + h(d.type) + '</td></tr>' +
-              '<tr><td style="color:' + BRAND.inkSoft + '">Package</td><td>' + h(packageLabel(d.package)) + '</td></tr>' +
+              '<tr><td style="color:' + BRAND.inkSoft + '">Package</td><td>' + h(packageLabel(d.package, d.region)) + '</td></tr>' +
             '</table>' +
           '</td></tr>' +
         '</table>' +
@@ -338,7 +340,8 @@ function ackHtml(env, d) {
           'The Netloom team' +
         '</p>' +
       '</td></tr>' +
-      footer(env, 'You are receiving this because you submitted the enquiry form on netloom.in.')
+      footer(env, 'You are receiving this because you submitted the enquiry form on netloom.in.',
+             abroad(d) && 'Websites for small businesses')
     ) +
   '</body></html>';
 }
@@ -350,13 +353,12 @@ function ackText(env, d) {
     '',
     'Thanks for getting in touch. Your enquiry has reached the Netloom team',
     'directly - not a queue, not a ticketing system. We read every one',
-    'ourselves and will reply, usually within a few hours and always the',
-    'same day.',
+    'ourselves and will reply ' + REPLY(d) + '.',
     '',
     'WHAT HAPPENS NEXT',
     '',
     '  1. We read your enquiry properly',
-    '     Today. Along with a look at your business and what is already online.',
+    '     ' + (abroad(d) ? 'Along' : 'Today. Along') + ' with a look at your business and what is already online.',
     '',
     '  2. You get a real reply',
     '     Our initial thinking, an honest view on the package you picked, and a',
@@ -370,7 +372,7 @@ function ackText(env, d) {
     '',
     '  City       ' + d.city,
     '  Business   ' + d.type,
-    '  Package    ' + packageLabel(d.package),
+    '  Package    ' + packageLabel(d.package, d.region),
     '',
     'Message us on WhatsApp: https://wa.me/' + env.WA_NUMBER,
     'Or simply reply to this email - it comes straight to the team.',
@@ -378,7 +380,7 @@ function ackText(env, d) {
     'The Netloom team',
     '',
     '--',
-    'Netloom - Websites for Indian local businesses',
+    'Netloom - Websites for ' + (abroad(d) ? 'small businesses' : 'Indian local businesses'),
     'India | ' + env.SITE_URL + ' | ' + env.MAIL_TO,
     'You are receiving this because you submitted the enquiry form on netloom.in.'
   ].join('\n');
@@ -402,8 +404,9 @@ function waLeadHtml(env, d) {
   const phone = waPhone(d.phone);
   const rows = [
     ['WhatsApp', phone, 'tel:+' + String(d.phone).replace(/\D/g, '')],
+    ['Market', d.region && market(d.region).market],
     ['Type', d.type], ['Needs', d.need], ['Starting', d.start],
-    ['Asked about', d.pkg && packageLabel(d.pkg)], ['Source', d.src]
+    ['Asked about', d.pkg && packageLabel(d.pkg, d.region)], ['Source', d.src]
   ].filter(r => r[1]);
   return '<!doctype html><html><body style="margin:0;padding:0;background-color:' + BRAND.wash + '">' +
     preheader(pill + ' · ' + (d.name || phone) + (d.biz ? ' · ' + d.biz : '')) +
@@ -461,10 +464,11 @@ function waLeadText(d) {
     line('Name', d.name),
     line('WhatsApp', waPhone(d.phone)),
     line('Business', d.biz),
+    line('Market', d.region && market(d.region).market),
     line('Type', d.type),
     line('Needs', d.need),
     line('Starting', d.start),
-    line('Asked about', d.pkg && packageLabel(d.pkg)),
+    line('Asked about', d.pkg && packageLabel(d.pkg, d.region)),
     line('Source', d.src),
     '',
     'To reply, swipe-reply to this lead\'s card from the Netloom bot on WhatsApp.',

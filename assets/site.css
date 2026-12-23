@@ -133,6 +133,7 @@ section:not(.demos):not(.closing) + section:not(.demos):not(.closing){padding-to
 .demos h1,.demos h2,.demos strong{color:var(--on-night)}
 .demos .sec-head p{color:var(--on-night-2)}
 .demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.demo-grid.is-three{grid-template-columns:repeat(3,minmax(0,1fr))} /* /us/ and /uae/ */
 .demo{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--night-2);border-radius:var(--radius);overflow:hidden;outline-offset:4px}
 /* Phone captures at every width: a desktop screen shrunk to a 280px card was unreadable. */
 .demo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#000}
@@ -388,7 +389,9 @@ body.bizmodal-open{overflow:hidden}
   body{font-size:16.5px}
   .steps{grid-template-columns:1fr}
   /* Two up on phones: eight full-width cards made the page two screens longer. */
-  .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .demo-grid,.demo-grid.is-three{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .is-three .demo:first-child{grid-column:1/-1}
+  .is-three .demo:first-child img{aspect-ratio:4/3}
   .demo-body{padding:12px 12px 14px}
   .demo h3,.demo .h3{font-size:15.5px}
   .demo p{font-size:13.5px}
@@ -400,7 +403,7 @@ body.bizmodal-open{overflow:hidden}
   .form-row{grid-template-columns:1fr}
   .form .btn{justify-self:stretch}
   .hero-cta .btn{width:100%}
-  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+  .facts{display:grid;grid-template-columns:auto auto auto;gap:8px 16px}
   .facts li{font-size:14px}
   .facts .num{font-size:23px;white-space:nowrap}
   .phone{width:min(100%,270px)}

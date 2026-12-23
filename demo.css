@@ -1051,6 +1051,10 @@ a.local-bar-item { padding:4px 0; margin:-4px 0 }
   .hero-inner { grid-template-columns:1fr }
   .hero:has(> .hero-visual) { grid-template-columns:1fr }
   .hero-art { display:none }
+  /* US and UAE samples lead with the photo on phones too. */
+  .hero.photo-first { min-height:0; padding-top:calc(var(--nav-h) + var(--preview-h) + 20px); padding-bottom:48px }
+  .photo-first .hero-inner { gap:26px }
+  .photo-first .hero-art { display:block; order:-1; aspect-ratio:16/10 }
   .hero-visual { display:none }
   .features { grid-template-columns:1fr 1fr }
   .grid-4,.product-grid { grid-template-columns:1fr 1fr }

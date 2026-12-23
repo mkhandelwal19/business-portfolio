@@ -31,6 +31,21 @@ window.addEventListener('popstate', function(){
   if (overlayClose){ var f = overlayClose; overlayClose = null; f(); }
 });
 
+/* /us/ and /uae/ are one page each, so a link in the open menu or preview may
+   jump to a section: close the overlay and reuse its history entry. */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  var to = a && a.hash.length > 1 && document.querySelector(a.hash);
+  if (!to || !overlayClose) return;
+  e.preventDefault();
+  var f = overlayClose; overlayClose = null; f();
+  history.replaceState(null, '', a.hash);
+  to.scrollIntoView();
+});
+
+/* What differs on /us/ and /uae/ (regions.data.js); empty everywhere else. */
+var REGION = (window.SITE_CONFIG || {}).region || {};
+
 var nav = document.getElementById('nav');
 var menuButton = document.querySelector('.hamburger');
 function shutNav(){
@@ -208,7 +223,7 @@ document.addEventListener('click', function(e){
    script has already moved biz into sessionStorage and out of the address. */
 var FROM = { restaurant:'Restaurant & Café', healthcare:'Clinic & Healthcare', salon:'Salon & Spa',
   yoga:'Yoga & Fitness', commerce:'Online Store', ecommerce:'Online Store', boutique:'Boutique',
-  jewellery:'Jewellery', realestate:'Real Estate', 'jewellery-lux':'Jewellery 3D',
+  jewellery:'Jewellery', barber:'Barbershop', realestate:'Real Estate', 'jewellery-lux':'Jewellery 3D',
   'boutique-lux':'Boutique 3D', 'realestate-lux':'Real Estate 3D' };
 var fromTpl = '';
 (function(){
@@ -230,6 +245,7 @@ if (form){
         (FROM[fromTpl] ? 'I liked the ' + FROM[fromTpl] + ' template. ' : '');
   } catch(err){}
 }
+if (form && fromTpl && REGION.next) form.scrollIntoView();   // "Get mine" on a regional sample
 var WA_SVG = '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>';
 var SEND_LABEL = 'Send enquiry <span aria-hidden="true">&rarr;</span>';
 /* First layer. Vendors and sub-₹10k budgets are turned away here, kindly, and
@@ -243,7 +259,7 @@ function gateCheck(){
     msg = 'Thanks, but this form is only for businesses that want a website. For partnerships or work, email <a href="mailto:hello@netloom.in?subject=Partnership">hello@netloom.in</a> with that in the subject.';
     at = f.intent[0].closest('fieldset');
   } else if (f.budget.value === 'lt10'){
-    msg = 'Our smallest package is &#8377;14,999, so below &#8377;10,000 we would not be the right fit, and we would rather say so now. <a href="/website-cost-in-india/">The cost guide</a> lists what each budget honestly buys.';
+    msg = REGION.gate || 'Our smallest package is &#8377;14,999, so below &#8377;10,000 we would not be the right fit, and we would rather say so now. <a href="/website-cost-in-india/">The cost guide</a> lists what each budget honestly buys.';
     at = f.budget[0].closest('fieldset');
   }
   if (!msg){ gate.classList.remove('show'); return false; }
@@ -263,7 +279,7 @@ var ERR = {
   name:     'Add your name.',
   city:     'Add your city or town.',
   email:    'Add an email address, so we can send you a copy.',
-  phone:    'Add a 10-digit Indian mobile number.',
+  phone:    REGION.phoneErr || 'Add a 10-digit Indian mobile number.',
   package:  'Choose a package, or “Not sure yet”.',
   type:     'Choose your business type, or “Other”.',
   message:  'A sentence or two, please: at least 30 characters.'
@@ -352,7 +368,7 @@ if (form) form.addEventListener('submit', async function(e){
     if (window.fbq) fbq('track', 'Lead');
     var f = form.elements;
     var txt = 'Hi Netloom, my enquiry reference is ' + out.ref + '. ' + f.name.value.trim() + ', ' + f.city.value + ' (' + f.type.value + ').';
-    success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. Next, we WhatsApp you within a few hours to book the 30-minute call. ' +
+    success.innerHTML = 'Thanks, it is with us: reference <strong class="ref">' + out.ref + '</strong>. ' + (REGION.next || 'Next, we WhatsApp you within a few hours to book the 30-minute call.') + ' ' +
       '<a class="wa-link" style="display:flex;justify-content:flex-start;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/' + window.SITE_CONFIG.waNumber + '?text=' + encodeURIComponent(txt) + '">' +
       WA_SVG + ' Continue on WhatsApp with this reference</a>';
     success.classList.add('show');
@@ -552,7 +568,7 @@ if (form) form.addEventListener('submit', async function(e){
   function paintUrl(){
     if (!urlEl) return;
     var name = input.value.trim();
-    urlEl.textContent = name ? toSlug(name) + '.in' : DEFAULT_URL;
+    urlEl.textContent = name ? toSlug(name) + (REGION.tld || '.in') : DEFAULT_URL;
   }
   paintUrl();
 
@@ -629,13 +645,18 @@ if (form) form.addEventListener('submit', async function(e){
       re:/propert|realty|estate|builder|construct|housing|infra|develop|land/i }
   ];
 
+  // /us/ and /uae/ open their own samples; the first one is the fallback.
+  if (REGION.demos) INDUSTRIES = REGION.demos.map(function(d){
+    return { key:d.key, label:d.label, path:d.path, re:new RegExp(d.re, 'i') };
+  });
+
   // A name often says the industry outright; opening on the right one makes
   // the preview feel instant rather than like a menu to work through.
   function guess(name){
     for (var i = 0; i < INDUSTRIES.length; i++){
       if (INDUSTRIES[i].re.test(name)) return INDUSTRIES[i].key;
     }
-    return 'ecommerce';
+    return REGION.demos ? INDUSTRIES[0].key : 'ecommerce';
   }
 
   var current = null, bizName = '', lastFocus = null;
@@ -644,7 +665,7 @@ if (form) form.addEventListener('submit', async function(e){
      the store are single-theme, so the control hides for them. The demo's
      own pre-paint script honours ?theme= in embed mode and demo.js carries it
      to the demo's other pages. */
-  var THEMED  = /^(restaurant|salon|healthcare|yoga)$/;
+  var THEMED  = /^(restaurant|salon|healthcare|yoga|barber)$/;
   var theme   = 'dark';
   var themeEl = document.getElementById('bizModalTheme');
   function themeQ(key, always){
@@ -755,7 +776,7 @@ if (form) form.addEventListener('submit', async function(e){
   var halves = document.querySelectorAll('.pay[data-half]');
   var sum = document.getElementById('paySum');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function inr(n){ return '\u20B9' + n.toLocaleString('en-IN'); }
+  function inr(n){ return (REGION.cur || '\u20B9') + n.toLocaleString(REGION.cur ? 'en-US' : 'en-IN'); }
   sel.addEventListener('click', function(e){
     var b = e.target.closest('button[data-price]');
     if (!b || b.getAttribute('aria-pressed') === 'true') return;
@@ -765,7 +786,7 @@ if (form) form.addEventListener('submit', async function(e){
     var price = Number(b.getAttribute('data-price')), first = Math.ceil(price / 2);
     var amounts = [first, price - first];
     // Said in one line under the switch: on a phone the track itself is below the fold.
-    if (sum) sum.textContent = b.getAttribute('data-name') + ', from ' + inr(price) + ': ₹0 until you see your homepage · ' +
+    if (sum) sum.textContent = b.getAttribute('data-name') + ', from ' + inr(price) + ': ' + inr(0) + ' until you see your homepage · ' +
       inr(amounts[0]) + ' to start the build · ' + inr(amounts[1]) + ' before go-live';
     [].forEach.call(halves, function(el, i){
       function paint(){ el.textContent = inr(amounts[i]); el.classList.remove('is-swapping'); }

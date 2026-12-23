@@ -4,6 +4,35 @@
    into the NL- reference both channels show. Keeping them in one place is what
    lets the bot recognise a reference the form issued. */
 
+/* The three markets, and everything that differs between them: which mobile
+   numbers count, the prices quoted, the budget chips on that market's form and
+   how fast a reply is promised. `in` is the default: the home page's form sends
+   no region. Prices here must match /pricing/, /us/ and /uae/ (site.test.js). */
+export const REGIONS = {
+  in: { cc: '91', mobile: /^(?:\+?91)?([6-9]\d{9})$/, shop: 'Sharma Sweets, Jaipur',
+    prices: { starter: '₹14,999', business: '₹24,999', premium: '₹44,999', custom: '₹99,999' },
+    budget: { '10-25': '₹10k–₹25k', '25-50': '₹25k–₹50k', '50-150': '₹50k–₹1.5L', '150+': '₹1.5L+' } },
+  us: { cc: '1', mobile: /^(?:\+?1)?([2-9]\d{2}[2-9]\d{6})$/, shop: "Maggie's Table, Austin", market: 'US', page: 'netloom.in/us',
+    prices: { starter: '$699', business: '$1,199', premium: '$1,999', custom: '$4,999' },
+    budget: { '10-25': '$500–$1,200', '25-50': '$1,200–$2,500', '50-150': '$2,500–$7,500', '150+': '$7,500+' } },
+  ae: { cc: '971', mobile: /^(?:\+?971|0)?(5[024568]\d{7})$/, shop: "Layla's Kitchen, Dubai", market: 'UAE', page: 'netloom.in/uae',
+    prices: { starter: 'AED 1,999', business: 'AED 3,499', premium: 'AED 5,999', custom: 'AED 14,999' },
+    budget: { '10-25': 'AED 1,500–3,500', '25-50': 'AED 3,500–7,500', '50-150': 'AED 7,500–20,000', '150+': 'AED 20,000+' } }
+};
+
+/* A typed number as WhatsApp writes it (country code, digits only), or null if
+   it is not a mobile in that market. Both channels then hash the same digits. */
+export function mobile(region, typed) {
+  const m = REGIONS[region].mobile.exec(String(typed).replace(/[\s().-]/g, ''));
+  return m && REGIONS[region].cc + m[1];
+}
+
+/* WhatsApp gives no country, only the number. Outside India and the UAE the
+   bot quotes dollars. */
+export function regionOf(wa) {
+  return wa.startsWith('971') ? 'ae' : wa.startsWith('91') ? 'in' : 'us';
+}
+
 export function score(d) {
   const b = { '10-25': 1, '25-50': 2, '50-150': 3, '150+': 4 }[d.budget] || 0;
   const t = { now: 2, soon: 1, exploring: 0 }[d.timeline] || 0;

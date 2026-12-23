@@ -252,5 +252,18 @@ module.exports = async function () {
   await inbound(ADMIN, { body: 'random' }, 'Mayank');
   s.check(/owner commands/.test(bodyOf(sent[0])), 'and the owner is an owner again');
 
+  /* Abroad: the number says which market, and nothing quotes rupees */
+  for (const [who, cur, tag, shop] of [['971501234567', 'AED 1,999', 'UAE', 'Layla\'s Kitchen, Dubai'], ['15125550142', '$699', 'US', 'Maggie\'s Table, Austin']]) {
+    const seen = [];
+    const step = async m => { await inbound(who, m, 'Sam Lee'); seen.push(...sent.filter(p => p.to === who).map(p => JSON.stringify(p))); };
+    const before = mails.length;
+    await step({ body: 'Hi Netloom' }); await step(tap('intent:owner')); await step(pick('type:food')); await step(pick('need:starter'));
+    await step(tap('timeline:now')); await step({ body: shop });
+    const all = seen.join(' '), mail = mails[before];
+    s.check(all.includes(cur) && /in India/.test(all) && !/₹|Rs /.test(all), tag + ': the bot says we are in India and quotes ' + cur + ', never rupees');
+    s.check(/one working day/.test(all), tag + ': the reply promise is one working day');
+    s.check(mail && mail.body.includes('Market: ' + tag) && mail.body.includes(shop.split(',')[0]), tag + ': the lead email names the market');
+  }
+
   return s.report();
 };

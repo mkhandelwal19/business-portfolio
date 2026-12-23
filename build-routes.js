@@ -168,6 +168,9 @@ function buildRoute (src, route) {
   if (!homeOnly.test(out)) throw new Error('No HOME ONLY preload block in the head. Did the markup change?');
   out = out.replace(homeOnly, '');
 
+  // hreflang pairs the home page with /us/ and /uae/ only; the routes have no twin there.
+  out = out.replace(/<link rel="alternate" hreflang=[^>]*>\r?\n/g, '');
+
   // FAQ rich results belong where the questions are shown, and that is /contact/.
   if (route.view === 'contact') out = out.replace('</head>', faqJsonLd(out) + '</head>');
 
