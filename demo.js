@@ -436,6 +436,7 @@
     function fitName(el){
       // A prospect's name can run to 40 characters: shrink it until it sits on
       // one line, never below 60% of the template's size (past that it wraps).
+      el.style.transition = 'none';   // under reduced motion a 0.01 ms transition hides each new size from the loop
       var fit = function(){
         el.style.fontSize = '';
         var fs = parseFloat(getComputedStyle(el).fontSize), min = fs * .6, r = document.createRange();
